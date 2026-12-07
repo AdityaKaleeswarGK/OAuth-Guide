@@ -1,0 +1,575 @@
+{
+  "slug": "zoom",
+  "app": "Zoom",
+  "created_at": "2026-12-07T09:16:01+00:00",
+  "model": "openai/gpt-6-luna",
+  "verdict": "Build now, approval later",
+  "summary": "Public and unlisted apps must pass Zoom’s review, so plan for that before customers can connect. [15] Private and beta apps skip review, but beta apps work only inside your own Zoom account. [7]",
+  "your_work": "Estimate: several hours to build and configure the app and prepare submission materials; review time is not stated.",
+  "wait": "A reply within 5 business days [51]; total time not stated.",
+  "agent_can_do": "An AI agent can draft submission materials, prepare forms and code, and check settings.",
+  "you_must_do": "You must sign in, verify domains, accept the agreement, and submit the app.",
+  "gates": {
+    "supports_oauth": {
+      "answer": "yes",
+      "notes": [
+        1
+      ]
+    },
+    "self_serve": {
+      "answer": "yes",
+      "notes": [
+        2,
+        49
+      ]
+    },
+    "review_before_customers": {
+      "answer": "yes",
+      "notes": [
+        15
+      ]
+    },
+    "security_assessment": {
+      "answer": "no",
+      "notes": [
+        21
+      ]
+    },
+    "blocked_for_new_company": {
+      "answer": "unknown",
+      "notes": []
+    }
+  },
+  "body": "## Steps to get customers connected\n\n1. **You**: Go to the Zoom App Marketplace Developer area and select **Develop → Build an app → General app**. Create the OAuth app using an account with developer permissions. [2][49]\n\n2. **You**: Choose who will manage the app. Select admin-managed for account admins, or user-managed for individuals whose access is limited to their own authorized data. [3]\n\n3. **Agent**: Build the OAuth integration and set a valid redirect URL. Add valid redirect URLs to the OAuth allow lists. Use separate development and production credentials and redirect URLs; use the production client ID for the initial review submission and production credentials when ready to publish to the Marketplace. [4][5][27][43]\n\n4. **Agent**: Choose only the scopes the integration needs. For every requested scope, prepare a justification and detailed testing instructions; remove unused or redundant scopes. Adding scopes requests Zoom Security Review approval for access to the corresponding API endpoints, and unnecessary scope requests may be rejected. [6][32]\n\n5. **Agent drafts, you submit**: Complete the submission materials. Include accurate app metadata, technical design documentation, security information, and reviewer-facing release notes. Add a test-plan link to the Release Notes section for every submission, including resubmissions. [10][17][20][24]\n   - Include step-by-step instructions for both users if the integration requires two user accounts with specific data. [25]\n   - Provide at least one test account in the App Submission screen when the use case calls for it, and login credentials the review team needs to test the app or domain. [11][26]\n   - Explain how users add, use, and remove the app, including what happens to their data after removal. State any required Zoom account, subscription, or device, and how users authorize and use the app once they meet those requirements. [30][31][50]\n\n6. **You**: Verify every unique domain shown on the App Submission page. Zoom requires one-time ownership verification for domains used for callbacks and other listed app URLs. Host app metadata and resource URLs on fully qualified domains your company owns. [8][9][29]\n\n7. **You**: Read the Marketplace Development Agreement and confirm the submitted information is true and correct. Choose the appropriate release route: private and beta apps do not require review; public and unlisted apps do. Beta apps cannot be published and are limited to members of your developer Zoom account. [7][14][15]\n\n8. **You**: Submit for review if you want a public or unlisted app. Zoom checks submission completeness, functionality—including install, uninstall, configuration, signup, and data flow—and whether users can understand what the app does, what data it collects, and who receives it. Security testing includes OWASP Top 10 assessments, web application scanning, manual testing, and vulnerable-library checks. [16][17][18][19][21]\n\n9. **You**: After approval, either let Zoom publish the app for general availability by default or choose to publish it yourself. Use production credentials when ready to publish. [4][12][13]\n\n## Routes, timing, and access\n\n| Choice | What to expect |\n|---|---|\n| Public or unlisted | Requires review after submission. Review time varies with app quality, usability, feature quantity and function, and the clarity of descriptions, images, and videos. Zoom replies within 5 business days, but gives no total time. [15][23][51] |\n| Private or beta | Does not require review. Beta apps are limited to members of your developer Zoom account and cannot be published to the Marketplace. [7][15] |\n| “From your site” | Use this to limit authorization to customers with an account or device at your company. The destination must let unauthenticated visitors find product information and a way to become customers. [33][40] |\n| “From the Marketplace” | Users add the app from its listing, authorize it, then continue to the configured redirect URL. Zoom does not let developers restrict who can search for a Marketplace app. [34][38] |\n\nIf only eligible company customers should continue, use **From your site** rather than relying on Marketplace search restrictions. Configure it in the Production build flow under **App Listing → App information → Adding Your App**. A login-page destination limits continued authorization to people with an existing service account. [35][36][37]\n\n## What could go wrong\n\n- **Review fails:** Zoom provides reasons and remediation actions. Complete them and resubmit. [22]\n- **Scopes are rejected or slow review:** Unnecessary scopes may be rejected. Scope changes may take longer because reviewers test each added or removed scope. [6][46]\n- **Customer users cannot add the app:** The customer's account owner or admin may need to approve it. If the listing shows **Request** instead of **Add**, users can submit a request. [41]\n- **Admin cannot approve:** A Zoom forum respondent says the admin may need Marketplace Edit permission and membership in the role granted that permission. Verify the specific admin is in the role with that permission. [47][48]\n- **Updates take review time:** Submit changes to a published app through an update request. Metadata-only updates may take less time than other changes. Use the development client ID for app updates. [28][44][45]\n\n## What your AI agent can do\n\nAn agent can write the OAuth sign-in and callback code, select narrow scopes, and prepare technical documentation, scope justifications, test instructions, user documentation, and reviewer-facing release notes for you to check. You must create and configure the app, verify domains, provide any required credentials, accept the agreement, and submit. [2][5][8][9][10][11][14][20][24][32][49]\n\n## What we could not confirm\n\n- The exact review duration. [23]\n- Whether this app’s use case requires test accounts. [26]\n- Which scopes this integration needs. [6][32]\n- Whether a customer admin must approve this particular app. [41]\n- Whether Zoom will approve this app on its first submission. [22][23]",
+  "facts": [
+    {
+      "id": 1,
+      "heading": "OAuth app type",
+      "fact": "Zoom user-managed OAuth apps let your app access scoped data and make API requests or receive webhook events on behalf of an authorized user.",
+      "quote": "A user-managed OAuth app enables you to securely integrate with Zoom APIs and webhooks on behalf of an authorized user.",
+      "url": "https://godevelopers.zoom.us/docs/integrations/?ampDeviceId=e45d7561-9283-4a7c-be1f-f746ce9fdb36&ampSessionId=undefined",
+      "page_title": "Integrations (OAuth apps)",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 2,
+      "heading": "Create the app",
+      "fact": "Create the app through the Zoom App Marketplace Developer area by selecting Develop, Build an app, then General app.",
+      "quote": "On the app creation screen, select General app and click Create.",
+      "url": "https://godevelopers.zoom.us/docs/integrations/create",
+      "page_title": "Create an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 3,
+      "heading": "Management type",
+      "fact": "Choose admin-managed for account admins to manage the app, or user-managed for individuals to manage it with access limited to their own authorized data.",
+      "quote": "User-managed: Individual users add and manage the app. The app has access to only the user's authorized data.",
+      "url": "https://godevelopers.zoom.us/docs/integrations/create",
+      "page_title": "Create an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 4,
+      "heading": "Credentials",
+      "fact": "Zoom generates separate development and production client credentials; use production credentials when ready to publish on the Marketplace.",
+      "quote": "App credentials for development differ from app credentials for production.",
+      "url": "https://godevelopers.zoom.us/docs/integrations/create",
+      "page_title": "Create an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 5,
+      "heading": "OAuth configuration",
+      "fact": "An OAuth app requires a redirect URL and OAuth allow lists containing valid redirect URLs.",
+      "quote": "OAuth allow lists (required): Add any unique URLs that Zoom should allow as valid redirects for your OAuth flows.",
+      "url": "https://godevelopers.zoom.us/docs/integrations/create",
+      "page_title": "Create an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 6,
+      "heading": "Scope review",
+      "fact": "Adding scopes requests Zoom Security Review approval for the corresponding API endpoint access, and unnecessary scope requests may be rejected.",
+      "quote": "If the Zoom Security Review team determines the requested scope is not necessary for your app, they may reject the scope request.",
+      "url": "https://godevelopers.zoom.us/docs/integrations/create",
+      "page_title": "Create an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 7,
+      "heading": "Beta testing",
+      "fact": "Beta apps cannot be published to the Zoom Marketplace and are accessible only to members of the developer's Zoom account.",
+      "quote": "We don't allow beta apps to be published to the Zoom Marketplace, and we allow beta app access only to members of the developer's Zoom account.",
+      "url": "https://godevelopers.zoom.us/docs/integrations/create",
+      "page_title": "Create an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 8,
+      "heading": "Domain verification",
+      "fact": "Zoom requires one-time verification that you own the domains where you receive Zoom callbacks and other listed app URLs.",
+      "quote": "We perform a one-time verification to make sure that the domain where you receive Zoom callbacks is owned by you.",
+      "url": "https://godevelopers.zoom.us/docs/build-flow/submitting-apps-for-review",
+      "page_title": "Submit apps for review",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 9,
+      "heading": "Domain verification",
+      "fact": "Verify each unique domain shown on the app's App Submission page.",
+      "quote": "Select **Verify** for each domain address.",
+      "url": "https://godevelopers.zoom.us/docs/build-flow/submitting-apps-for-review",
+      "page_title": "Submit apps for review",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 10,
+      "heading": "Review submission",
+      "fact": "Provide reviewer-facing release notes to help the review be more effective and potentially faster.",
+      "quote": "This may help to both expedite the review and make it more effective.",
+      "url": "https://godevelopers.zoom.us/docs/build-flow/submitting-apps-for-review",
+      "page_title": "Submit apps for review",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 11,
+      "heading": "Review submission",
+      "fact": "Provide login credentials the review team needs to test your app or domain.",
+      "quote": "Provide any login credentials the app review team would need to access your app or domain to test your app.",
+      "url": "https://godevelopers.zoom.us/docs/build-flow/submitting-apps-for-review",
+      "page_title": "Submit apps for review",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 12,
+      "heading": "Publishing",
+      "fact": "Zoom publishes an approved app to the Marketplace for general availability by default.",
+      "quote": "By default, after the app review team approves your app they will publish it to the Marketplace for general availability.",
+      "url": "https://godevelopers.zoom.us/docs/build-flow/submitting-apps-for-review",
+      "page_title": "Submit apps for review",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 13,
+      "heading": "Publishing",
+      "fact": "You can choose when to release an approved app by selecting the option to publish it yourself.",
+      "quote": "The Publish the app by myself option enables you to choose when to release your app to the Marketplace.",
+      "url": "https://godevelopers.zoom.us/docs/build-flow/submitting-apps-for-review",
+      "page_title": "Submit apps for review",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 14,
+      "heading": "Review submission",
+      "fact": "Before submitting, read the Marketplace Development Agreement and confirm that the information you provided is true and correct.",
+      "quote": "Read the Marketplace Development Agreement and confirm the information you provided is true and correct.",
+      "url": "https://godevelopers.zoom.us/docs/build-flow/submitting-apps-for-review",
+      "page_title": "Submit apps for review",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 15,
+      "heading": "Review requirement",
+      "fact": "Public and unlisted apps undergo Zoom review after submission; private and beta apps do not require review.",
+      "quote": "Public and unlisted apps undergo a dedicated review process.",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process",
+      "page_title": "App Review Process",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 16,
+      "heading": "Review requirement",
+      "fact": "Zoom's review checks whether an app is ready for end users and follows privacy and security best practices.",
+      "quote": "Confirm that the app is ready for use by end-users.",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process",
+      "page_title": "App Review Process",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 17,
+      "heading": "Review checks",
+      "fact": "Zoom checks submission completeness, including accurate metadata, technical design documentation, and security information.",
+      "quote": "Requirements include accurate metadata, technical design documentation, security information.",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process",
+      "page_title": "App Review Process",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 18,
+      "heading": "Review checks",
+      "fact": "Zoom reviews app functionality, including installation, uninstallation, configuration, signup, and data flow through the Zoom integration.",
+      "quote": "We confirm the installation and uninstallation processes, configuration settings, and user sign-up process.",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process",
+      "page_title": "App Review Process",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 19,
+      "heading": "Review checks",
+      "fact": "Zoom checks that the app clearly explains to users what it does, what data it collects, and who receives that data.",
+      "quote": "A user should be able to understand what any interaction with the app will do, including what data will be collected and who it will be shared with.",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process",
+      "page_title": "App Review Process",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 20,
+      "heading": "Security review",
+      "fact": "All developers must complete the Technical Design section of the build flow as part of app submission.",
+      "quote": "all developers must complete the Technical Design section of the build flow.",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process",
+      "page_title": "App Review Process",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 21,
+      "heading": "Security review",
+      "fact": "Security testing includes OWASP Top 10 assessments, web application scanning, manual testing, and checks for vulnerable libraries.",
+      "quote": "Apps are tested against the OWASP Top 10 risks and undergo a variety of assessments, including:",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process",
+      "page_title": "App Review Process",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 22,
+      "heading": "Remediation",
+      "fact": "If an app fails review, Zoom provides a report with reasons and remediation actions, and the developer can resubmit after completing them.",
+      "quote": "Once you have completed all open items you can resubmit the app for review.",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process",
+      "page_title": "App Review Process",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 23,
+      "heading": "Review timing",
+      "fact": "Review time varies with app quality, usability, feature quantity and function, and the clarity of descriptions, images, and videos.",
+      "quote": "An app's review time varies based on app quality, usability, quantity and function of features, and clarity of information (descriptions, images, videos).",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process",
+      "page_title": "App Review Process",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 24,
+      "heading": "Test plan",
+      "fact": "Provide a test plan link in the Release Notes section for every submission, including resubmissions.",
+      "quote": "A test plan is required for each submission, including re-submissions.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 25,
+      "heading": "Test plan",
+      "fact": "Include step-by-step instructions for both users when the integration requires two user accounts with specific data.",
+      "quote": "Step-by-step instructions for both users, covering app authorization, scopes, and all relevant functionality.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 26,
+      "heading": "Review credentials",
+      "fact": "Provide at least one test account in the App Submission screen when the use case calls for it.",
+      "quote": "If applicable for your use case, provide login credentials for at least one test account",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 27,
+      "heading": "Client credentials",
+      "fact": "Use the production client ID for an app's first review submission.",
+      "quote": "Use this for the initial review submission for new apps.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 28,
+      "heading": "Client credentials",
+      "fact": "Use the development client ID when submitting app updates.",
+      "quote": "Use this for submitting app updates.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 29,
+      "heading": "App listing URLs",
+      "fact": "Host app metadata and resource URLs on fully qualified domains owned by your company.",
+      "quote": "must be hosted on fully qualified domain names (FQDNs) owned by your company.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 30,
+      "heading": "User documentation",
+      "fact": "User documentation must explain how to add, use, and remove the app.",
+      "quote": "All apps must provide documentation to guide users on adding, using, and removing the app.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 31,
+      "heading": "User documentation",
+      "fact": "Explain in removal instructions how user data is handled after removal.",
+      "quote": "How user data is handled after removal.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 32,
+      "heading": "Scopes",
+      "fact": "Provide a justification and detailed testing instructions for every requested scope, and remove unused or redundant scopes.",
+      "quote": "Developers must provide justification and detailed testing instructions for each requested scope.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 33,
+      "heading": "Adding the app",
+      "fact": "Choose “From your site” when authorization should be limited to customers with an account or device at your company.",
+      "quote": "Use this option if you want to restrict app authorization to users who have an account or device with your company.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 34,
+      "heading": "Marketplace access controls",
+      "fact": "Zoom does not let developers restrict who can search for a Marketplace app.",
+      "quote": "There is no filter to limit who is able to search for your app.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/app-access",
+      "page_title": "Controlling app access on the Marketplace",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 35,
+      "heading": "Marketplace access controls",
+      "fact": "To limit who can add a published app, link it to a landing page on your domain using the “From your site” setting.",
+      "quote": "you can limit who is able to add your app by adding a landing page to your domain, then link that page to your app.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/app-access",
+      "page_title": "Controlling app access on the Marketplace",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 36,
+      "heading": "Marketplace access controls",
+      "fact": "If the landing page is a login page, only people with an existing service account can continue authorization.",
+      "quote": "only users with an existing account on your service can sign in and continue with app authorization.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/app-access",
+      "page_title": "Controlling app access on the Marketplace",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 37,
+      "heading": "Marketplace access controls",
+      "fact": "Configure the landing-page option in the app’s Production build flow under App Listing → App information → Adding Your App.",
+      "quote": "Open the build flow for your app, select Production at the top, and in the left navigation pane click App Listing.",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/app-access",
+      "page_title": "Controlling app access on the Marketplace",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 38,
+      "heading": "Adding the app",
+      "fact": "With “From the Marketplace,” users add the app from its listing, authorize it, and continue to the configured redirect URL.",
+      "quote": "Users will click **Add**, authorize the app, and then proceed to the redirect URL you specify.",
+      "url": "https://developers.zoom.us/docs/build-flow/app-listing/add-your-app",
+      "page_title": "Adding your app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 39,
+      "heading": "Adding the app",
+      "fact": "A noAuth app must use “From your site” and send users to the app site for integration information or onboarding.",
+      "quote": "For **noAuth apps** you must select **From your site**, which will redirect the user to your app's site",
+      "url": "https://developers.zoom.us/docs/build-flow/app-listing/add-your-app",
+      "page_title": "Adding your app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 40,
+      "heading": "Adding the app",
+      "fact": "A “From your site” destination must let unauthenticated visitors find product information and a way to become customers.",
+      "quote": "Provide unauthenticated users with product information and a path to become a customer.",
+      "url": "https://developers.zoom.us/docs/build-flow/app-listing/add-your-app",
+      "page_title": "Adding your app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 41,
+      "heading": "Customer admin approval",
+      "fact": "A customer's account owner or admin may have to approve an app before users can add it; users can submit a request when the listing shows “Request” instead of “Add.”",
+      "quote": "If you see **Request** instead of **Add**, your account owner or admin must approve the app before it can be added for use.",
+      "url": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0062865",
+      "page_title": "Adding and removing Marketplace Apps for personal use",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 42,
+      "heading": "Collaborators",
+      "fact": "You can assign internal developers view or edit permissions for app development and publishing.",
+      "quote": "You can assign specific permissions (view or edit) to any internal developer",
+      "url": "https://devforum.zoom.us/t/five-often-asked-questions-about-zoom-marketplace-app-submissions/77316",
+      "page_title": "Five Often-asked Questions About Zoom Marketplace App Submissions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 43,
+      "heading": "OAuth environments",
+      "fact": "App submissions have separate production and development client IDs and redirect URLs.",
+      "quote": "App submissions have a separate production and development client id and redirect URLs.",
+      "url": "https://devforum.zoom.us/t/five-often-asked-questions-about-zoom-marketplace-app-submissions/77316",
+      "page_title": "Five Often-asked Questions About Zoom Marketplace App Submissions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 44,
+      "heading": "Updating a published app",
+      "fact": "Submit changes to a published app through an update request.",
+      "quote": "you will need to do it via an UDPATE request.",
+      "url": "https://devforum.zoom.us/t/five-often-asked-questions-about-zoom-marketplace-app-submissions/77316",
+      "page_title": "Five Often-asked Questions About Zoom Marketplace App Submissions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 45,
+      "heading": "Review updates",
+      "fact": "Metadata-only updates may take less time to review than submissions involving other changes.",
+      "quote": "don’t need as much time to be reviewed by a Zoom reviewer if the only changes are made to the meta data of your app.",
+      "url": "https://devforum.zoom.us/t/five-often-asked-questions-about-zoom-marketplace-app-submissions/77316",
+      "page_title": "Five Often-asked Questions About Zoom Marketplace App Submissions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 46,
+      "heading": "Review updates",
+      "fact": "Scope changes may take longer because reviewers test each added or removed scope during functional review.",
+      "quote": "Zoom reviewers will need to test each additional scope/removal of scope",
+      "url": "https://devforum.zoom.us/t/five-often-asked-questions-about-zoom-marketplace-app-submissions/77316",
+      "page_title": "Five Often-asked Questions About Zoom Marketplace App Submissions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 47,
+      "heading": "Customer admin approval",
+      "fact": "A Zoom forum respondent says a customer admin may need the Marketplace Edit permission and membership in the role granted that permission to approve apps.",
+      "quote": "Just because you are an admin does not mean you can approve apps, you also need to have these users in this Role with that enabled.",
+      "url": "https://devforum.zoom.us/t/even-users-with-admin-role-cannot-approve-the-zoom-app/99544",
+      "page_title": "Even users with admin role cannot approve the Zoom app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 48,
+      "heading": "Customer admin approval",
+      "fact": "A Zoom forum respondent says Marketplace Edit permission is controlled through roles, so verify the specific customer admin is included in the role with that permission.",
+      "quote": "Yes as long as Marketplace Edit permission is granted and you check which users are in that Role.",
+      "url": "https://devforum.zoom.us/t/even-users-with-admin-role-cannot-approve-the-zoom-app/99544",
+      "page_title": "Even users with admin role cannot approve the Zoom app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 49,
+      "heading": "Create the app",
+      "fact": "Creating an OAuth app requires an account with developer permissions.",
+      "quote": "Use an account with developer permissions.",
+      "url": "https://godevelopers.zoom.us/docs/integrations/create",
+      "page_title": "Create an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 50,
+      "heading": "User documentation",
+      "fact": "If using Zoom features requires an account, subscription, or device, documentation should state those requirements and explain how users authorize and use the app once they meet them.",
+      "quote": "lists the requirements (account, subscription, device, etc.)",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/common-rejection-issues",
+      "page_title": "Common reasons for app submission rejection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 51,
+      "heading": "Review timing",
+      "fact": "Zoom responds to app submissions within 5 business days. This is not a deadline for approval.",
+      "quote": "The app review submission response time is within 5 business days.",
+      "url": "https://developers.zoom.us/blog/how-long-does-app-review-take",
+      "page_title": "How long does app review take",
+      "read_on": "2026-12-07",
+      "official": true
+    }
+  ],
+  "corrections": [
+    "Added [8][9] to support the domain-verification statement.",
+    "Changed step 3 to specify that the production client ID—not production credentials generally—is used for the initial review submission; the source distinguishes production and development client IDs and says to use the production ID for initial review.",
+    "Added [12] for the default publication of approved apps to general availability.",
+    "Changed the beta-app limit to match [7]: members of the developer’s Zoom account.",
+    "Replaced the unsupported implication that no wait information is stated with the review-time factors given in [23].",
+    "Fixed by hand: added that Zoom replies to submissions within 5 business days, and shortened the summary."
+  ],
+  "stats": {
+    "searches": 8,
+    "pages_read": 12,
+    "pages_failed": 0,
+    "quotes_rejected": 2,
+    "seconds": 108,
+    "cost_usd": 0.020324325000000004,
+    "ai_calls": 24,
+    "stopped_because": "Read 12 pages"
+  },
+  "self_registration": null
+}

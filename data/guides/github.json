@@ -1,0 +1,575 @@
+{
+  "slug": "github",
+  "app": "GitHub",
+  "created_at": "2026-12-07T09:15:34+00:00",
+  "model": "openai/gpt-6-luna",
+  "verdict": "No review found",
+  "summary": "GitHub lets you register an OAuth app, but organization owners may need to approve access to their organization’s resources [1][11]. Setup is manageable; building and securing the OAuth flow takes more work [26][27].",
+  "your_work": "Estimate: 1-2 days to register, build, and test a basic integration.",
+  "wait": "No review mentioned by GitHub",
+  "agent_can_do": "An AI agent can draft text, prepare forms, write code, and check settings.",
+  "you_must_do": "A person must sign in, accept any legal terms, and press submit.",
+  "gates": {
+    "supports_oauth": {
+      "answer": "yes",
+      "notes": [
+        1,
+        2
+      ]
+    },
+    "self_serve": {
+      "answer": "yes",
+      "notes": [
+        1,
+        2
+      ]
+    },
+    "review_before_customers": {
+      "answer": "unknown",
+      "notes": []
+    },
+    "security_assessment": {
+      "answer": "unknown",
+      "notes": []
+    },
+    "blocked_for_new_company": {
+      "answer": "no",
+      "notes": [
+        1,
+        2
+      ]
+    }
+  },
+  "body": "## Choose the app type\n\n1. **You**: Decide whether an OAuth app fits. OAuth apps act only on behalf of a user; GitHub recommends considering a GitHub App instead, which can act for a user or independently. [7]\n\n| Route | What to know |\n|---|---|\n| OAuth app | Acts only on behalf of a user. [7] |\n| GitHub App | Can act on behalf of a user or independently. [7] |\n\n## Today: register and build\n\n2. **You**: On github.com, go to Settings → Developer settings → OAuth apps → New OAuth App, under your personal account or an organization where you have administrative access. [1][2]\n\n3. **You**: Enter the app name, full website URL, and authorization callback URL. The description is optional. You can register up to 10 callback URLs; a personal account or organization can own up to 100 OAuth apps. [3][4][6]\n\n4. **Agent**: Implement the OAuth flow and callback. Request only scopes needed for the app, and handle users granting fewer scopes or changing them later. GitHub shows requested scopes during authorization. [22][23][24][26]\n   - For a public client, use authorization code with PKCE rather than device flow. Enable Device Flow at registration only for constrained environments such as CLIs, IoT devices, or headless systems. [5][27][28]\n   - For a website or web app, encrypt tokens on the back end and consider storing refresh tokens separately from active access tokens. [29]\n   - Use stable user IDs, check current organization membership, access, and SSO status at sign-in, and track organization or enterprise context for stored data. [30][31][32]\n   - If access is limited to certain organizations or enterprises, check membership at sign-in. Give users a way to delete their data without contacting support. [33][35]\n\n5. **Agent**: Make the app handle reduced access and scope changes. OAuth scopes limit token access; they do not grant permissions beyond what the user already has. GitHub OAuth tokens cannot provide more access than the user already has, and OAuth apps cannot request read-only source-code access. [21][22][23][25][45][46]\n\n## Before customers connect\n\n6. **You**: If using a wildcard callback URL, enable it only when necessary and when you control every matching subdomain and path. GitHub warns wildcard matching can expose authorization codes. [34]\n\n7. **You**: Check whether target organizations restrict OAuth app access. New organizations have restrictions enabled by default; members and outside collaborators must request owner approval before authorizing a non-privileged app for organization resources. Privileged OAuth apps can bypass the restriction. Organization owners review requests in Settings → Third-party Access → OAuth app policy. [10][11][12][14][15]\n   - Approval is for the organization, not individual repositories. If the organization does not approve the app, it can access only that organization's public resources. [20][48]\n   - Users can still authorize the app for their personal account even if organization app access requests are disabled. [17][19]\n\n8. **Agent drafts, you submit**: If you plan a Marketplace listing, prepare its listing information and submit a completed listing from Overview using Request publish. Marketplace requirements apply to listings, not OAuth registration or authorization. [36][41]\n   - A listing needs a valid privacy-policy link and support contact, and must offer functionality beyond authentication. For a paid OAuth app, the app also needs at least 200 users, verified-publisher organization ownership, and monthly and annual billing. [37][38][39][40][51]\n   - After submission, an onboarding expert contacts the publisher with additional information. The review duration is not known. [42]\n\n## While customers connect\n\n9. **You**: Tell customers they need a verified email address to authorize the app. Flagged or restricted accounts cannot authorize a third-party app while the restriction remains. [43][44]\n\n10. **Agent**: Handle organization approval and SAML SSO blockers in the product flow. A user with a linked identity in an organization using SAML SSO needs an active SAML session for that organization each time they authorize the app. [11][15][49]\n\n| Timing or limit | What to expect |\n|---|---|\n| Authorization | No duration is known. [43][44] |\n| New OAuth apps registered on GitHub.com starting January 5, 2027 | They will support only expiring user access tokens. [9] |\n| Expiring tokens | Access tokens last eight hours; refresh tokens last six months. [50] |\n| Marketplace listing review | An onboarding expert contacts the publisher; duration is not known. [42] |\n\n## What we could not confirm\n\n- How long OAuth app registration or organization approval takes.\n- Whether GitHub reviews or approves OAuth apps before customers can authorize them.\n- Exact Marketplace review duration.\n- Whether any additional app requirements apply to your particular use case.",
+  "facts": [
+    {
+      "id": 1,
+      "heading": "OAuth app registration",
+      "fact": "You can register an OAuth app under your personal account or an organization where you have administrative access.",
+      "quote": "You can create and register an OAuth app under your personal account or under any organization you have administrative access to.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "page_title": "Creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 2,
+      "heading": "OAuth app registration",
+      "fact": "To register an app, go to Settings → Developer settings → OAuth apps → New OAuth App.",
+      "quote": "In the left sidebar, click OAuth apps.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "page_title": "Creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 3,
+      "heading": "OAuth app registration",
+      "fact": "During registration, provide the app name, full website URL, and authorization callback URL; the description is optional.",
+      "quote": "In \"Homepage URL\", type the full URL to your app's website.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "page_title": "Creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 4,
+      "heading": "OAuth app registration",
+      "fact": "An OAuth app can have up to 10 callback URLs.",
+      "quote": "You can enter up to 10 callback URLs.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "page_title": "Creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 5,
+      "heading": "OAuth app registration",
+      "fact": "Enable Device Flow during registration if the app will use it to identify and authorize users.",
+      "quote": "If your OAuth app will use the device flow to identify and authorize users, click Enable Device Flow.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "page_title": "Creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 6,
+      "heading": "OAuth app registration",
+      "fact": "A personal account or organization can own up to 100 OAuth apps.",
+      "quote": "A user or organization can own up to 100 OAuth apps.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "page_title": "Creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 7,
+      "heading": "Choosing an app type",
+      "fact": "OAuth apps act only on behalf of a user, while GitHub Apps can act on behalf of a user or independently.",
+      "quote": "OAuth apps can only act on behalf of a user while GitHub Apps can either act on behalf of a user or independently of a user.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "page_title": "Creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 8,
+      "heading": "Choosing an app type",
+      "fact": "GitHub recommends considering a GitHub App instead of an OAuth app.",
+      "quote": "Consider building a GitHub App instead of an OAuth app.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "page_title": "Creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 9,
+      "heading": "Token expiration",
+      "fact": "Starting January 5, 2027, newly registered GitHub.com OAuth apps will only support expiring user access tokens.",
+      "quote": "Starting January 5, 2027, newly registered GitHub Apps and OAuth apps on GitHub.com will only support expiring user access tokens.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "page_title": "Creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 10,
+      "heading": "Privileged OAuth apps",
+      "fact": "Only OAuth apps owned by GitHub receive privileged capabilities that can bypass an organization's OAuth app access restriction; a developer's own app is not described as eligible.",
+      "quote": "Some OAuth apps are privileged apps, owned by GitHub, that are granted special capabilities.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/privileged-oauth-apps",
+      "page_title": "Privileged OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 11,
+      "heading": "Organization approval",
+      "fact": "When OAuth app access restrictions are enabled, organization members and outside collaborators must request approval from an organization owner before authorizing an app for organization resources.",
+      "quote": "members and outside collaborators must request approval from an organization owner before they can authorize an OAuth app",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+      "page_title": "Approving OAuth apps for your organization",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 12,
+      "heading": "Organization approval",
+      "fact": "Organization owners can review a requested OAuth app under organization Settings → Third-party Access → OAuth app policy, then grant access.",
+      "quote": "In the \"Third-party Access\" section of the sidebar, click **OAuth app policy**.",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+      "page_title": "Approving OAuth apps for your organization",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 13,
+      "heading": "Organization approval",
+      "fact": "Organization owners can allow or disallow outside collaborators to request access for unapproved OAuth apps and GitHub Apps.",
+      "quote": "Organization owners can choose whether to allow outside collaborators to request access for unapproved OAuth apps and GitHub Apps.",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+      "page_title": "Approving OAuth apps for your organization",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 14,
+      "heading": "Organization approval",
+      "fact": "New GitHub organizations have OAuth app access restrictions enabled by default.",
+      "quote": "When you create a new organization, OAuth app access restrictions are enabled by default.",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "page_title": "About OAuth app access restrictions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 15,
+      "heading": "Organization approval",
+      "fact": "When restrictions are enabled, members and outside collaborators cannot authorize an OAuth app for organization resources until they request owner approval.",
+      "quote": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests.",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "page_title": "About OAuth app access restrictions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 16,
+      "heading": "Organization approval",
+      "fact": "When an organization owner first enables restrictions, OAuth apps immediately lose access to that organization's resources.",
+      "quote": "OAuth apps immediately lose access to the organization's resources.",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "page_title": "About OAuth app access restrictions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 17,
+      "heading": "Organization approval",
+      "fact": "Organization owners can disable members' and outside collaborators' ability to request access for unapproved OAuth apps.",
+      "quote": "You can control if members or outside collaborators are able to request unapproved apps for your organization.",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations",
+      "page_title": "Limiting OAuth app and GitHub App access requests and installations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 18,
+      "heading": "Organization approval",
+      "fact": "App access requests are enabled by default for organizations.",
+      "quote": "By default, app access requests are enabled.",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations",
+      "page_title": "Limiting OAuth app and GitHub App access requests and installations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 19,
+      "heading": "Organization approval",
+      "fact": "Users can still authorize an OAuth app for their personal account even if organization app access requests are disabled.",
+      "quote": "Users can still consent to apps for use in their personal accounts",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations",
+      "page_title": "Limiting OAuth app and GitHub App access requests and installations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 20,
+      "heading": "Organization approval",
+      "fact": "OAuth apps require organization approval by default and cannot be approved for individual repositories.",
+      "quote": "OAuth apps require organization approval by default and cannot be approved on a per-repository basis.",
+      "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations",
+      "page_title": "Limiting OAuth app and GitHub App access requests and installations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 21,
+      "heading": "OAuth permissions",
+      "fact": "OAuth scopes limit token access but do not grant permissions beyond those the user already has.",
+      "quote": "Scopes limit access for OAuth tokens. They do not grant any additional permission beyond that which the user already has.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps",
+      "page_title": "Building OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 22,
+      "heading": "OAuth scopes",
+      "fact": "GitHub displays an OAuth app’s requested scopes to users on its authorization form.",
+      "quote": "requested scopes are displayed to the user on the authorization form",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "page_title": "Scopes for OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 23,
+      "heading": "OAuth scopes",
+      "fact": "Users can grant fewer scopes than the app requested, so the app should handle reduced access and communicate resulting limits.",
+      "quote": "applications can warn or otherwise communicate with their users that they will see reduced functionality",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "page_title": "Scopes for OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 24,
+      "heading": "OAuth scopes",
+      "fact": "Users can change token scopes after completing the OAuth flow, so the app should account for scope changes.",
+      "quote": "users can edit token scopes after the OAuth flow is completed.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "page_title": "Scopes for OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 25,
+      "heading": "OAuth scopes",
+      "fact": "GitHub says OAuth scopes limit token access but do not grant permissions beyond the user’s existing permissions.",
+      "quote": "They do not grant any additional permission beyond that which the user already has.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "page_title": "Scopes for OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 26,
+      "heading": "OAuth app security",
+      "fact": "Request only the OAuth scopes your app needs for its intended functionality.",
+      "quote": "Your OAuth app should only request the scopes that the app needs to perform its intended functionality.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 27,
+      "heading": "OAuth app security",
+      "fact": "For a public client, such as a native app, CLI, or single-page web app, GitHub says the client secret cannot be secured and recommends PKCE.",
+      "quote": "If your app is a public client (a native app that runs on the user's device, CLI utility, or single-page web application), you cannot secure your client secret.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 28,
+      "heading": "OAuth app security",
+      "fact": "Prefer authorization code with PKCE over device flow for public clients; enable device flow only for constrained environments such as CLIs, IoT devices, or headless systems.",
+      "quote": "do not enable the device flow for your application unless you are using the app in a constrained environment (CLIs, IoT devices, or headless systems).",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 29,
+      "heading": "OAuth app security",
+      "fact": "For website or web-app tokens, encrypt them on the back end and consider storing refresh tokens separately from active access tokens.",
+      "quote": "If your app is a website or web app, you should encrypt the tokens on your back end and ensure there is security around the systems that can access the tokens.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 30,
+      "heading": "OAuth app security",
+      "fact": "For each sign-in, check the user's current organization memberships, access, and SSO status before granting access to data.",
+      "quote": "Each sign in requires fresh checks around their memberships, access, and their current SSO status.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 31,
+      "heading": "OAuth app security",
+      "fact": "Use stable user IDs rather than mutable identifiers such as handles, organization slugs, or email addresses to identify users in your database.",
+      "quote": "Never use identifiers that can change over time, including user handles, organization slugs, or email addresses.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 32,
+      "heading": "OAuth app security",
+      "fact": "Track the organization or enterprise context for stored user data to avoid exposing data after a user changes roles or leaves an organization.",
+      "quote": "This will help ensure you don't leak sensitive information if a user switches roles.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 33,
+      "heading": "OAuth app security",
+      "fact": "If the app is intended only for members of certain organizations or enterprises, check membership when users sign in.",
+      "quote": "If you intend an app to be used only by members of your organization or enterprise, you should check the user's membership status when the user signs in to your app.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 34,
+      "heading": "OAuth app security",
+      "fact": "GitHub says wildcard callback URL matching can expose authorization codes and should be enabled only when necessary and when all matching subdomains and paths are controlled.",
+      "quote": "Only enable wildcard matching if you absolutely need it and you are entirely certain that you control all possible subdomains and paths of the callback URL.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 35,
+      "heading": "OAuth app security",
+      "fact": "GitHub recommends giving users a way to delete their data without contacting support.",
+      "quote": "Users should not need to email or call a support person in order to delete their data.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 36,
+      "heading": "GitHub Marketplace listing (optional)",
+      "fact": "Marketplace publication requirements apply to app listings only, not to registering or authorizing an OAuth app.",
+      "quote": "This article applies to publishing apps in GitHub Marketplace only.",
+      "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+      "page_title": "Requirements for listing an app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 37,
+      "heading": "GitHub Marketplace listing (optional)",
+      "fact": "A paid Marketplace listing for an OAuth app requires at least 200 users.",
+      "quote": "OAuth apps should have a minimum of 200 users.",
+      "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+      "page_title": "Requirements for listing an app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 38,
+      "heading": "GitHub Marketplace listing (optional)",
+      "fact": "To publish a paid app listing, the app must be owned by an organization that is a verified publisher.",
+      "quote": "your app must be owned by an organization that is a verified publisher.",
+      "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+      "page_title": "Requirements for listing an app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 39,
+      "heading": "GitHub Marketplace listing (optional)",
+      "fact": "A Marketplace listing must include a valid privacy-policy link and support contact method.",
+      "quote": "Listings must have a valid link to a privacy policy.",
+      "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+      "page_title": "Requirements for listing an app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 40,
+      "heading": "GitHub Marketplace listing (optional)",
+      "fact": "A Marketplace listing must offer app functionality beyond authentication.",
+      "quote": "Apps must provide value to customers and integrate with the platform in some way beyond authentication.",
+      "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+      "page_title": "Requirements for listing an app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 41,
+      "heading": "GitHub Marketplace listing (optional)",
+      "fact": "To submit a completed GitHub Marketplace app listing, open its Overview in the left sidebar and click Request publish.",
+      "quote": "To submit your completed app listing, click **Request publish**.",
+      "url": "https://docs.github.com/en/apps/github-marketplace/listing-an-app-on-github-marketplace/submitting-your-listing-for-publication",
+      "page_title": "Submitting your listing for publication",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 42,
+      "heading": "GitHub Marketplace listing (optional)",
+      "fact": "After a Marketplace listing is submitted, an onboarding expert will contact the publisher with additional information.",
+      "quote": "An onboarding expert will reach out to you with additional information.",
+      "url": "https://docs.github.com/en/apps/github-marketplace/listing-an-app-on-github-marketplace/submitting-your-listing-for-publication",
+      "page_title": "Submitting your listing for publication",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 43,
+      "heading": "Customer authorization prerequisites",
+      "fact": "A GitHub user must verify their email address before authorizing an OAuth app.",
+      "quote": "You must verify your email address before you can authorize an OAuth app.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "page_title": "Authorizing OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 44,
+      "heading": "Customer authorization blockers",
+      "fact": "A flagged or restricted account cannot authorize a third-party app while the restriction remains in place.",
+      "quote": "Retrying the authorization flow won't resolve the error while the restriction remains.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "page_title": "Authorizing OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 45,
+      "heading": "OAuth scope limits",
+      "fact": "GitHub OAuth tokens cannot provide a user with more access than that user already has.",
+      "quote": "A token cannot grant additional access capabilities to a user.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "page_title": "Authorizing OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 46,
+      "heading": "OAuth scope limits",
+      "fact": "GitHub does not currently let OAuth apps request read-only access to source code.",
+      "quote": "Currently, you can't scope source code access to read-only.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "page_title": "Authorizing OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 47,
+      "heading": "Organization approval",
+      "fact": "For an organization without OAuth app access restrictions, authorizing an app for a user's personal account also automatically authorizes it for that organization's resources.",
+      "quote": "the application will automatically be authorized for access to that organization's resources.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "page_title": "Authorizing OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 48,
+      "heading": "Organization approval",
+      "fact": "If an organization with access restrictions does not approve an OAuth app, the app can access only that organization's public resources.",
+      "quote": "If the organization does not approve the application, then the application will only be able to access the organization's public resources.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "page_title": "Authorizing OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 49,
+      "heading": "SAML single sign-on",
+      "fact": "A user with a linked identity in an organization using SAML SSO must have an active SAML session for that organization each time they authorize an OAuth app.",
+      "quote": "you must have an active SAML session for each organization each time you authorize an OAuth app.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
+      "page_title": "Authorizing OAuth apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 50,
+      "heading": "Token expiration",
+      "fact": "When an OAuth app uses expiring access tokens, the access token lasts eight hours and the refresh token lasts six months.",
+      "quote": "The access token expires after eight hours, and the refresh token expires after six months.",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+      "page_title": "Best practices for creating an OAuth app",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 51,
+      "heading": "GitHub Marketplace listing (optional)",
+      "fact": "A paid Marketplace app must support both monthly and annual billing for paid subscriptions.",
+      "quote": "Apps must support both monthly and annual billing for paid subscriptions purchases.",
+      "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+      "page_title": "Requirements for listing an app",
+      "read_on": "2026-12-07",
+      "official": true
+    }
+  ],
+  "corrections": [
+    "Added [22][23] to the scope-limiting statement: those cited passages directly support that scopes do not grant additional permission and that users can reduce or change scopes.",
+    "Added [11][15] to support the organization-approval guidance.",
+    "Specified that the January 5, 2027 token requirement applies to apps registered on GitHub.com.",
+    "Added the privileged-app exception because GitHub says privileged OAuth apps can bypass organization restrictions.",
+    "Limited the 200-user paid-listing requirement to OAuth apps; GitHub Apps have a different installation threshold.",
+    "Fixed by hand: the verdict was “Ready today”, but no source says outright that GitHub never reviews OAuth apps."
+  ],
+  "stats": {
+    "searches": 8,
+    "pages_read": 12,
+    "pages_failed": 0,
+    "quotes_rejected": 0,
+    "seconds": 81,
+    "cost_usd": 0.0236362,
+    "ai_calls": 24,
+    "stopped_because": "Read 12 pages"
+  },
+  "self_registration": null
+}

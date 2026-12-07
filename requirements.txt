@@ -1,0 +1,20 @@
+# website
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+markdown-it-py
+
+# reading web pages
+httpx
+beautifulsoup4
+lxml
+markdownify
+
+# AI (OpenRouter speaks the same language as the OpenAI library)
+openai
+pydantic
+python-dotenv
+
+# tests
+pytest

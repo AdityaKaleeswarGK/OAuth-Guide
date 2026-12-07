@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ g.app }}: getting an OAuth app approved{% endblock %}
+{% block description %}{{ g.verdict }}. {{ g.summary | plain }}{% endblock %}
+{% block main %}
+<article>
+  <div class="guide-head">
+    <p class="verdict v-{{ verdicts[g.verdict][0] }}">{{ g.verdict }}</p>
+    <h1>{{ g.app }}</h1>
+    <p class="lead">{{ g.summary | cite | safe }}</p>
+    <div class="actions">
+      <button type="button" data-copy="agent-text">Copy for my coding agent</button>
+      <button type="button" class="second" data-copy="markdown-text">Copy as Markdown</button>
+      <button type="button" class="second" data-copy-link>Copy link</button>
+    </div>
+  </div>
+
+  <dl class="box">
+    <div><dt>Your work</dt><dd>{{ g.your_work | cite | safe }}</dd></div>
+    <div><dt>The wait</dt><dd>{{ g.wait | cite | safe }}</dd></div>
+    <div><dt>An agent can</dt><dd>{{ g.agent_can_do | cite | safe }}</dd></div>
+    <div><dt>Only you can</dt><dd>{{ g.you_must_do | cite | safe }}</dd></div>
+  </dl>
+
+  {% if composio == "managed" %}
+  <p class="tip"><strong>You may not need this.</strong> Composio already has an OAuth app for {{ g.app }} that your users can connect through. <a href="https://docs.composio.dev/toolkits/managed-auth">Check Composio’s list</a></p>
+  {% elif composio == "bring your own" %}
+  <p class="tip">Composio works with {{ g.app }}, but you need to bring your own OAuth app. <a href="https://docs.composio.dev/toolkits/managed-auth">Check Composio’s list</a></p>
+  {% endif %}
+  {% if g.self_registration %}
+  <p class="tip"><strong>An agent may be able to register by itself.</strong> {{ g.app }} advertises automatic registration at <code>{{ g.self_registration }}</code>. We haven’t tried it, and it may not give access to the normal API.</p>
+  {% endif %}
+
+  <div class="body">{{ body | safe }}</div>
+
+  <section class="evidence">
+    <h2>Evidence</h2>
+    <p class="quiet">Read by an AI agent on {{ g.created_at[:10] }}. Each quote was found on its page, or in the search engine’s copy of it. Rules change, so open the source before you rely on it.</p>
+    {% if checks %}<p><a href="/verification#{{ g.slug }}">We checked {{ checks | length }} claims from this guide again</a></p>{% endif %}
+    <details>
+      <summary>{{ used | length }} facts used in this guide</summary>
+      <ol class="facts">{% for f in used %}{% include "_fact.html" %}{% endfor %}</ol>
+    </details>
+    {% if unused %}
+    <details>
+      <summary>{{ unused | length }} more facts it found</summary>
+      <ol class="facts">{% for f in unused %}{% include "_fact.html" %}{% endfor %}</ol>
+    </details>
+    {% endif %}
+    {% if g.corrections %}
+    <details>
+      <summary>{{ g.corrections | length }} {{ "fix" if g.corrections | length == 1 else "fixes" }} made before publishing</summary>
+      <ul class="facts">{% for c in g.corrections %}<li>{{ c }}</li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+    <details>
+      <summary>How this guide was made</summary>
+      <ul class="facts">
+        <li>Verdict: {{ verdicts[g.verdict][1] }} Fixed rules choose it, not the AI.</li>
+        <li>{{ g.stats.searches }} searches, {{ g.stats.pages_read }} pages read, {{ g.stats.pages_failed }} that would not open.</li>
+        <li>{{ g.stats.quotes_rejected }} facts thrown out because the quote was not on the page.</li>
+        <li>Stopped because: {{ g.stats.stopped_because | lower }}.</li>
+        <li>{{ g.stats.seconds }} seconds and {{ "%.1f" | format(g.stats.cost_usd * 100) }} cents of AI ({{ g.model }}).</li>
+      </ul>
+    </details>
+    <form action="/runs" method="post">
+      <input type="hidden" name="app" value="{{ g.app }}"><input type="hidden" name="again" value="true">
+      <button type="submit" class="second">Research {{ g.app }} again</button>
+    </form>
+  </section>
+</article>
+<div id="pop" class="pop" hidden></div>
+<textarea id="agent-text" hidden>{{ for_agent }}</textarea>
+<textarea id="markdown-text" hidden>{{ markdown }}</textarea>
+{% endblock %}
+{% block scripts %}<script src="/static/guide.js" defer></script>{% endblock %}

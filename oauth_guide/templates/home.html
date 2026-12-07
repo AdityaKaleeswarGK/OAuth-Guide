@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <h1>Before your users can click “Connect”</h1>
+  <p class="lead">You may need to create an OAuth app and get it approved. Name any app. An agent will read its documentation while you watch, then write you a guide you can share.</p>
+  {% include "_search.html" %}
+  <p class="quiet">Takes about two minutes.</p>
+</section>
+<section id="guides">
+  <h2>Finished guides</h2>
+  {% if library %}{% with guides = library, dated = false %}{% include "_rows.html" %}{% endwith %}
+  {% else %}<p class="quiet">None yet. Make the first one above.</p>{% endif %}
+</section>
+{% if recent %}
+<section>
+  <h2>Made by visitors</h2>
+  {% with guides = recent, dated = true %}{% include "_rows.html" %}{% endwith %}
+</section>
+{% endif %}
+{% endblock %}

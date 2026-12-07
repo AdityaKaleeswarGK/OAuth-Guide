@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}How we checked the guides{% endblock %}
+{% block main %}
+<section class="hero">
+  <h1>How we checked the guides</h1>
+  <p class="lead">We took {{ checks | length }} claims that people would act on, opened the official source for each one, and compared them. We chose important claims on purpose, so this is not a random sample.</p>
+  <dl class="counts">
+    <div><dt>Correct</dt><dd>{{ checks | selectattr("result", "equalto", "correct") | list | length }}</dd></div>
+    <div><dt>Wrong or misleading, now fixed</dt><dd>{{ checks | selectattr("result", "equalto", "corrected") | list | length }}</dd></div>
+    <div><dt>Couldn’t confirm</dt><dd>{{ checks | selectattr("result", "equalto", "unverified") | list | length }}</dd></div>
+  </dl>
+  <p class="quiet">Checked on 7 December 2026 by Claude, a different AI from the one that writes the guides. No one has created these apps or sent them for review yet, so nothing here is “tested by hand”.</p>
+</section>
+
+<section>
+  <h2>What the checks changed</h2>
+  <ul class="plain-list">
+    <li><strong>The summary is now fact-checked too.</strong> Zoom’s said anyone could connect through a private app. The sources didn’t say that.</li>
+    <li><strong>The agent now looks for recent rule changes.</strong> It had missed a 2025 Slack rule that matters to any business.</li>
+    <li><strong>“No review found” is now its own verdict.</strong> Documentation that doesn’t mention review is not proof that there is none.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Does the agent help?</h2>
+  <p>Before making any guide, we wrote down 12 facts from official pages about Spotify, Pipedrive and Gmail, then looked for them in each guide.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Method</th><th>Facts found</th><th>Gives sources</th></tr></thead>
+    <tbody>
+      <tr><td>Our agent</td><td>11 to 12 of 12</td><td>Yes</td></tr>
+      <tr><td>The same AI without the web</td><td>8 to 9 of 12</td><td>No</td></tr>
+    </tbody>
+  </table></div>
+  <p class="quiet">We improved the agent using these same three apps, so expect it to do worse on others.</p>
+</section>
+
+<section>
+  <h2>Every claim we checked</h2>
+  {% for app in checks | groupby("app") %}
+  <h3 id="{{ app.list[0].guide }}"><a href="/guides/{{ app.list[0].guide }}">{{ app.grouper }}</a></h3>
+  <ul class="checks">
+    {% for c in app.list %}
+    <li>
+      <span class="verdict v-{{ {'correct': 'go', 'corrected': 'slow', 'unverified': 'none'}[c.result] }}">{{ {'correct': 'Correct', 'corrected': 'Fixed', 'unverified': 'Couldn’t confirm'}[c.result] }}</span>
+      <div><p>{{ c.claim }}</p>{% if c.note %}<p class="quiet">{{ c.note }}</p>{% endif %}<p class="source"><a href="{{ c.source }}" rel="noopener">Source</a></p></div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+{% endblock %}

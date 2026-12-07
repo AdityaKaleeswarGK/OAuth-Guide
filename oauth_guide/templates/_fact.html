@@ -1,0 +1,5 @@
+<li id="n{{ f.id }}" value="{{ f.id }}">
+  <p>{{ f.fact }}</p>
+  <blockquote>{{ f.quote }}</blockquote>
+  <p class="source"><a href="{{ f.url }}" rel="noopener nofollow">{{ f.page_title }}</a>{% if not f.official %} <span class="other">Not the provider’s own page</span>{% endif %}</p>
+</li>

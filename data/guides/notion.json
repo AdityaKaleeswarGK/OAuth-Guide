@@ -1,0 +1,438 @@
+{
+  "slug": "notion",
+  "app": "Notion",
+  "created_at": "2026-12-07T08:53:46+00:00",
+  "model": "openai/gpt-6-luna",
+  "verdict": "Ready today",
+  "summary": "Users in any Notion workspace can authorize an unlisted public OAuth integration without Marketplace review [9][12]. Setup is moderate: configure the OAuth connection and handle code exchange on a server you control [4][33].",
+  "your_work": "Estimate: 2–4 hours for setup and a basic authorization flow; more if you build a Marketplace listing.",
+  "wait": "No approval wait for unlisted OAuth; Marketplace response: 5–10 business days [17][20].",
+  "agent_can_do": "An AI agent can draft listing materials, write the OAuth code, and check settings [15][32].",
+  "you_must_do": "You must configure the connection in Notion and, if you want a Marketplace listing, submit it and respond to review requests [3][14][23].",
+  "gates": {
+    "supports_oauth": {
+      "answer": "yes",
+      "notes": [
+        1,
+        4
+      ]
+    },
+    "self_serve": {
+      "answer": "yes",
+      "notes": [
+        3,
+        20
+      ]
+    },
+    "review_before_customers": {
+      "answer": "no",
+      "notes": [
+        9,
+        12,
+        31
+      ]
+    },
+    "security_assessment": {
+      "answer": "no",
+      "notes": [
+        11,
+        22
+      ]
+    },
+    "blocked_for_new_company": {
+      "answer": "unknown",
+      "notes": [
+        9,
+        10
+      ]
+    }
+  },
+  "body": "## Steps\n\n1. **You**: Go to the Notion Developer portal, open **Developer connections**, and select **New connection** to create an integration. [3]\n2. **You**: Choose the route that matches how customers will install the integration. Start with a public OAuth connection that is not listed if customers need to connect now; choose **Any workspace** for broad access. Marketplace listing is optional and requires security review. [9][10][11][12]\n   - **Selected workspaces** limits installation to those workspaces and cannot be listed on the Marketplace. [2]\n   - Installation scope is fixed at creation, so moving from selected workspaces to Marketplace eligibility requires a new connection. [13]\n3. **You**: Configure OAuth, add redirect URIs, and choose **Any workspace** or one or more workspaces under **Installable in**. The workspace active during creation becomes the development workspace and cannot later be changed. [4][5][9]\n4. **You**: On the Configuration tab, choose the capabilities the app needs and retrieve the OAuth client ID and client secret. For a public app, add any development-workspace members or groups who should manage the connection; only full workspace members can be owners. [6][34][35]\n5. **Agent**: Implement OAuth code exchange on a server you control, using the client secret there. Notion’s token endpoints do not send CORS headers. [32][33]\n6. **Agent**: Build and test the authorization flow using the configured client credentials and redirect URI. Marketplace submission or review is not required to begin OAuth authorization. [20]\n7. **Agent drafts, you submit**: If you want a Marketplace listing, prepare its name and description, category and tags, listing images and logo, and the public connection to associate with it. Check that the description is clear and accurate, and that the work meets Notion’s privacy, security, quality, and other listing standards. [15][24][25][27]\n8. **You**: Submit the listing from the Marketplace listing dashboard: choose **Listings > Connections**, then **Drafts > Publish a connection**. [14]\n9. **You**: While Notion reviews the listing, watch your email for a response and cooperate promptly with any review requests. Notion may ask for information, documentation, interviews, testing, code review, scans, or source code. [17][22][23]\n10. **Agent**: Complete any implementation or documentation updates after you review Notion’s feedback; **You**: resubmit the listing after making requested changes. [19]\n\n## Routes and timing\n\n| Route | What it means | Timing |\n|---|---|---|\n| Public OAuth, not listed | Users in any workspace can authorize the app; listing is optional. [9][10][31] | OAuth can begin once client credentials and the redirect URI are configured; review is not required. [20] |\n| Marketplace listing | A public connection is submitted for listing and must undergo security review. [11][16] | Expect a response within 5–10 business days after submission. [17] |\n\n## What could stop or delay you\n\n- A selected-workspace connection cannot be listed; changing its scope requires creating a new connection. [2][13]\n- The page picker only shows pages or databases the authorizing user can fully access. Selecting a parent page also grants access to its child pages. [21][30]\n- Notion may reject or remove a listing for brand or trademark issues, quality concerns, or failure to meet its standards. [18][24]\n- Marketplace work must respect privacy and data security, explain how personal information is used, and comply with applicable data protection regulations. [25]\n- Marketplace work must not use unauthorized third-party intellectual property or enable risky or illegal use cases. [26]\n- Marketplace creators must not imply that Notion endorses, certifies, or is affiliated with their work. [29]\n- Notion may introduce Marketplace fees and says it will give advance notice. [37]\n\n## What your AI agent can do\n\n- Implement the server-side OAuth code exchange and authorization flow after you configure the credentials and redirect URI. [20][32][33]\n- Draft the Marketplace listing materials for you to review and submit. [14][15]\n\n## What we could not confirm\n\n- Public OAuth connection prerequisites or restrictions beyond installation scope are not known. [9][10]\n- Whether Notion has OAuth-specific review criteria distinct from Marketplace listing review is not known. [11][16]",
+  "facts": [
+    {
+      "id": 1,
+      "heading": "Choose integration type and scope",
+      "fact": "Use an OAuth integration when each user must authorize their own access to Notion content.",
+      "quote": "Use an OAuth integration when your internal tool needs to act on behalf of each person who uses it.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
+      "page_title": "OAuth integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 2,
+      "heading": "Choose integration type and scope",
+      "fact": "An OAuth integration created with selected workspaces can only be installed in those workspaces and cannot be listed on the Marketplace.",
+      "quote": "Only those workspaces can install it, and it cannot be listed on the Marketplace.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
+      "page_title": "OAuth integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 3,
+      "heading": "Create and configure",
+      "fact": "Create an integration from Developer connections in the Developer portal by selecting New connection.",
+      "quote": "Go to Developer connections in the Developer portal and select New connection.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
+      "page_title": "OAuth integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 4,
+      "heading": "Create and configure",
+      "fact": "Set the authentication method to OAuth, add redirect URIs, and choose one or more workspaces under Installable in.",
+      "quote": "Under Authentication method, choose OAuth, and add your redirect URIs.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
+      "page_title": "OAuth integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 5,
+      "heading": "Create and configure",
+      "fact": "The workspace active when you create the connection becomes its development workspace and cannot later be changed.",
+      "quote": "The workspace you're in becomes the integration's development workspace.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
+      "page_title": "OAuth integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 6,
+      "heading": "Credentials and capabilities",
+      "fact": "Choose the capabilities the app needs on its Configuration tab, where the OAuth client ID and client secret are available.",
+      "quote": "Then copy your OAuth client ID and OAuth client secret from the same tab.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
+      "page_title": "OAuth integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 7,
+      "heading": "User authorization",
+      "fact": "Each user authorizes the integration separately, and only that user can interact with the connection in their workspace.",
+      "quote": "If multiple members in a workspace want to use the same OAuth integration, each user needs to complete the authorization flow individually.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
+      "page_title": "OAuth integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 8,
+      "heading": "User authorization",
+      "fact": "During authorization, users select which pages to grant the connection access to using the page picker.",
+      "quote": "The user selects which pages to grant the connection access to using the page picker.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
+      "page_title": "OAuth integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 9,
+      "heading": "Public integration eligibility",
+      "fact": "A public OAuth integration can be installed in any Notion workspace when its installation scope is set to Any workspace.",
+      "quote": "A public integration is an OAuth integration that users can install in any Notion workspace.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "page_title": "Public integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 10,
+      "heading": "Public integration eligibility",
+      "fact": "Choosing Any workspace makes the integration eligible for Marketplace listing, but listing is optional.",
+      "quote": "This makes the integration eligible for Marketplace listing, subject to review. Listing is optional.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "page_title": "Public integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 11,
+      "heading": "Marketplace review",
+      "fact": "Notion requires a security review before a public connection can be listed on the Marketplace.",
+      "quote": "Public connections must undergo a Notion security review before being listed on the Marketplace.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "page_title": "Public integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 12,
+      "heading": "Marketplace review",
+      "fact": "A developer can create and use a public connection without listing it on the Marketplace.",
+      "quote": "You can create and use a public connection without listing it.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "page_title": "Public integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 13,
+      "heading": "Installation scope",
+      "fact": "Installation scope is fixed when the connection is created; changing from selected workspaces to Marketplace eligibility requires creating a new connection.",
+      "quote": "Installation scope is set once, at creation time, and can’t be changed afterward.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+      "page_title": "Public integrations",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 14,
+      "heading": "Marketplace listing",
+      "fact": "Start a listing from the Marketplace listing dashboard by choosing Listings > Connections, then Drafts > Publish a connection.",
+      "quote": "Under Drafts, select **Publish a connection**.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "page_title": "List on the Marketplace",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 15,
+      "heading": "Marketplace listing",
+      "fact": "A listing submission must include a name and description, category and tags, listing images and logo, and the public connection to associate with it.",
+      "quote": "Fill in the listing details, including:",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "page_title": "List on the Marketplace",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 16,
+      "heading": "Marketplace review",
+      "fact": "The Notion team reviews every Marketplace listing submission.",
+      "quote": "The Notion team reviews every listing submission.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "page_title": "List on the Marketplace",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 17,
+      "heading": "Marketplace review",
+      "fact": "After submission, expect a response from Notion within 5–10 business days via email.",
+      "quote": "After submission, expect to hear back from our team within 5-10 business days via email.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "page_title": "List on the Marketplace",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 18,
+      "heading": "Marketplace review",
+      "fact": "Notion may reject a listing for brand or trademark issues, quality concerns, or failure to meet baseline connection criteria.",
+      "quote": "Connections are rejected for various reasons, from brand/trademark issues to quality concerns to situations where the baseline connection criteria isn’t met.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "page_title": "List on the Marketplace",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 19,
+      "heading": "Marketplace review",
+      "fact": "If Notion requires changes, it sends feedback and the developer can resubmit after making updates.",
+      "quote": "If changes are required, the Notion team sends feedback and you can resubmit after making updates.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+      "page_title": "List on the Marketplace",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 20,
+      "heading": "User authorization",
+      "fact": "OAuth authorization can begin once the integration’s client credentials and redirect URI are configured; Marketplace submission or review is not required.",
+      "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required.",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "page_title": "Authorization",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 21,
+      "heading": "User authorization",
+      "fact": "The OAuth page picker shows only pages or databases the authorizing user has full access to.",
+      "quote": "The page picker only displays pages or databases to which a user has full access",
+      "url": "https://developers.notion.com/guides/authorization/overview",
+      "page_title": "Authorization",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 22,
+      "heading": "Marketplace review",
+      "fact": "Notion may conduct security or privacy reviews of Marketplace work before listing or distribution, or after distribution.",
+      "quote": "Notion may conduct security or privacy reviews of Your Work prior to the listing or distribution of Your Work or at any time following distribution.",
+      "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+      "page_title": "Marketplace guidelines & terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 23,
+      "heading": "Marketplace review",
+      "fact": "A review may request information, documentation, interviews, testing, code review, scans, or source code, and the developer must reasonably and promptly cooperate.",
+      "quote": "You agree to reasonably and promptly cooperate with such requests and reviews of Your Work’s supporting infrastructure.",
+      "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+      "page_title": "Marketplace guidelines & terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 24,
+      "heading": "Marketplace listing criteria",
+      "fact": "Marketplace listings may be rejected or removed if they do not meet Notion's standards for quality, originality, user experience, privacy and security, compliance, categorization, spam-free content, recency, and accuracy.",
+      "quote": "Work that doesn't reflect these standards are subject to rejection or removal from the Notion Marketplace.",
+      "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+      "page_title": "Marketplace guidelines & terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 25,
+      "heading": "Marketplace listing criteria",
+      "fact": "Marketplace work must respect user privacy and data security, explain how requested personal information is used, and comply with applicable data protection regulations.",
+      "quote": "If Your Work requests personal information it must clearly explain its use and comply with applicable data protection regulations.",
+      "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+      "page_title": "Marketplace guidelines & terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 26,
+      "heading": "Marketplace listing criteria",
+      "fact": "Marketplace work must not contain unauthorized third-party intellectual property or content enabling risky or illegal use cases.",
+      "quote": "Content that enables risky or illegal use cases.",
+      "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+      "page_title": "Marketplace guidelines & terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 27,
+      "heading": "Marketplace listing criteria",
+      "fact": "Marketplace listings must provide a clear, concise description and relevant tags.",
+      "quote": "You must provide a clear, concise description and relevant tags for Your Work.",
+      "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+      "page_title": "Marketplace guidelines & terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 28,
+      "heading": "Marketplace terms",
+      "fact": "Use of Notion's API is governed by the Developer Terms, while Marketplace participation is also governed by the Marketplace terms and applicable subscription or personal-use terms.",
+      "quote": "Your use (if any) of Notion’s API, is governed by the Developer Terms.",
+      "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+      "page_title": "Marketplace guidelines & terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 29,
+      "heading": "Marketplace terms",
+      "fact": "Marketplace creators must not imply that Notion endorses, certifies, supports, or is affiliated with their work.",
+      "quote": "you will not make any externally-facing statements that imply a Notion endorsement, certification, affiliation or partnership",
+      "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+      "page_title": "Marketplace guidelines & terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 30,
+      "heading": "User authorization",
+      "fact": "Selecting a parent page in the OAuth page picker also grants the integration access to its child pages.",
+      "quote": "Selecting a parent page also grants access to its child pages.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
+      "page_title": "Connections and tokens",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 31,
+      "heading": "Public integration eligibility",
+      "fact": "A public integration lets users in any workspace authorize the app through OAuth.",
+      "quote": "Use a public integration so users in any workspace can authorize your app through OAuth.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
+      "page_title": "Connections and tokens",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 32,
+      "heading": "Credential security",
+      "fact": "For an app used by other people, create a public OAuth connection and exchange the OAuth code for a token on a server you control.",
+      "quote": "For apps that other people use, create a public connection, which uses OAuth. Exchange the OAuth code for a token on a server you control.",
+      "url": "https://developers.notion.com/guides/authorization/credential-security",
+      "page_title": "Secure API credentials",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 33,
+      "heading": "Credential security",
+      "fact": "Run OAuth code exchange on a server because it requires a client secret and Notion’s OAuth token endpoints do not send CORS headers.",
+      "quote": "OAuth token endpoints under `/v1/oauth/*` do not send CORS headers on purpose. OAuth code exchange requires a client secret and must run on a server.",
+      "url": "https://developers.notion.com/guides/authorization/credential-security",
+      "page_title": "Secure API credentials",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 34,
+      "heading": "Connection ownership",
+      "fact": "For a public integration, only the creator is an owner by default; add development-workspace members or groups who should manage it.",
+      "quote": "A public integration doesn't give workspace owners access by default because it can be installed in any workspace. Add the people who should manage it.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/share-a-connection.md",
+      "page_title": "Share a connection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 35,
+      "heading": "Connection ownership",
+      "fact": "Only full workspace members can be connection owners; guests cannot be owners.",
+      "quote": "You can add people who are full members of the workspace. Guests can't be owners.",
+      "url": "https://developers.notion.com/guides/connections-and-tokens/share-a-connection.md",
+      "page_title": "Share a connection",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 36,
+      "heading": "Credentials and capabilities",
+      "fact": "Notion refresh tokens can last up to 180 days after authorization, although the grant may end sooner.",
+      "quote": "Refresh tokens have a maximum lifetime of 180 days from authorization.",
+      "url": "https://developers.notion.com/guides/mcp/build-mcp-client",
+      "page_title": "Build an MCP client for Notion",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 37,
+      "heading": "Marketplace terms",
+      "fact": "Notion reserves the right to introduce Marketplace fees and says it will give advance notice.",
+      "quote": "Notion reserves the right to charge fees for your use of the Notion Marketplace.",
+      "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
+      "page_title": "Marketplace guidelines & terms",
+      "read_on": "2026-12-07",
+      "official": true
+    }
+  ],
+  "corrections": [
+    "Removed “supports” from the Notion-claims bullet: the cited passage says creators must not imply endorsement, certification, affiliation, or partnership, but does not include support in that restriction.",
+    "Added [20] to support that OAuth authorization can begin without Marketplace submission or review."
+  ],
+  "stats": {
+    "searches": 10,
+    "pages_read": 12,
+    "pages_failed": 3,
+    "quotes_rejected": 0,
+    "seconds": 123,
+    "cost_usd": 0.023895884999999995,
+    "ai_calls": 32,
+    "stopped_because": "Read 12 pages"
+  },
+  "self_registration": "https://mcp.notion.com/register"
+}

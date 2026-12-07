@@ -1,0 +1,9 @@
+<div class="rows">
+  {% for g in guides %}
+  <a class="row" href="/guides/{{ g.slug }}">
+    <span class="row-app">{{ g.app }}</span>
+    <span><span class="verdict v-{{ verdicts[g.verdict][0] }}">{{ g.verdict }}</span></span>
+    <span class="row-detail">{% if dated %}{{ g.created_at[:10] }}{% else %}{{ g.wait | plain }}{% endif %}</span>
+  </a>
+  {% endfor %}
+</div>

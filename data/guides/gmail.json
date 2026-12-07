@@ -1,0 +1,833 @@
+{
+  "slug": "gmail",
+  "app": "Gmail",
+  "created_at": "2026-12-07T09:02:13+00:00",
+  "model": "openai/gpt-6-luna",
+  "verdict": "Long approval",
+  "summary": "Gmail offers OAuth, but customers need Google verification before they can use sensitive or restricted Gmail scopes [27][64]. Setup is manageable, but production readiness can take weeks if the app needs restricted scopes and a security assessment [65][66].",
+  "your_work": "Estimate: 1–2 days for app setup, production materials, and submission; longer if you need to build or change the integration for verification.",
+  "wait": "Up to 10 business days (sensitive) [28][65]; 6 weeks (restricted), though timing estimates are not guaranteed and vary with developer responsiveness [65][66]",
+  "agent_can_do": "An AI agent can draft text, prepare forms, write code, and check settings.",
+  "you_must_do": "A person must prove domain ownership [24] and submit the app for verification [29].",
+  "gates": {
+    "supports_oauth": {
+      "answer": "yes",
+      "notes": [
+        49,
+        50
+      ]
+    },
+    "self_serve": {
+      "answer": "yes",
+      "notes": [
+        49,
+        50
+      ]
+    },
+    "review_before_customers": {
+      "answer": "yes",
+      "notes": [
+        27,
+        38,
+        64
+      ]
+    },
+    "security_assessment": {
+      "answer": "yes",
+      "notes": [
+        35,
+        39
+      ]
+    },
+    "blocked_for_new_company": {
+      "answer": "no",
+      "notes": [
+        49,
+        50
+      ]
+    }
+  },
+  "body": "## Steps to get customers connected\n\n1. **You**: Go to [Google Auth Platform](https://console.cloud.google.com/auth/clients), create or select a project, and register your application for Google Auth. Create separate projects for testing and production. [49][7]\n   - Choose an External app if customers outside your Google Workspace organization need to connect. [1]\n   - Use Internal only if access is limited to users in your own Workspace domain. [1]\n\n2. **You**: Create an OAuth client on the Clients page: click **CREATE CLIENT**, select the application type, complete its fields, and click **CREATE**. Create a separate client for each platform. [50][56]\n   - For a web client, use HTTPS redirect URIs and JavaScript origins. Use only domains you own, are authorized to use, or have an explicit license to use. [16][62]\n   - Web-server clients can store a client secret; native and JavaScript clients do not use one. Download a web-client secret when created and keep it in a dedicated secret-management service, not code or version control. [51][52][53]\n   - Current setup instructions are in Google’s Manage OAuth Clients article. [48]\n\n3. **Agent**: Build the sign-in and authorization flow using the minimum scopes needed, and configure the project with the same scopes the app requests. Use Google API data only as represented to users. [15][37][59]\n   - Encrypt stored tokens and never transmit them in plaintext. [63]\n   - If AI/ML uses Google user data, limit it to a personalized model for a user-facing feature or user-directed use case; do not use the data to train or improve foundational AI models. [71][72]\n\n4. **Agent drafts, you submit**: Prepare a production homepage, privacy policy, and terms of service; publish them on a domain you own. [12][25][61]\n   - The homepage must describe the app and link to the privacy policy and terms. The privacy policy must be visible, on the same domain as the homepage, linked from the consent screen, and accurately explain how Google data is accessed, used, stored, or shared. [13][25][26][61]\n   - Verify ownership of every domain used and add the required authorized domains. Verify ownership in Google Search Console with an account associated with the project as an Owner or Editor. [11][23][24]\n   - Set a reachable support email and keep project owners and editors up to date, with multiple relevant accounts. [9][54]\n\n5. **Agent drafts, you submit**: Prepare accurate consent-screen branding and publish it before requesting data-access verification for sensitive or restricted scopes. Submit brand verification from the Cloud Console OAuth Branding page: select the project and click **Verify Branding**. [19][21][29][55]\n   - Production branding must be verified before it displays to users. For a published External app, verification is required if the consent screen displays a logo or display name. [10][17]\n   - After approval, publish the branding. A compliant result is valid for 7 days before re-verification is required. [20]\n\n6. **Agent drafts, you submit**: If using sensitive or restricted scopes, declare every requested scope on the Data Access page and prepare the verification submission. [32]\n   - Request only the narrowest scopes needed. For each sensitive scope, justify its use and why a narrower scope is insufficient; submit an unlisted YouTube video showing the English consent flow and the functionality enabled by each scope. [30][31][43]\n   - Restricted scopes also require a description of their use and why narrower scopes are insufficient in the Verification Center. If the app stores or transmits restricted data, complete the required security assessment. [35][42][66]\n   - IMAP or SMTP usage requires submitting for restricted-scope verification because it uses the restricted `https://mail.google.com/` scope. [70]\n\n7. **You**: Submit the app for the applicable verification and respond to any follow-up requests by email. [22][27][38]\n   - Sensitive scopes need Google review before any Google Account can grant access. Restricted scopes need verification before requesting them, unless an exception applies. [27][38]\n   - Every project accessing restricted scopes must be submitted, and all OAuth clients in that project requesting them must be ready for review. [68]\n\n8. **Agent**: Prepare the production OAuth client without development-team test environments, redirect URIs, or JavaScript origins. [8]\n\n9. **You**: Publish the production app after branding and any required scope verification are complete. [10][14][38]\n   - If verification is rejected, users can no longer use the unapproved sensitive or restricted scopes through OAuth. [67]\n   - Workspace administrators can block the app regardless of audience, publishing, or verification status. [6]\n\n## Routes and expected time\n\n| Route or review | What to expect |\n|---|---|\n| Testing | External apps can be used only by listed test users, capped at 100, unless they request only `openid`, `email`, and `profile`. Refresh tokens expire after 7 days. [2][3][73] |\n| Sensitive scopes | Plan for up to 10 business days; Google’s estimate is not guaranteed. [28][65] |\n| Restricted scopes | Google estimates 6 weeks, not guaranteed; an additional security assessment is required. [65][66] |\n| Brand verification | Automated checks usually take a few minutes; manual review usually takes 2–3 business days. [18] |\n\nStart in Testing while building. Move to a separate production project for customers. Testing is not a shortcut to broad access: it retains tester limits, warnings, and short refresh-token lifetimes. [7][45][73]\n\n## What commonly goes wrong\n\n- An unverified published External app requesting sensitive or restricted scopes shows warnings and has a hard cap of 100 total users. [4]\n- Google Workspace users are not exempt from Testing requirements unless the app audience is Internal. [76]\n- A Workspace administrator can block the app; contact the relevant administrator if access is blocked. [6]\n- Missing domain ownership, an inaccessible homepage, or a privacy policy that does not match actual data practices can prevent production readiness. [11][12][26]\n- A misleading app name or logo can lead Google to revoke or suspend API access. [55][58]\n- Security assessment compliance must be renewed at least every 12 months after the assessor approves the Letter of Assessment. You pay the outside assessor, at a price you agree with them. Google itself charges nothing. [40][75]\n\n## What we could not confirm\n\n- The exact current setup steps in the linked Manage OAuth Clients article. [48]\n- Whether your specific Gmail features need sensitive or restricted scopes. [33][34][37]\n- Whether an exception from verification applies to your app. [44][46][47][74]\n- How long your app’s full review will take; published estimates are not guaranteed. [65]",
+  "facts": [
+    {
+      "id": 1,
+      "heading": "Choose app audience",
+      "fact": "Create an External app if customers outside your Google Workspace organization need to connect; Internal apps are restricted to users in your own Workspace domain.",
+      "quote": "These applications target the widest possible audience, including individual Google Account holders and users within external Google Workspace organizations.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 2,
+      "heading": "Testing limits",
+      "fact": "An External app in Testing can be used only by explicitly listed test users, with a hard cap of 100.",
+      "quote": "Only users explicitly added to the test user allowlist can access the app (limited to a hard cap of 100 test users).",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 3,
+      "heading": "Testing limits",
+      "fact": "An External app in Testing that requests only `openid`, `email`, and `profile` is exempt from the test-user allowlist.",
+      "quote": "If the app only requests basic identity scopes (`openid`, `email`, `profile`), any user can access without being on the allowlist.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 4,
+      "heading": "Verification",
+      "fact": "An unverified, published External app requesting sensitive or restricted scopes displays unverified-app warnings and has a hard cap of 100 total users.",
+      "quote": "for apps requesting sensitive or restricted scopes, unverified app warnings (Danger UI) will be displayed to users, and a hard cap of 100 total users applies.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 5,
+      "heading": "Verification",
+      "fact": "Public apps requesting sensitive or restricted scopes need verification for any Google user to access without warnings.",
+      "quote": "Required for public apps that request sensitive and restricted scopes.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 6,
+      "heading": "Workspace administrator controls",
+      "fact": "A Google Workspace administrator can block an OAuth app regardless of its audience, publishing status, or verification status.",
+      "quote": "Google Workspace administrators can always Block any OAuth app, whether it is Internal or External, Testing or Published, or Verified or Unverified",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 7,
+      "heading": "Production project setup",
+      "fact": "Google's OAuth policies require separate projects for testing and production apps.",
+      "quote": "Google's OAuth policies require separate projects for testing and production",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 8,
+      "heading": "Production project setup",
+      "fact": "Production OAuth clients must not include test environments or redirect URIs and JavaScript origins reserved for the development team.",
+      "quote": "Google OAuth clients used in production must not contain test environments, redirect URIs, or JavaScript origins available to only you or your development team.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 9,
+      "heading": "Project contacts",
+      "fact": "Keep project owners and editors up-to-date and add multiple relevant accounts so they receive project and service notifications.",
+      "quote": "You can add multiple relevant accounts to your project to help ensure continued access to the project and related maintenance.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 10,
+      "heading": "Brand and domain requirements",
+      "fact": "Production apps must have their OAuth consent-screen brand information verified before it displays to users.",
+      "quote": "For production apps, brand information defined in your OAuth consent screen must be verified before it displays to users.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 11,
+      "heading": "Brand and domain requirements",
+      "fact": "Verify ownership of every domain used for the home page, privacy policy, terms of service, redirect URIs, or JavaScript origins.",
+      "quote": "verification of all domains associated with your project's home page, privacy policy, terms of service, authorized redirect URIs, or authorized JavaScript origins.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 12,
+      "heading": "Production website",
+      "fact": "Every production OAuth app must have a publicly accessible home page on a verified domain that the developer owns.",
+      "quote": "Every production app that uses OAuth 2.0 must have a publicly accessible home page.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 13,
+      "heading": "Production website",
+      "fact": "The app home page must describe its functionality and link to its privacy policy; terms of service are optional.",
+      "quote": "Your application's home page must include a description of the app's functionality, as well as links to a privacy policy and optional terms of service.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 14,
+      "heading": "Scopes and verification",
+      "fact": "Production apps using sensitive or restricted scopes must submit those scopes for verification before including them in authorization requests.",
+      "quote": "you must submit your use of those scopes for verification before you include the scopes in an authorization request.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 15,
+      "heading": "Scopes and verification",
+      "fact": "Request only the minimum permissions needed to provide the app's features.",
+      "quote": "Choose the most minimal data access that your application needs to power the related features.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 16,
+      "heading": "Secure web clients",
+      "fact": "Web-app OAuth clients must use HTTPS for redirect URIs and JavaScript origins rather than plain HTTP.",
+      "quote": "must secure their data using HTTPS redirect URIs and JavaScript origins, not plain HTTP.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 17,
+      "heading": "Brand verification",
+      "fact": "An External app in Published status requires brand verification if it displays a logo or display name on the OAuth consent screen.",
+      "quote": "Your app requires verification if it meets all the following criteria:",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 18,
+      "heading": "Brand verification",
+      "fact": "Google's automated brand verification usually completes in a few minutes, while manual review usually takes 2–3 business days.",
+      "quote": "manual review process that usually takes 2-3 business days",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 19,
+      "heading": "Brand verification",
+      "fact": "Submit brand verification from the Cloud Console OAuth Branding page by selecting the project and clicking Verify Branding.",
+      "quote": "Go to the Cloud Console OAuth Branding page",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 20,
+      "heading": "Brand verification",
+      "fact": "After verification succeeds, publish the branding; a compliant result is valid for 7 days before re-verification is required.",
+      "quote": "Compliant verification results are valid for 7 days.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 21,
+      "heading": "Brand verification",
+      "fact": "Publish branding before requesting verification for sensitive or restricted data-access scopes.",
+      "quote": "you must have a published branding status before you can request verification for data access.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 22,
+      "heading": "Brand verification",
+      "fact": "Google may request additional information by email after branding publication or a data-access submission.",
+      "quote": "Google's Trust & Safety team may follow up by email with any additional information they need",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 23,
+      "heading": "Brand and domain requirements",
+      "fact": "Authorized domains must cover the top private domains used by the app homepage, privacy policy, terms, redirect URIs, and JavaScript origins.",
+      "quote": "The Authorized domains section also needs to include the redirect URIs or JavaScript origins authorized in your \"Web application\" OAuth application types.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 24,
+      "heading": "Brand and domain requirements",
+      "fact": "Verify authorized-domain ownership in Google Search Console using an account associated with the API Console project as an Owner or Editor.",
+      "quote": "Use a Google Account that's associated with your API Console project as an Owner or an Editor.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 25,
+      "heading": "Production website",
+      "fact": "The privacy policy must be visible, hosted on the same domain as the app homepage, and linked from the OAuth consent screen.",
+      "quote": "hosted within the same domain as your application's home page, and linked to on the OAuth consent screen",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 26,
+      "heading": "Production website",
+      "fact": "The privacy policy must disclose how the app accesses, uses, stores, or shares Google user data and match actual data practices.",
+      "quote": "The privacy policy must disclose the manner in which your application accesses, uses, stores, or shares Google user data.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 27,
+      "heading": "Sensitive-scope review",
+      "fact": "Sensitive scopes require Google review before any Google Account can grant access.",
+      "quote": "Sensitive scopes require review by Google before any Google Account can grant access.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 28,
+      "heading": "Sensitive-scope review",
+      "fact": "Plan for sensitive-scope verification to take up to 10 days.",
+      "quote": "The sensitive scope verification process can take up to 10 days to complete.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 29,
+      "heading": "Sensitive-scope review",
+      "fact": "Before requesting data-access verification, publish the app's branding.",
+      "quote": "you must have a published branding status before you can request verification for data access.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 30,
+      "heading": "Sensitive-scope review",
+      "fact": "For each sensitive scope, provide a justification and explain why a narrower scope is insufficient.",
+      "quote": "Prepare a detailed justification for each requested sensitive scope, as well as an explanation for why a narrower scope isn't sufficient.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 31,
+      "heading": "Sensitive-scope review",
+      "fact": "Submit an unlisted YouTube demonstration video showing the consent flow and the app functionality enabled by each requested sensitive scope.",
+      "quote": "Upload the video to YouTube Studio and set its Visibility as Unlisted.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 32,
+      "heading": "Sensitive-scope review",
+      "fact": "Declare every scope the app requests in the Cloud Console Data Access page.",
+      "quote": "Declare all scopes used by your app in the Cloud Console's Data Access page.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 33,
+      "heading": "Gmail scope classifications",
+      "fact": "Gmail classifies `gmail.send` as sensitive and says it allows sending email on the user's behalf.",
+      "quote": "`https://www.googleapis.com/auth/gmail.send` | Send email on your behalf.",
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "page_title": "Choose Gmail API scopes Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 34,
+      "heading": "Gmail scope classifications",
+      "fact": "Gmail classifies `gmail.readonly` as restricted and says it allows viewing email messages and settings.",
+      "quote": "`https://www.googleapis.com/auth/gmail.readonly` | View your email messages and settings.",
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "page_title": "Choose Gmail API scopes Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 35,
+      "heading": "Restricted-scope assessment",
+      "fact": "An app that stores restricted-scope data on servers or transmits it must undergo a security assessment.",
+      "quote": "If you store restricted scope data on servers (or transmit), then you must go through a security assessment.",
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "page_title": "Choose Gmail API scopes Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 36,
+      "heading": "Gmail scope classifications",
+      "fact": "The `gmail.settings.sharing` scope is restricted to administrative use for Workspace customers using a service account with domain-wide delegation.",
+      "quote": "They are only available to Google Workspace customers using a service account with domain-wide delegation.",
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "page_title": "Choose Gmail API scopes Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 37,
+      "heading": "Choosing scopes",
+      "fact": "Choose the narrowest scope possible, avoid scopes the app does not require, and prefer non-sensitive scopes when possible.",
+      "quote": "Generally, you should choose the most narrowly focused scope possible and avoid requesting scopes that your app doesn't require.",
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "page_title": "Choose Gmail API scopes Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 38,
+      "heading": "Restricted-scope verification",
+      "fact": "Apps requesting restricted scopes must complete scope verification before requesting those scopes from Google Accounts, unless an exception applies.",
+      "quote": "require you to go through a scope verification process before you request the scopes from any Google Account",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 39,
+      "heading": "Restricted-scope assessment",
+      "fact": "Apps that can access restricted Google user data from or through a third-party server must undergo an assessment by a Google-empanelled security assessor.",
+      "quote": "Every app that requests access to Google users' restricted data and has the ability to access data from or through a third-party server must go through a security assessment",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 40,
+      "heading": "Restricted-scope assessment",
+      "fact": "Apps must renew compliance verification and security assessment at least every 12 months after the assessor approves the Letter of Assessment.",
+      "quote": "apps must be reverified for compliance and complete a security assessment at least every 12 months after your assessor's Letter of Assessment (LOA) approval date",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 41,
+      "heading": "Restricted-scope verification",
+      "fact": "Google says restricted-scope verification can take several weeks when the app needs the associated assessment.",
+      "quote": "the restricted scopes verification process can potentially take several weeks to complete",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 42,
+      "heading": "Restricted-scope submission",
+      "fact": "In the Verification Center, developers must describe how they use restricted scopes and why narrower scopes are insufficient.",
+      "quote": "Describe how you will use the restricted scopes in your app and why more limited scopes aren't sufficient.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 43,
+      "heading": "Verification demo",
+      "fact": "The unlisted YouTube demonstration must show the English consent flow and the functionality enabled by each sensitive or restricted scope.",
+      "quote": "Show the OAuth grant process that users will experience, in English.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 44,
+      "heading": "Verification exceptions",
+      "fact": "Apps used only by the developer or a few personally known users do not need to be submitted for review, but remain subject to an unverified-app user cap.",
+      "quote": "You and your limited number of users might be comfortable with advancing through the unverified app screen",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 45,
+      "heading": "Verification exceptions",
+      "fact": "Verification is not required during development, testing, or staging, but Testing status retains tester warnings, a user cap, and limited refresh-token lifetimes.",
+      "quote": "Your app is still subject to a tester warning screen, as shown in figure 1, a user cap is in effect, and the refresh token lifetime is limited.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 46,
+      "heading": "Verification exceptions",
+      "fact": "An app used only within a Google Workspace or Cloud Identity organization may avoid review if its project is organization-owned and its consent screen is Internal.",
+      "quote": "The project must be owned by the organization, and its OAuth consent screen needs to be configured for an Internal user type",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 47,
+      "heading": "Verification exceptions",
+      "fact": "Domain-wide-installed apps do not need brand verification, but still require app verification if they use sensitive or restricted scopes.",
+      "quote": "if your app utilizes restricted or sensitive scopes, app verification is required",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 48,
+      "heading": "Register an OAuth client",
+      "fact": "The page says it is no longer up-to-date and directs developers to the Manage OAuth Clients article for current setup instructions.",
+      "quote": "For current instructions on how to set up and manage your Google OAuth Client, please see the Manage OAuth Clients",
+      "url": "https://support.google.com/googleapi/answer/6158849",
+      "page_title": "Setting up OAuth 2.0",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 49,
+      "heading": "Create an OAuth client",
+      "fact": "In Google Auth Platform, open the Clients page, create or select a project, and register the application for Google Auth before creating a client.",
+      "quote": "You will be prompted to register your application to use Google Auth if you are yet to do so. This is required before creating a client.",
+      "url": "https://support.google.com/cloud/answer/15549257",
+      "page_title": "Manage OAuth Clients",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 50,
+      "heading": "Create an OAuth client",
+      "fact": "On the Clients page, click CREATE CLIENT, select the application type, complete its required fields, and click CREATE.",
+      "quote": "Click CREATE CLIENT",
+      "url": "https://support.google.com/cloud/answer/15549257",
+      "page_title": "Manage OAuth Clients",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 51,
+      "heading": "Client type",
+      "fact": "Web server applications are private clients that can securely store a client secret; native and JavaScript apps are public clients and do not use one.",
+      "quote": "Native apps or JavaScript-based apps fall under this category. They cannot securely store secrets",
+      "url": "https://support.google.com/cloud/answer/15549257",
+      "page_title": "Manage OAuth Clients",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 52,
+      "heading": "Client secret",
+      "fact": "Download and securely store the client secret when the client is created, because Google shows the full secret only once.",
+      "quote": "you will only be able to view and download the full client secret once, at the time of its creation.",
+      "url": "https://support.google.com/cloud/answer/15549257",
+      "page_title": "Manage OAuth Clients",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 53,
+      "heading": "Client secret",
+      "fact": "Google recommends storing client secrets in a dedicated secret-management service rather than in code or version control.",
+      "quote": "Store client secrets securely using a dedicated secret management service like Google Cloud Secret Manager",
+      "url": "https://support.google.com/cloud/answer/15549257",
+      "page_title": "Manage OAuth Clients",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 54,
+      "heading": "Project contacts",
+      "fact": "Set a reachable user support email on the consent screen so users and Workspace administrators can contact the app team.",
+      "quote": "One of the \"relevant contacts\" for the project is the user support email configured for your OAuth consent screen.",
+      "url": "https://developers.google.com/identity/verification/authentication-policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 55,
+      "heading": "Brand verification",
+      "fact": "Use an app name and optional logo that accurately identify the app; Google can revoke or suspend API access for misleading branding.",
+      "quote": "Google can revoke or suspend access to Google API Services and other Google products and services for apps that misrepresent their identity or attempt to deceive users.",
+      "url": "https://developers.google.com/identity/verification/authentication-policy-compliance",
+      "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 56,
+      "heading": "Register an OAuth client",
+      "fact": "Create a separate OAuth client for each platform on which the app runs, using the client type that matches that platform.",
+      "quote": "You must create a separate OAuth client for each platform on which your app will run",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 57,
+      "heading": "Client lifecycle",
+      "fact": "Google may delete an OAuth client that has had no token exchanges or configuration edits for at least 6 months, and it can be restored for 30 days after deletion.",
+      "quote": "Deleted clients can be restored in the Google Cloud Console for 30 days following deletion.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 58,
+      "heading": "Brand verification",
+      "fact": "Brand information for production apps must be verified, and misleading identity claims can lead Google to revoke or suspend access.",
+      "quote": "Google can revoke or suspend access to Google API Services and other Google products and services for apps that misrepresent their identity",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 59,
+      "heading": "Scopes and data use",
+      "fact": "Configure the project with the same scopes the app requests, and use data received from Google APIs only as represented to users.",
+      "quote": "Data that you receive from Google APIs must only be used in the way that you represent to your users.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 60,
+      "heading": "Scopes and data use",
+      "fact": "When app functionality or Google APIs make previously used scopes unnecessary, revoke tokens with those scopes at the earliest opportunity and update project scope configuration.",
+      "quote": "you must revoke the tokens with the previously-used scopes that are no longer in use at the earliest opportunity",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 61,
+      "heading": "Production website",
+      "fact": "A production OAuth app's homepage must link to both terms of service and a privacy policy.",
+      "quote": "The homepage must include a description of the app's functionality, as well as links to terms of service and a privacy policy.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 62,
+      "heading": "Domains and redirects",
+      "fact": "Use redirect URIs and JavaScript origins only for domains the developer owns, is authorized to use, or has an explicit license to use.",
+      "quote": "Only use redirect URIs and JavaScript origins that refer to domains that you own",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 63,
+      "heading": "Token security",
+      "fact": "Never transmit user tokens in plaintext and store them encrypted at rest.",
+      "quote": "Never transmit tokens in plaintext, and always store encrypted tokens at rest",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 64,
+      "heading": "When verification is required",
+      "fact": "Apps requesting Google API scopes categorized as sensitive or restricted must complete OAuth app verification before access is granted.",
+      "quote": "Apps that request access to scopes categorized as sensitive or restricted must complete Google's OAuth app verification",
+      "url": "https://support.google.com/cloud/answer/13463073",
+      "page_title": "OAuth App Verification Help Center",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 65,
+      "heading": "Verification timelines",
+      "fact": "Google estimates brand verification at 2–3 business days, sensitive-scope verification at 10 business days, and restricted-scope verification at 6 weeks; these estimates are not guaranteed.",
+      "quote": "Brand Verification | Ensure that an app accurately represents its identity and intent per theGoogle API policy by verifying the logo, display name, URLs, domain ownership, etc. | 2-3 Business days",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "page_title": "Frequently Asked Questions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 66,
+      "heading": "Verification timelines",
+      "fact": "Google says restricted-scope verification requires an additional security assessment.",
+      "quote": "An additional Security assessment is required to demonstrate a minimum level of capability in handling data securely and deleting user data upon user request.",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "page_title": "Frequently Asked Questions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 67,
+      "heading": "Rejected or unapproved scopes",
+      "fact": "If verification for sensitive or restricted scopes is rejected, users can no longer use those unapproved scopes through OAuth.",
+      "quote": "If the app has been rejected for sensitive or restricted scopes, users’ access to the unapproved sensitive or restricted scopes in the app via OAuth will no longer work.",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "page_title": "Frequently Asked Questions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 68,
+      "heading": "Rejected or unapproved scopes",
+      "fact": "Every Google Cloud project that accesses restricted scopes must be submitted for verification, and all OAuth clients in that project requesting restricted scopes must be ready for review.",
+      "quote": "all Google Cloud projects that access restricted scopes must be submitted for verification. This also means that all OAuth Clients within a project requesting restricted scopes must be ready for verification",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "page_title": "Frequently Asked Questions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 69,
+      "heading": "Testing limits",
+      "fact": "The OAuth 100-user cap applies over the entire lifetime of the project and cannot be reset or changed.",
+      "quote": "the user cap applies over the entire lifetime of the project, and it cannot be reset or changed.",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "page_title": "Frequently Asked Questions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 70,
+      "heading": "Gmail scope requirements",
+      "fact": "Apps using IMAP or SMTP must submit for restricted-scope verification because those protocols require the `https://mail.google.com/` scope.",
+      "quote": "IMAP and SMTP usage requires using https://mail.google.com/, you will need to submit your app for the restricted scope verification",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "page_title": "Frequently Asked Questions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 71,
+      "heading": "Google user data use",
+      "fact": "Google user data may not be used to train or improve foundational AI models.",
+      "quote": "Google User Data may not be used to train or improve foundational models or be stored in conjunction with foundational models.",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "page_title": "Frequently Asked Questions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 72,
+      "heading": "Google user data use",
+      "fact": "Google user data used with AI/ML must be limited to a personalized model that executes a user-facing feature or user-directed use case.",
+      "quote": "Google User Data must be used only for a personalized model to execute a user-facing feature or the user-directed appropriate use case.",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "page_title": "Frequently Asked Questions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 73,
+      "heading": "Testing limits",
+      "fact": "OAuth apps in Testing have a 7-day refresh-token expiration limit.",
+      "quote": "the 7-day refresh token expiration limit for apps in the Testing status",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 74,
+      "heading": "Verification exceptions",
+      "fact": "Apps that access only service-owned data are listed as an exception to verification requirements.",
+      "quote": "service-owned data only",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 75,
+      "heading": "Verification costs",
+      "fact": "Google does not charge for the security assessment, but the developer pays the outside assessor; they agree the price between themselves.",
+      "quote": "Google does not charge the developer any fees for security assessment.",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "page_title": "Frequently Asked Questions",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 76,
+      "heading": "Testing limits",
+      "fact": "Google Workspace organization users are not exempt from Testing requirements unless the app’s audience is Internal.",
+      "quote": "Organization users are not exempt from these testing requirements unless the app's User Type is set to Internal.",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+      "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
+      "read_on": "2026-12-07",
+      "official": true
+    }
+  ],
+  "corrections": [
+    "Added the basic-identity-scope exception to the Testing row and cited [3].",
+    "Removed the lifetime 100-user-cap claim from the Testing row: [69] describes the project user cap in the context of unverified sensitive or restricted scopes, not the Testing test-user limit.",
+    "Changed step 5 to say branding must be published before requesting data-access verification, not before requesting sensitive or restricted scopes; added [29] for that requirement.",
+    "Clarified step 6’s IMAP/SMTP statement to reflect that the cited passage ties verification to use of the restricted mail.google.com scope.",
+    "Added [65] to support the sensitive-scope wait stated in business days; qualified the restricted-scope estimate using [66].",
+    "Removed signing in and accepting legal terms because the sources do not support those requirements; retained domain ownership and verification submission with supporting citations.",
+    "Fixed by hand: the guide said Google does not charge for the security assessment, but left out that you pay the outside assessor."
+  ],
+  "stats": {
+    "searches": 8,
+    "pages_read": 12,
+    "pages_failed": 1,
+    "quotes_rejected": 1,
+    "seconds": 118,
+    "cost_usd": 0.0264813,
+    "ai_calls": 24,
+    "stopped_because": "Read 12 pages"
+  },
+  "self_registration": null
+}

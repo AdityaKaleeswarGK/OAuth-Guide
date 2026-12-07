@@ -1,0 +1,745 @@
+{
+  "slug": "spotify",
+  "app": "Spotify",
+  "created_at": "2026-12-07T09:01:53+00:00",
+  "model": "openai/gpt-6-luna",
+  "verdict": "Probably blocked",
+  "summary": "Spotify provides OAuth, but newly created apps are limited to five allowlisted users; broader access requires extended-quota review and strict eligibility. Creating and testing an app is straightforward, but reaching customers at scale is difficult for a typical new startup. [3][4][10][50][51]",
+  "your_work": "Estimate: 4–8 hours to register the app, build and test OAuth, and prepare the required privacy and account controls.",
+  "wait": "Up to six weeks for app review [10]; other processing time not guaranteed [39].",
+  "agent_can_do": "An AI agent can draft the privacy policy, write the OAuth code, and check settings.",
+  "you_must_do": "You must sign in, accept the Developer Terms, link your Spotify account, add users, and submit any extension request.",
+  "gates": {
+    "supports_oauth": {
+      "answer": "yes",
+      "notes": [
+        50,
+        51
+      ]
+    },
+    "self_serve": {
+      "answer": "yes",
+      "notes": [
+        12,
+        13
+      ]
+    },
+    "review_before_customers": {
+      "answer": "yes",
+      "notes": [
+        3,
+        4
+      ]
+    },
+    "security_assessment": {
+      "answer": "unknown",
+      "notes": []
+    },
+    "blocked_for_new_company": {
+      "answer": "yes",
+      "notes": [
+        8
+      ]
+    }
+  },
+  "body": "## Steps\n\n1. **You**: Go to the Spotify Developer Dashboard at developer.spotify.com and click “Create an App.” Enter an app name and description, accept the Developer Terms of Service, select “Web API,” and click CREATE. The app starts in Development Mode. [1][12][13][21]\n\n2. **You**: Link your developer account to a Spotify account. Keep the account details accurate and use an actively monitored email address. The app owner needs Spotify Premium for a development-mode app to function. [2][36][37]\n\n3. **Agent**: Build the OAuth flow for your client type. Use Authorization Code for a long-running server-side app that can safely store a client secret; use Authorization Code with PKCE for mobile, desktop, or browser apps that cannot safely store one. Confidential clients must use Authorization Code. Include the `state` parameter. [50][51][54][63]\n\n4. **You**: In app settings, add the website and the Redirect URI your app will use. The URI must match exactly, except that loopback IP literals can use dynamically assigned ports. Use HTTPS except for loopback redirects; for loopback, use an explicit IPv4 or IPv6 address, not `localhost`. [16][17][58][59][60]\n\n5. **Agent**: Implement sign-in and the callback using the registered Redirect URI. Request only the scopes needed for features users are using, and explain why you need them. Keep the Client Secret secure and do not disclose credentials or security codes. [14][22][23][44][53]\n\n6. **Agent drafts, you submit**: Prepare a privacy policy explaining how the app accesses, uses, processes, and discloses user data. Provide an easy way to disconnect Spotify and request deletion; when a user disconnects or asks you to stop accessing their data, stop processing and delete it. [24][32][33][34]\n\n7. **You**: Add up to five authenticated Spotify users to the app’s allowlist and test the connection in Development Mode. Each user must be allowlisted. [3]\n\n8. **You**: If you need access beyond Development Mode, first check whether your organization qualifies for extended access. After the Partner Application form is approved, request an app move to extended quota mode. Spotify reviews Developer Policy compliance and tests the app; review can take up to six weeks, and approval and processing time are not guaranteed. [9][10][39]\n\n## Routes and limits\n\n| Route or limit | What to expect |\n|---|---|\n| Development Mode | Up to 5 authenticated users, each added to the allowlist; the app owner needs Premium. [2][3] |\n| Extended quota | As of May 15, 2025, applications are accepted only from organizations. The applicant must use a company email and be a legally registered business or organization with an active, launched service, at least 250,000 monthly active users, and availability in key Spotify markets. [4][5][6][7][8][67] |\n| Review time | Up to six weeks for the app review; Spotify gives no guarantee about request processing time or approval. [10][39] |\n\nStart with Development Mode if you can test with up to five allowlisted users. Switch to the extended-quota route only if you meet its eligibility criteria. [3][4][5][6][7][8]\n\n## Common blockers\n\n- Development Mode stops being a fit if you need more than five authenticated users. [3]\n- A redirect URI that does not exactly match the registered URI will not work for authorization-code sign-in. [53]\n- Spotify does not support `localhost` for loopback redirects; use an explicit IP address. [59]\n- A Spotify Premium account is required to use the Web API. Streaming sound recordings through the platform is also limited to Premium subscribers. [29][68]\n- Do not build prohibited use cases such as voice assistants that control Spotify, games or trivia apps, or apps that mix Spotify audio with other audio. [27][28][41]\n- If you need additional scopes later, submit a scope extension request. [40]\n\n## What we could not confirm\n\n- The exact Partner Application form requirements and where to submit it are not known.\n- The details Spotify uses to assess whether an extended-access use case fits its platform strategy are not known.\n- The approval time for the Partner Application form is not known.\n- The available process for requesting a scope extension is not known.",
+  "facts": [
+    {
+      "id": 1,
+      "heading": "Development mode",
+      "fact": "Newly created Spotify apps start in development mode.",
+      "quote": "Newly-created apps begin in **development mode**.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 2,
+      "heading": "Development mode",
+      "fact": "The app owner must have a Spotify Premium account for a development-mode app to function.",
+      "quote": "The app owner must have a Spotify Premium account for apps in development mode to function.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 3,
+      "heading": "Development mode",
+      "fact": "Development-mode apps can be used by up to 5 authenticated Spotify users, and each user must be added to the app’s allowlist.",
+      "quote": "Up to 5 authenticated Spotify users can use an app that is in development mode",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 4,
+      "heading": "Extended quota eligibility",
+      "fact": "As of May 15, 2025, Spotify accepts extended-quota applications only from organizations, not individuals.",
+      "quote": "as of May 15th 2025, Spotify only accepts applications from organizations (not individuals).",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 5,
+      "heading": "Extended quota eligibility",
+      "fact": "The extended-quota application must be sent using a company email.",
+      "quote": "Application must be sent through a company email **by using this form**.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 6,
+      "heading": "Extended quota eligibility",
+      "fact": "The applicant must be a legally registered business or organization.",
+      "quote": "Established Business Entity (legally registered business or organisation)",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 7,
+      "heading": "Extended quota eligibility",
+      "fact": "The applicant must operate an active, launched service.",
+      "quote": "Operating an active, and Launched Service",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 8,
+      "heading": "Extended quota eligibility",
+      "fact": "The service must have at least 250,000 monthly active users.",
+      "quote": "Maintaining a minimum of active users (at least 250k MAUs)",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 9,
+      "heading": "Extended quota review",
+      "fact": "After the Partner Application form is approved, the developer can ask Spotify to move the app to extended quota mode.",
+      "quote": "If your Partner Application form is approved, you can ask Spotify to move your app from development mode into extended quota mode.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 10,
+      "heading": "Extended quota review",
+      "fact": "Spotify’s app review team evaluates the app for Developer Policy compliance and tests it; review can take up to six weeks.",
+      "quote": "The app review team will review the information that you have provided, test out your app and send you feedback by email",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 11,
+      "heading": "App registration",
+      "fact": "A Spotify developer account can create up to 25 apps.",
+      "quote": "You can create up to **25 apps** per developer account.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+      "page_title": "Apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 12,
+      "heading": "App registration",
+      "fact": "Create an app from the Dashboard by clicking “Create an App.”",
+      "quote": "To create an app, go to your Dashboard and click on the *Create an App* button",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+      "page_title": "Apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 13,
+      "heading": "App registration",
+      "fact": "To register an app, enter an app name and description, accept the Developer Terms of Service, and click CREATE.",
+      "quote": "Enter an *App Name* and *App Description* of your choice",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+      "page_title": "Apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 14,
+      "heading": "App registration",
+      "fact": "The app overview page provides the app’s Client ID and Client Secret.",
+      "quote": "Client ID, the unique identifier of your app.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+      "page_title": "Apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 15,
+      "heading": "App registration",
+      "fact": "The app overview page starts in Development Mode, and you can request a quota extension using the Request Extension link.",
+      "quote": "By default, your app will be in *Development Mode* with limits on the number of users who can install it",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+      "page_title": "Apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 16,
+      "heading": "App settings",
+      "fact": "Add a web domain or URL to the Website field to give users more information about the application.",
+      "quote": "Add a web domain or URL to the *Website* field.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+      "page_title": "Apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 17,
+      "heading": "App settings",
+      "fact": "Add one or more Redirect URIs to the Spotify allowlist so Spotify can return users to the app after login.",
+      "quote": "In *Redirect URIs* enter one or more addresses that you want to allowlist with Spotify.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+      "page_title": "Apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 18,
+      "heading": "App settings",
+      "fact": "For Android or iOS apps, enter the Android Package or Bundle ID, respectively.",
+      "quote": "fill out the *Android Package* or *Bundle IDs* respectively.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/apps",
+      "page_title": "Apps",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 19,
+      "heading": "Extended access changes",
+      "fact": "From May 15, 2025, new Web API extended-access proposals must satisfy Spotify’s updated criteria and Developer Terms.",
+      "quote": "After that date, new proposals will need to meet the new criteria and Developer Terms",
+      "url": "https://developer.spotify.com/blog/2025-04-15-updating-the-criteria-for-web-api-extended-access",
+      "page_title": "Updating the Criteria for Web API Extended Access | Spotify for Developers",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 20,
+      "heading": "Extended access changes",
+      "fact": "Spotify says new extended-access apps should have established, scalable, and impactful use cases aligned with its platform strategy and artist and creator discovery.",
+      "quote": "extended Web API access will be reserved for apps with established, scalable, and impactful use cases",
+      "url": "https://developer.spotify.com/blog/2025-04-15-updating-the-criteria-for-web-api-extended-access",
+      "page_title": "Updating the Criteria for Web API Extended Access | Spotify for Developers",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 21,
+      "heading": "App registration",
+      "fact": "When creating the app, select “Web API” when asked which APIs you plan to use.",
+      "quote": "Create an app and select \"Web API\" for the question asking which APIs are you planning to use.",
+      "url": "https://developer.spotify.com/documentation/web-api",
+      "page_title": "Web API",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 22,
+      "heading": "OAuth scopes and user trust",
+      "fact": "Request only the OAuth scopes the app needs, and explain to users why it needs them.",
+      "quote": "Make sure that your app isn’t requesting any OAuth scopes that it does not need.",
+      "url": "https://developer.spotify.com/compliance-tips",
+      "page_title": "Compliance Tips",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 23,
+      "heading": "OAuth scopes and user trust",
+      "fact": "Request scopes for a feature only when a user needs that feature, rather than for possible future use.",
+      "quote": "Don’t ask for scopes on the basis that your app might include a feature later that requires them.",
+      "url": "https://developer.spotify.com/compliance-tips",
+      "page_title": "Compliance Tips",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 24,
+      "heading": "User data",
+      "fact": "Make it easy for users to request deletion of their data, ideally through a self-service option in the app.",
+      "quote": "Good practice would be to create a clickable button within your SDA user interface which is easy to find",
+      "url": "https://developer.spotify.com/compliance-tips",
+      "page_title": "Compliance Tips",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 25,
+      "heading": "Prohibited use cases",
+      "fact": "Do not build apps that use Spotify content for ringtones, alarms, or alert tones.",
+      "quote": "Using or modifying Spotify song clips for alarm, ringtones, or alert integrations.",
+      "url": "https://developer.spotify.com/compliance-tips",
+      "page_title": "Compliance Tips",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 26,
+      "heading": "Prohibited use cases",
+      "fact": "Do not build apps for restaurants, shops, bars, or other retail locations because Spotify is for personal non-commercial use.",
+      "quote": "Spotify is for personal non-commercial use only.",
+      "url": "https://developer.spotify.com/compliance-tips",
+      "page_title": "Compliance Tips",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 27,
+      "heading": "Prohibited use cases",
+      "fact": "Do not use Spotify’s catalog to segue, mix, remix, or overlap content with other audio.",
+      "quote": "Using Spotify’s catalog to segue, mix, re-mix, or overlap any Spotify Content with any other audio content",
+      "url": "https://developer.spotify.com/compliance-tips",
+      "page_title": "Compliance Tips",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 28,
+      "heading": "Prohibited use cases",
+      "fact": "Do not incorporate Spotify into games or trivia quizzes.",
+      "quote": "Incorporating Spotify into any gaming or quiz functionality.",
+      "url": "https://developer.spotify.com/compliance-tips",
+      "page_title": "Compliance Tips",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 29,
+      "heading": "Streaming and commercial use",
+      "fact": "Streaming music sound recordings through the Spotify Platform is available only to Spotify Premium subscribers.",
+      "quote": "only subscribers to the Premium Spotify Service are able to stream music sound recordings through the Spotify Platform",
+      "url": "https://developer.spotify.com/compliance-tips",
+      "page_title": "Compliance Tips",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 30,
+      "heading": "Streaming and commercial use",
+      "fact": "Streaming apps have limited monetization options, so check the Developer Policy’s streaming and commercial-use rules before monetizing.",
+      "quote": "Streaming SDAs have specific considerations, including limited monetization options.",
+      "url": "https://developer.spotify.com/compliance-tips",
+      "page_title": "Compliance Tips",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 31,
+      "heading": "Commercial use",
+      "fact": "Spotify allows paid access to non-streaming apps, subject to its terms and policies.",
+      "quote": "Selling access to a non-streaming app such as:",
+      "url": "https://developer.spotify.com/compliance-tips",
+      "page_title": "Compliance Tips",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 32,
+      "heading": "Privacy and account controls",
+      "fact": "Provide a privacy policy that clearly explains how the app accesses, uses, processes, and discloses user data.",
+      "quote": "You must provide a privacy policy which clearly describes how you intend to access, use, process and disclose user data.",
+      "url": "https://developer.spotify.com/policy",
+      "page_title": "Spotify Developer Policy",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 33,
+      "heading": "Privacy and account controls",
+      "fact": "Provide an easily accessible way for users to disconnect their Spotify account and clear instructions for doing so.",
+      "quote": "you must provide all users with an easily accessible mechanism to disconnect their Spotify account from your SDA at any time",
+      "url": "https://developer.spotify.com/policy",
+      "page_title": "Spotify Developer Policy",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 34,
+      "heading": "Privacy and account controls",
+      "fact": "When a user disconnects or asks the app to stop accessing their data, delete and stop requesting or processing their personal data.",
+      "quote": "you agree to delete and no longer request or process any of that user’s personal data.",
+      "url": "https://developer.spotify.com/policy",
+      "page_title": "Spotify Developer Policy",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 35,
+      "heading": "Security and account setup",
+      "fact": "Use industry-standard security protections for user data, including when third parties provide services to the app.",
+      "quote": "Make sure your data practices protect users, including providing industry standard security protection for data.",
+      "url": "https://developer.spotify.com/policy",
+      "page_title": "Spotify Developer Policy",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 36,
+      "heading": "Security and account setup",
+      "fact": "Link the developer account to a Spotify account to access and use the Spotify Platform.",
+      "quote": "To access and use the Spotify Platform, you must link your developer account to a Spotify account.",
+      "url": "https://developer.spotify.com/policy",
+      "page_title": "Spotify Developer Policy",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 37,
+      "heading": "Security and account setup",
+      "fact": "Keep developer account details accurate and use an actively monitored email address, or Spotify may restrict or remove access if it cannot contact you.",
+      "quote": "Your access to the Spotify Platform may be removed or restricted if we’re unable to contact you.",
+      "url": "https://developer.spotify.com/policy",
+      "page_title": "Spotify Developer Policy",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 38,
+      "heading": "Extended access",
+      "fact": "An extended-access application must specify the use case for which the app needs the quota extension.",
+      "quote": "your application for extended access must specify the use case for which you need the extension.",
+      "url": "https://developer.spotify.com/policy",
+      "page_title": "Spotify Developer Policy",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 39,
+      "heading": "Extended access",
+      "fact": "Spotify makes no guarantee about processing times or approval of an extended-access request.",
+      "quote": "Spotify makes no guarantees or promises on processing times, or that such extended access request will be approved.",
+      "url": "https://developer.spotify.com/policy",
+      "page_title": "Spotify Developer Policy",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 40,
+      "heading": "Extended access",
+      "fact": "If the app needs additional scopes, submit a scope extension request.",
+      "quote": "If you need to request additional scopes, you can notify Spotify by submitting a scope extension request.",
+      "url": "https://developer.spotify.com/policy",
+      "page_title": "Spotify Developer Policy",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 41,
+      "heading": "Prohibited use cases",
+      "fact": "Do not create voice-controlled Spotify apps or voice assistants that control Spotify.",
+      "quote": "Do not create a voice-enabled SDA that enables a user to control Spotify with their voice",
+      "url": "https://developer.spotify.com/policy",
+      "page_title": "Spotify Developer Policy",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 42,
+      "heading": "App reviews",
+      "fact": "Spotify may review a developer’s app for compliance at its discretion and may request information that the developer must provide.",
+      "quote": "We may review your SDA for compliance from time to time, in our sole discretion. You will cooperate with our reviews and provide any information we request thereof.",
+      "url": "https://developer.spotify.com/terms",
+      "page_title": "Spotify Developer Terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 43,
+      "heading": "Extended access",
+      "fact": "Spotify can change the eligibility criteria for extended access at any time.",
+      "quote": "This criteria may change at any time in accordance with these Developer Terms.",
+      "url": "https://developer.spotify.com/terms",
+      "page_title": "Spotify Developer Terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 44,
+      "heading": "Credentials",
+      "fact": "Use a separate security code for each app, and keep it embedded securely so third parties cannot access it.",
+      "quote": "You must use a separate Security Code for each SDA. You may not use more than one Security Code for each SDA.",
+      "url": "https://developer.spotify.com/terms",
+      "page_title": "Spotify Developer Terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 45,
+      "heading": "Credentials",
+      "fact": "Do not sell, transfer, sublicense, or disclose Spotify account credentials or security codes to another party.",
+      "quote": "You may not sell, transfer, sublicense or otherwise disclose your account or Security Codes to any other party",
+      "url": "https://developer.spotify.com/terms",
+      "page_title": "Spotify Developer Terms",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 46,
+      "heading": "OAuth scopes",
+      "fact": "Spotify scopes let users choose which information third-party apps may access.",
+      "quote": "only the information they choose to share will be shared",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/scopes",
+      "page_title": "Scopes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 47,
+      "heading": "OAuth scopes",
+      "fact": "The app’s requested scopes are shown to users as descriptions of the access they grant.",
+      "quote": "Visible to users",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/scopes",
+      "page_title": "Scopes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 48,
+      "heading": "Scope availability",
+      "fact": "The `app-remote-control` scope is currently available only to Spotify’s iOS and Android SDKs.",
+      "quote": "This scope is currently available to Spotify iOS and Android SDKs.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/scopes",
+      "page_title": "Scopes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 49,
+      "heading": "Scope availability",
+      "fact": "The `streaming` scope is currently available to the Web Playback SDK, and users need Spotify Premium.",
+      "quote": "This scope is currently available to the Web Playback SDK. The user must have a Spotify Premium account.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/scopes",
+      "page_title": "Scopes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 50,
+      "heading": "OAuth flows",
+      "fact": "For a long-running server-side app that can safely store a client secret, Spotify recommends the Authorization Code flow.",
+      "quote": "the authorization code flow is the recommended choice",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/authorization",
+      "page_title": "Authorization",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 51,
+      "heading": "OAuth flows",
+      "fact": "For mobile, desktop, or browser-based apps that cannot safely store a client secret, use Authorization Code with PKCE.",
+      "quote": "you can use the authorization code with PKCE",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/authorization",
+      "page_title": "Authorization",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 52,
+      "heading": "OAuth flows",
+      "fact": "The Client Credentials flow does not authorize users and cannot access endpoints that require user information.",
+      "quote": "This flow does not include user authorization",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/authorization",
+      "page_title": "Authorization",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 53,
+      "heading": "OAuth authorization",
+      "fact": "The authorization-code flow requires the redirect URI in the authorization request to exactly match an entry in the app’s Redirect URI allowlist.",
+      "quote": "The value of `redirect_uri` here must exactly match one of the values you entered when you registered your application",
+      "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-flow",
+      "page_title": "Authorization Code Flow",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 54,
+      "heading": "OAuth authorization",
+      "fact": "Spotify strongly recommends including the optional `state` parameter to protect against attacks such as cross-site request forgery.",
+      "quote": "This provides protection against attacks such as cross-site request forgery.",
+      "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-flow",
+      "page_title": "Authorization Code Flow",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 55,
+      "heading": "OAuth authorization",
+      "fact": "If an authorization request omits scopes, Spotify grants access only to information publicly available in its players.",
+      "quote": "If no scopes are specified, authorization will be granted only to access publicly available information",
+      "url": "https://developer.spotify.com/documentation/web-api/tutorials/code-flow",
+      "page_title": "Authorization Code Flow",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 56,
+      "heading": "Redirect URIs",
+      "fact": "For newly created apps, Spotify began enforcing updated redirect URI validations on April 9, 2025.",
+      "quote": "Beginning on the 9th of April 2025 we will enforce the subsequent validations to all newly created apps.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/redirect_uri",
+      "page_title": "Redirect URIs",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 57,
+      "heading": "Redirect URIs",
+      "fact": "Spotify expects all clients to migrate to the new redirect URI validation by November 2025.",
+      "quote": "We expect all clients to migrate to the new redirect URI validation by November 2025.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/redirect_uri",
+      "page_title": "Redirect URIs",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 58,
+      "heading": "Redirect URIs",
+      "fact": "Use HTTPS for a redirect URI unless it is a loopback address, where HTTP is allowed.",
+      "quote": "Use HTTPS for your redirect URI, unless you are using a loopback address, when HTTP is permitted.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/redirect_uri",
+      "page_title": "Redirect URIs",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 59,
+      "heading": "Redirect URIs",
+      "fact": "For loopback redirects, use an explicit IPv4 or IPv6 address; `localhost` is not allowed.",
+      "quote": "If you are using a loopback address, use the explicit IPv4 or IPv6, like `http://127.0.0.1:PORT` or `http://[::1]:PORT` as your redirect URI.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/redirect_uri",
+      "page_title": "Redirect URIs",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 60,
+      "heading": "Redirect URIs",
+      "fact": "The registered redirect URI must exactly match the URI supplied when creating the app, except that loopback IP literals may use dynamically assigned ports.",
+      "quote": "The definition of the redirect URI must exactly match the redirect URI you provide when you create your app.",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/redirect_uri",
+      "page_title": "Redirect URIs",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 61,
+      "heading": "OAuth security requirements",
+      "fact": "Spotify is removing support for the implicit grant in favor of the authorization code grant.",
+      "quote": "it will shortly be removed",
+      "url": "https://developer.spotify.com/blog/2025-02-12-increasing-the-security-requirements-for-integrating-with-spotify",
+      "page_title": "Increasing the security requirements for integrating with Spotify | Spotify for Developers",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 62,
+      "heading": "OAuth security requirements",
+      "fact": "Public clients that cannot securely store a secret are expected to use the PKCE extension.",
+      "quote": "If you are using a public client (one which cannot securely store a secret), you will be expected to use the PKCE extension",
+      "url": "https://developer.spotify.com/blog/2025-02-12-increasing-the-security-requirements-for-integrating-with-spotify",
+      "page_title": "Increasing the security requirements for integrating with Spotify | Spotify for Developers",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 63,
+      "heading": "OAuth security requirements",
+      "fact": "Confidential clients that can store a secret must use the authorization code grant with PKCE.",
+      "quote": "Confidential clients (ones which can store a secret) must use it.",
+      "url": "https://developer.spotify.com/blog/2025-02-12-increasing-the-security-requirements-for-integrating-with-spotify",
+      "page_title": "Increasing the security requirements for integrating with Spotify | Spotify for Developers",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 64,
+      "heading": "Redirect URIs",
+      "fact": "HTTP redirect URIs are unsupported except for loopback IP address literals such as IPv4 127.0.0.1 and IPv6 ::1.",
+      "quote": "Any redirect URI using HTTP will stop being supported, except loopback IP address literals",
+      "url": "https://developer.spotify.com/blog/2025-02-12-increasing-the-security-requirements-for-integrating-with-spotify",
+      "page_title": "Increasing the security requirements for integrating with Spotify | Spotify for Developers",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 65,
+      "heading": "Redirect URIs",
+      "fact": "Custom-scheme redirects remain supported, though Spotify recommends HTTPS redirects where possible.",
+      "quote": "Redirects using a custom scheme will still be supported, but we recommend developers to use HTTPS redirects where possible.",
+      "url": "https://developer.spotify.com/blog/2025-02-12-increasing-the-security-requirements-for-integrating-with-spotify",
+      "page_title": "Increasing the security requirements for integrating with Spotify | Spotify for Developers",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 66,
+      "heading": "Redirect URIs",
+      "fact": "Spotify recommends Android App Links and iOS Universal Links where possible for mobile applications.",
+      "quote": "For mobile applications, we recommend using Android App Links and iOS Universal Links where possible.",
+      "url": "https://developer.spotify.com/blog/2025-02-12-increasing-the-security-requirements-for-integrating-with-spotify",
+      "page_title": "Increasing the security requirements for integrating with Spotify | Spotify for Developers",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 67,
+      "heading": "Extended quota eligibility",
+      "fact": "The service must be available in key Spotify markets.",
+      "quote": "Being available in key Spotify markets",
+      "url": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+      "page_title": "Quota modes",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 68,
+      "heading": "Development mode",
+      "fact": "Using the Web API requires a Spotify Premium account.",
+      "quote": "You need a Spotify Premium account to use the Web API.",
+      "url": "https://developer.spotify.com/documentation/web-api",
+      "page_title": "Web API",
+      "read_on": "2026-12-07",
+      "official": true
+    }
+  ],
+  "corrections": [
+    "Clarified the Web API Premium requirement to avoid implying that every API user must have Premium; the source says a Premium account is needed to use the Web API.",
+    "Step 3: Corrected the claim about confidential clients; [63] says they must use the authorization code grant, not specifically Authorization Code with PKCE.",
+    "Step 4: Clarified that exact Redirect URI matching has an exception for loopback IP literals with dynamically assigned ports.",
+    "Step 8: Removed “route below” because no route is presented below the step."
+  ],
+  "stats": {
+    "searches": 8,
+    "pages_read": 12,
+    "pages_failed": 0,
+    "quotes_rejected": 0,
+    "seconds": 98,
+    "cost_usd": 0.022526074999999996,
+    "ai_calls": 25,
+    "stopped_because": "Read 12 pages"
+  },
+  "self_registration": null
+}

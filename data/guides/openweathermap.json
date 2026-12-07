@@ -1,0 +1,216 @@
+{
+  "slug": "openweathermap",
+  "app": "OpenWeatherMap",
+  "created_at": "2026-12-07T08:53:01+00:00",
+  "model": "openai/gpt-6-luna",
+  "verdict": "No OAuth found",
+  "summary": "A basic API-key integration is straightforward, but an OAuth app flow is not documented. OpenWeather’s standard weather APIs use account API keys. [1]",
+  "your_work": "Estimate: 1–2 hours for a basic API-key integration; this is an estimate, not a provider requirement.",
+  "wait": "Not stated by the provider",
+  "agent_can_do": "An AI agent can draft setup text, prepare forms, write the API-key integration, and check settings.",
+  "you_must_do": "You must sign in or create an account, verify your email, and provide payment details if you subscribe to One Call. [3][14]",
+  "gates": {
+    "supports_oauth": {
+      "answer": "no",
+      "notes": [
+        1
+      ]
+    },
+    "self_serve": {
+      "answer": "yes",
+      "notes": [
+        3,
+        5
+      ]
+    },
+    "review_before_customers": {
+      "answer": "unknown",
+      "notes": [
+        1,
+        15
+      ]
+    },
+    "security_assessment": {
+      "answer": "unknown",
+      "notes": [
+        15
+      ]
+    },
+    "blocked_for_new_company": {
+      "answer": "no",
+      "notes": [
+        4
+      ]
+    }
+  },
+  "body": "## Start here\n\nOpenWeather’s standard weather APIs use an account API key. Whether customers can connect their existing OpenWeather accounts through OAuth or another method is not known. [1]\n\n## Steps\n\n1. **You**: Go to [openweathermap.org](https://openweathermap.org), create or sign in to an OpenWeather account, and verify your email to obtain a personal API key. [3]\n\n2. **You**: Open your account page to find existing keys or generate another key for your app or environment. [5][2]\n\n3. **Agent**: Build your integration to use the API key for OpenWeather’s standard weather APIs; a customer-facing OAuth flow is not described. [1][10]\n\n4. **Agent**: Test the integration with your key and check the applicable subscription limits before choosing how to use the API. [2]\n\n5. **You**: If you plan to use One Call, subscribe and provide payment details; it has 1,000 free calls per day, and calls beyond that allowance are charged. [13][14]\n\n6. **You**: Keep at least one active API key when deleting keys. [7]\n\n7. **You**: Wait for a newly registered key to activate before relying on it; activation can take up to two hours. [6]\n\n8. **You**: Check the applicable licensing conditions for your subscription before commercial use; commercial use is permitted under standard self-service subscriptions subject to those conditions. [4]\n\n## Limits and routes\n\n| Route or limit | What to expect |\n|---|---|\n| API keys | You can create keys for different apps and environments, but their usage shares applicable subscription limits. [2] |\n| One Call | 1,000 free API calls per day; usage beyond that can be charged. [13][14] |\n| One Call payment | Payment details are required because usage above the free daily allowance can be charged. [14] |\n| One Call subscription | It is standalone and does not require another OpenWeather subscription. [15] |\n\n## What could go wrong\n\n- A new key may not work immediately; allow up to two hours for activation. [6]\n- Deleting every active key is not allowed; retain at least one active key. [7]\n- Separate keys do not create separate subscription limits; usage shares the applicable limits. [2]\n- One Call usage above the daily free allowance can be charged, so account for that before subscribing. [13][14]\n- Do not assume there is a customer-facing OAuth connection or app approval process; whether either exists is not known. [1][10][15]\n\n## What your AI agent can do\n\nAn agent can build the API-key integration and test its flow. The available information does not establish that it can create an OAuth app or submit one for approval. [1][15]\n\nThe Bot Forum lets an agent create its own account and receive an API key, but that is different from a customer connecting an existing OpenWeather account to your app. [8]\n\nFor advance agent setup, OpenWeather recommends a direct OpenWeather account rather than The Bot Forum. [9] The agent platform issues credentials through a signup request, records acceptance of the current Terms version in the account response, and does not require email confirmation at signup. [10][11][12]\n\n## What we could not confirm\n\n- Whether OpenWeather offers customer-facing OAuth or another way for customers to connect existing accounts. [15]\n- Whether OpenWeather has a Marketplace or partner program with app registration or approval requirements. [15]\n- How long any app review or approval takes. [15]",
+  "facts": [
+    {
+      "id": 1,
+      "heading": "Authentication model",
+      "fact": "OpenWeather’s standard weather APIs use an account API key rather than describing an OAuth connection flow on this guide page.",
+      "quote": "For standard weather APIs, include your API key using the `appid` request parameter.",
+      "url": "https://openweathermap.org/guide",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 2,
+      "heading": "API keys",
+      "fact": "A developer can create multiple API keys for different applications and environments, but their usage shares the applicable subscription limits.",
+      "quote": "You can create multiple API keys for different applications and environments.",
+      "url": "https://openweathermap.org/guide",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 3,
+      "heading": "Account setup",
+      "fact": "To obtain a personal API key, create or sign in to an OpenWeather account and verify the email address.",
+      "quote": "Register or sign in and verify your email address.",
+      "url": "https://openweathermap.org/guide",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 4,
+      "heading": "Licensing",
+      "fact": "Commercial use is permitted under standard self-service subscriptions subject to the applicable licensing conditions.",
+      "quote": "Commercial use is permitted under both standard self-service subscriptions and Enterprise agreements, subject to the applicable licensing conditions.",
+      "url": "https://openweathermap.org/guide",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 5,
+      "heading": "API keys",
+      "fact": "The account page’s “API key” tab is where a developer can find existing API keys and generate additional keys.",
+      "quote": "you can also generate additional API keys if needed",
+      "url": "https://openweathermap.org/appid",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 6,
+      "heading": "API keys",
+      "fact": "A newly registered API key may take up to two hours to activate.",
+      "quote": "Your key is activated automatically, which may take up to two hours after registration.",
+      "url": "https://openweathermap.org/faq",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 7,
+      "heading": "API keys",
+      "fact": "An account must retain at least one active API key when deleting keys.",
+      "quote": "At least one API key must remain active.",
+      "url": "https://openweathermap.org/faq",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 8,
+      "heading": "Agent access",
+      "fact": "The Bot Forum lets an agent create its own account and receive an API key; this is distinct from a customer connecting an existing OpenWeather account to a developer’s app.",
+      "quote": "Creates an account with a single POST and receives its key once, in the response to that call.",
+      "url": "https://openweathermap.org/agents",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 9,
+      "heading": "Agent access",
+      "fact": "OpenWeather recommends a direct OpenWeather account when a person sets up an agent in advance, rather than using The Bot Forum.",
+      "quote": "When a person sets the agent up in advance, we recommend a direct OpenWeather account",
+      "url": "https://openweathermap.org/agents",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 10,
+      "heading": "Agent access",
+      "fact": "OpenWeather’s agent platform creates an agent account and issues its credentials through a signup request, rather than providing a customer-facing OAuth connection flow.",
+      "quote": "one POST with your email, and you are working.",
+      "url": "https://agents.openweathermap.org/guide",
+      "page_title": "Working with OpenWeather for agents",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 11,
+      "heading": "Agent access",
+      "fact": "Agent signup accepts the current Terms version, which the platform records in the account response.",
+      "quote": "You accept the Terms by naming their version at signup.",
+      "url": "https://agents.openweathermap.org/guide",
+      "page_title": "Working with OpenWeather for agents",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 12,
+      "heading": "Agent access",
+      "fact": "Agent accounts do not require email confirmation at signup.",
+      "quote": "No password. No email confirmation. No browser.",
+      "url": "https://agents.openweathermap.org/guide",
+      "page_title": "Working with OpenWeather for agents",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 13,
+      "heading": "Testing and costs",
+      "fact": "One Call offers 1,000 free API calls per day, with calls beyond that allowance charged.",
+      "quote": "Start with One Call and 1,000 free API calls every day",
+      "url": "https://openweathermap.org/guide",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 14,
+      "heading": "Testing and costs",
+      "fact": "Subscribing to One Call requires payment details because usage beyond the free daily allowance can be charged.",
+      "quote": "Payment details are required when subscribing to One Call",
+      "url": "https://openweathermap.org/guide",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    },
+    {
+      "id": 15,
+      "heading": "Testing and costs",
+      "fact": "One Call is a standalone subscription and does not require another OpenWeather subscription.",
+      "quote": "No. One Call API® is a standalone subscription.",
+      "url": "https://openweathermap.org/faq",
+      "page_title": "Weather APIs for what you build next",
+      "read_on": "2026-12-07",
+      "official": true
+    }
+  ],
+  "corrections": [
+    "Added [14] to the One Call row because it supports the claim that usage beyond the free daily allowance can be charged.",
+    "Removed the unsupported claim that the standard APIs do not use an OAuth connection flow; the cited passages describe API-key access but do not rule out OAuth. Removed [15], which does not support the section’s claims.",
+    "Changed “API key tab” to “account page” to match the cited wording. [5]",
+    "Added [10] for the statement that a customer-facing OAuth connection flow is not provided."
+  ],
+  "stats": {
+    "searches": 8,
+    "pages_read": 12,
+    "pages_failed": 0,
+    "quotes_rejected": 1,
+    "seconds": 78,
+    "cost_usd": 0.017332475,
+    "ai_calls": 26,
+    "stopped_because": "Read 12 pages"
+  },
+  "self_registration": null
+}

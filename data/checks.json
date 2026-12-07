@@ -1,0 +1,194 @@
+[
+  {
+    "app": "Gmail",
+    "guide": "gmail",
+    "claim": "Unverified apps that ask for sensitive or restricted data are capped at 100 users",
+    "result": "correct",
+    "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+    "note": ""
+  },
+  {
+    "app": "Gmail",
+    "guide": "gmail",
+    "claim": "In testing mode, users must reconnect every 7 days",
+    "result": "correct",
+    "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+    "note": ""
+  },
+  {
+    "app": "Gmail",
+    "guide": "gmail",
+    "claim": "Review takes about 10 business days (sensitive) or 6 weeks (restricted)",
+    "result": "correct",
+    "source": "https://support.google.com/cloud/answer/13463817",
+    "note": "Google says these times are not guaranteed."
+  },
+  {
+    "app": "Gmail",
+    "guide": "gmail",
+    "claim": "The security assessment must be repeated at least every 12 months",
+    "result": "correct",
+    "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+    "note": ""
+  },
+  {
+    "app": "Gmail",
+    "guide": "gmail",
+    "claim": "Google does not charge for the security assessment",
+    "result": "corrected",
+    "source": "https://support.google.com/cloud/answer/13463817",
+    "note": "True, but misleading. The developer pays the outside assessor. The guide now says so."
+  },
+  {
+    "app": "Spotify",
+    "guide": "spotify",
+    "claim": "New apps work for 5 people, and the owner needs Premium",
+    "result": "correct",
+    "source": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+    "note": ""
+  },
+  {
+    "app": "Spotify",
+    "guide": "spotify",
+    "claim": "Wider access needs a registered business with 250,000 monthly users",
+    "result": "correct",
+    "source": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+    "note": ""
+  },
+  {
+    "app": "Spotify",
+    "guide": "spotify",
+    "claim": "Review can take up to six weeks",
+    "result": "correct",
+    "source": "https://developer.spotify.com/documentation/web-api/concepts/quota-modes",
+    "note": ""
+  },
+  {
+    "app": "GitHub",
+    "guide": "github",
+    "claim": "From 5 January 2027, new apps can use only expiring tokens",
+    "result": "correct",
+    "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "note": ""
+  },
+  {
+    "app": "GitHub",
+    "guide": "github",
+    "claim": "An organization’s owner may have to approve your app",
+    "result": "correct",
+    "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+    "note": ""
+  },
+  {
+    "app": "GitHub",
+    "guide": "github",
+    "claim": "GitHub does not review OAuth apps before people use them",
+    "result": "unverified",
+    "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "note": "No review step is mentioned, but no page we read says outright that there is none. The guide lists this as unconfirmed."
+  },
+  {
+    "app": "Notion",
+    "guide": "notion",
+    "claim": "Any workspace can connect to your app without a Marketplace listing",
+    "result": "correct",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+    "note": ""
+  },
+  {
+    "app": "Notion",
+    "guide": "notion",
+    "claim": "You can start connecting users before any review",
+    "result": "correct",
+    "source": "https://developers.notion.com/guides/authorization/overview",
+    "note": ""
+  },
+  {
+    "app": "Notion",
+    "guide": "notion",
+    "claim": "The Marketplace team replies in 5 to 10 business days",
+    "result": "correct",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "note": ""
+  },
+  {
+    "app": "Notion",
+    "guide": "notion",
+    "claim": "An agent may be able to register an app by itself",
+    "result": "unverified",
+    "source": "https://mcp.notion.com/.well-known/oauth-authorization-server",
+    "note": "Notion advertises this, but we have not tried it. It may work only for Notion’s MCP server."
+  },
+  {
+    "app": "Slack",
+    "guide": "slack",
+    "claim": "Marketplace review takes up to 10 weeks for a new app",
+    "result": "correct",
+    "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+    "note": ""
+  },
+  {
+    "app": "Slack",
+    "guide": "slack",
+    "claim": "You need 10 active workspaces before sharing your app",
+    "result": "corrected",
+    "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+    "note": "Wrong. That rule is only for the Marketplace. We made the guide again and it is now right."
+  },
+  {
+    "app": "Slack",
+    "guide": "slack",
+    "claim": "Commercial apps can skip the Marketplace: “Ready today”",
+    "result": "corrected",
+    "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+    "note": "The first guide missed a 2025 rule: outside the Marketplace, commercial apps can read channel history only once per minute. We taught the agent to look for rule changes, and it now finds this by itself. We corrected the verdict by hand."
+  },
+  {
+    "app": "Slack",
+    "guide": "slack",
+    "claim": "The Marketplace needs 10 active workspaces (or 5)",
+    "result": "unverified",
+    "source": "https://api.slack.com/changelog",
+    "note": "Slack’s own pages disagree. The guide now says so."
+  },
+  {
+    "app": "Zoom",
+    "guide": "zoom",
+    "claim": "Public and unlisted apps need Zoom’s review",
+    "result": "correct",
+    "source": "https://developers.zoom.us/docs/distribute/app-review-process",
+    "note": ""
+  },
+  {
+    "app": "Zoom",
+    "guide": "zoom",
+    "claim": "Any number of customers can connect through a private app",
+    "result": "corrected",
+    "source": "https://developers.zoom.us/docs/integrations/create",
+    "note": "Not supported. Zoom says private apps skip review, not that outside customers can use them. This is why the summary box is now fact-checked too."
+  },
+  {
+    "app": "Zoom",
+    "guide": "zoom",
+    "claim": "How long Zoom’s review takes",
+    "result": "corrected",
+    "source": "https://developers.zoom.us/blog/how-long-does-app-review-take",
+    "note": "This guide’s run missed that Zoom replies within 5 business days, although an earlier run found it. Added by hand."
+  },
+  {
+    "app": "OpenWeatherMap",
+    "guide": "openweathermap",
+    "claim": "It uses API keys, not OAuth",
+    "result": "correct",
+    "source": "https://openweathermap.org/guide",
+    "note": ""
+  },
+  {
+    "app": "OpenWeatherMap",
+    "guide": "openweathermap",
+    "claim": "A new key can take two hours to start working",
+    "result": "correct",
+    "source": "https://openweathermap.org/faq",
+    "note": ""
+  }
+]

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Researching {{ run.typed or "an app" }}{% endblock %}
+{% block main %}
+<section class="run" id="run" data-events="/runs/{{ run.id }}/events">
+  <h1>Researching {{ run.typed or "your app" }}</h1>
+  <p class="now" id="now" role="status">Starting</p>
+  <dl class="counts">
+    <div><dt>Time</dt><dd id="time">0:00</dd></div>
+    <div><dt>Pages read</dt><dd id="pages">0</dd></div>
+    <div><dt>Facts saved</dt><dd id="facts">0</dd></div>
+    <div><dt>Unproven facts thrown out</dt><dd id="rejected">0</dd></div>
+  </dl>
+  <div class="split">
+    <div><h2>What it’s reading</h2><ol class="feed" id="feed"></ol></div>
+    <div><h2>Its notes</h2><div class="notes" id="notes"><p class="quiet" id="no-notes">Facts appear here as it finds them.</p></div></div>
+  </div>
+</section>
+<section id="ended" hidden>
+  <h2 id="ended-title"></h2>
+  <p id="ended-text"></p>
+  {% include "_search.html" %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/run.js" defer></script>{% endblock %}
