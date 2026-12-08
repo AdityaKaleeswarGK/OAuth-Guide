@@ -9,7 +9,7 @@
     <div><dt>Wrong or misleading, now fixed</dt><dd>{{ checks | selectattr("result", "equalto", "corrected") | list | length }}</dd></div>
     <div><dt>Couldn’t confirm</dt><dd>{{ checks | selectattr("result", "equalto", "unverified") | list | length }}</dd></div>
   </dl>
-  <p class="quiet">Checked on 7 December 2026 by Claude, a different AI from the one that writes the guides. No one has created these apps or sent them for review yet, so nothing here is “tested by hand”.</p>
+  <p class="quiet">Checked on 7 and 8 December 2026 by Claude, a different AI from the one that writes the guides. No one has created these apps or sent them for review yet, so nothing here is “tested by hand”.</p>
 </section>
 
 <section>
@@ -17,6 +17,7 @@
   <ul class="plain-list">
     <li><strong>The summary is now fact-checked too.</strong> Zoom’s said anyone could connect through a private app. The sources didn’t say that.</li>
     <li><strong>The agent now looks for recent rule changes.</strong> It had missed a 2025 Slack rule that matters to any business.</li>
+    <li><strong>Guides now show how old each source is.</strong> Slack’s quoted a 2025 rule that changed in July 2026.</li>
     <li><strong>“No review found” is now its own verdict.</strong> Documentation that doesn’t mention review is not proof that there is none.</li>
   </ul>
 </section>

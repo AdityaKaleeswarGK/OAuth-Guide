@@ -1,6 +1,6 @@
 import pytest
 
-from oauth_guide.guide import Gate, Gates, clean_citations, cited_notes, proven_gates, slugify, verdict_for
+from oauth_guide.guide import Gate, Gates, clean_citations, cited_notes, majority, proven_gates, slugify, verdict_for
 
 NAMES = list(Gates.model_fields)
 
@@ -40,3 +40,12 @@ def test_slugs_are_safe_for_addresses_and_file_names():
     assert slugify("Zoho CRM™ / Books") == "zoho-crm-books"
     assert slugify("../../etc") == "etc"
     assert slugify("日本") == "app"
+
+
+def test_the_verdict_follows_the_majority():
+    def vote(answer, note):
+        return Gates(**{name: Gate(answer=answer, notes=[note]) for name in Gates.model_fields})
+
+    won = majority([vote("yes", 1), vote("no", 2), vote("yes", 3)]).security_assessment
+    assert won.answer == "yes" and won.notes == [1, 3]
+    assert majority([vote("yes", 1), vote("no", 2), vote("unknown", 3)]).self_serve.answer == "unknown"

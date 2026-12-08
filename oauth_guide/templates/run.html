@@ -4,6 +4,7 @@
 <section class="run" id="run" data-events="/runs/{{ run.id }}/events">
   <h1>Researching {{ run.typed or "your app" }}</h1>
   <p class="now" id="now" role="status">Starting</p>
+  {% if run.typed %}<p class="quiet">{% for name, id in models.items() if id == run.model %}{{ name }}{% else %}{{ run.model }}{% endfor %}, {{ run.effort }} effort</p>{% endif %}
   <dl class="counts">
     <div><dt>Time</dt><dd id="time">0:00</dd></div>
     <div><dt>Pages read</dt><dd id="pages">0</dd></div>

@@ -1,11 +1,11 @@
 """A hard stop on AI spending, kept on disk so it survives restarts."""
 
-import fcntl
 import json
 import math
 import os
-from contextlib import contextmanager
 from pathlib import Path
+
+from filelock import FileLock
 
 
 class SpendLimitReached(RuntimeError):
@@ -17,17 +17,14 @@ class SpendLimit:
         self.file = file or Path(os.getenv("STATE_DIR", ".state")) / "spend.json"
         self.cap = float(os.getenv("SPEND_CAP_USD", "1.25")) if cap is None else cap
 
-    @contextmanager
-    def _one_at_a_time(self):
-        """Several runs may finish together, so they take turns changing the file."""
+        # Several runs may finish together, so they take turns using the file.
         self.file.parent.mkdir(parents=True, exist_ok=True)
-        with self.file.with_suffix(".lock").open("w") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
-            yield
+        self._one_at_a_time = FileLock(self.file.with_suffix(".lock"))
 
     def total(self) -> float:
         try:
-            value = float(json.loads(self.file.read_text())["totalUsd"])
+            with self._one_at_a_time:
+                value = float(json.loads(self.file.read_text(encoding="utf-8"))["totalUsd"])
             return value if math.isfinite(value) else self.cap
         except FileNotFoundError:
             return 0.0
@@ -40,9 +37,9 @@ class SpendLimit:
             raise SpendLimitReached(f"AI spending limit reached (${spent:.2f} of ${self.cap:.2f})")
 
     def record(self, usd: float) -> None:
-        with self._one_at_a_time():
+        with self._one_at_a_time:
             total = self.total() + max(0.0, usd)
             # Write a new file and swap it in, so nobody ever reads a half-written one.
             new = self.file.with_suffix(".new")
-            new.write_text(json.dumps({"totalUsd": total}))
+            new.write_text(json.dumps({"totalUsd": total}), encoding="utf-8")
             new.replace(self.file)

@@ -146,10 +146,10 @@
   {
     "app": "Slack",
     "guide": "slack",
-    "claim": "The Marketplace needs 10 active workspaces (or 5)",
-    "result": "unverified",
-    "source": "https://api.slack.com/changelog",
-    "note": "Slack’s own pages disagree. The guide now says so."
+    "claim": "The Marketplace needs 10 or 5 active workspaces",
+    "result": "corrected",
+    "source": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement",
+    "note": "It is 10. The page that said 5 was from 2025, and Slack raised it again in July 2026."
   },
   {
     "app": "Zoom",
@@ -172,8 +172,8 @@
     "guide": "zoom",
     "claim": "How long Zoom’s review takes",
     "result": "corrected",
-    "source": "https://developers.zoom.us/blog/how-long-does-app-review-take",
-    "note": "This guide’s run missed that Zoom replies within 5 business days, although an earlier run found it. Added by hand."
+    "source": "https://devforum.zoom.us/t/important-update-to-our-app-review-submission-response-time/147049",
+    "note": "Zoom replies within 5 business days. The guide missed this at first, then relied on a 2022 blog post. It now uses Zoom’s October 2026 announcement."
   },
   {
     "app": "OpenWeatherMap",

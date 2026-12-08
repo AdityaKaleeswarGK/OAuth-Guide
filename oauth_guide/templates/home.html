@@ -1,20 +1,23 @@
 {% extends "base.html" %}
 {% block main %}
-<section class="hero">
-  <h1>Before your users can click “Connect”</h1>
-  <p class="lead">You may need to create an OAuth app and get it approved. Name any app. An agent will read its documentation while you watch, then write you a guide you can share.</p>
+<section class="home">
+  <h1>Your guide to OAuth app <em>approval</em></h1>
   {% include "_search.html" %}
-  <p class="quiet">Takes about two minutes.</p>
+  <p class="quiet">Type a name, a website or a full https:// link. Takes a few minutes, and longer at higher effort.</p>
 </section>
 <section id="guides">
-  <h2>Finished guides</h2>
-  {% if library %}{% with guides = library, dated = false %}{% include "_rows.html" %}{% endwith %}
+  <h2>Open a guide</h2>
+  {% if guides %}
+  <div class="cards">
+    {% for g in guides %}
+    <a class="card" href="/guides/{{ g.slug }}">
+      <span class="card-app">{{ g.app }}</span>
+      <span class="verdict v-{{ verdicts[g.verdict][0] }}">{{ g.verdict }}</span>
+      <span class="card-detail">{{ g.summary | plain }}</span>
+      <span class="card-date">{{ g.created_at | nice_date }}</span>
+    </a>
+    {% endfor %}
+  </div>
   {% else %}<p class="quiet">None yet. Make the first one above.</p>{% endif %}
 </section>
-{% if recent %}
-<section>
-  <h2>Made by visitors</h2>
-  {% with guides = recent, dated = true %}{% include "_rows.html" %}{% endwith %}
-</section>
-{% endif %}
 {% endblock %}

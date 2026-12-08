@@ -5,8 +5,9 @@ from concurrent.futures import ProcessPoolExecutor
 import pytest
 
 from oauth_guide import page
-from oauth_guide.notes import Notes, quote_is_on_page
-from oauth_guide.page import extract_page, focus_markdown, normalize_url, page_from_markdown
+from oauth_guide.dates import find_date, is_old
+from oauth_guide.notes import Notes, plain, quote_is_on_page
+from oauth_guide.page import Page, extract_page, focus_markdown, normalize_url, page_from_markdown
 from oauth_guide.spend import SpendLimit, SpendLimitReached
 from oauth_guide.url_guard import UnsafeUrl, assert_public_url, is_private_address
 
@@ -137,7 +138,7 @@ def test_spending_limit(tmp_path):
 
 @pytest.mark.parametrize("damaged", ["broken", "[]", '{"totalUsd": "NaN"}'])
 def test_damaged_spending_record_stops_spending(tmp_path, damaged):
-    (tmp_path / "spend.json").write_text(damaged)
+    (tmp_path / "spend.json").write_text(damaged, encoding="utf-8")
     with pytest.raises(SpendLimitReached):
         SpendLimit(tmp_path / "spend.json", cap=0.05).assert_can_spend()
 
@@ -161,3 +162,48 @@ def test_uses_the_search_copy_when_a_page_will_not_open(monkeypatch):
     monkeypatch.setattr(page, "_fetch", broken)
     found = asyncio.run(page.read_page("https://help.example.com/x", "# Help\n" + "Create an external client app here. " * 20))
     assert found.via == "search copy" and "external client app" in found.markdown
+
+
+# ---- how old a page is
+
+
+@pytest.mark.parametrize(
+    "url, text, html, found",
+    [
+        ("https://a.com", "Last updated 2026-11-18 UTC.", "", ("2026-11-18", "Updated")),
+        ("https://a.com", "Last modified: August 5, 2026", "", ("2026-08-05", "Updated")),
+        ("https://a.com", "Version 10 , effective as of 15 May, 2025", "", ("2025-05-15", "In effect since")),
+        ("https://a.com", "", '{"datePublished":"2023-01-02T00","dateModified":"2026-11-30T09:49"}', ("2026-11-30", "Updated")),
+        ("https://a.com", "", '<meta property="article:published_time" content="2022-10-12T15:19">', ("2022-10-12", "Published")),
+        ("https://a.com/changelog/2025/05/29/rate-limits", "", "", ("2025-05-29", "Published")),
+        ("https://a.com/blog/wait", "", "<time>05-11-2022</time>", ("2022", "Published")),
+        ("https://a.com", "Starting January 5, 2027, apps must change. Last updated 2099-01-01", "", ("", "")),  # not about the page, or impossible
+    ],
+)
+def test_finds_when_a_page_was_written(url, text, html, found):
+    assert find_date(url, text, html) == found
+
+
+def test_old_pages():
+    assert is_old("2022", "Published", "2026-12-08") and is_old("2023-12-05", "Updated", "2026-12-08")
+    assert not is_old("2025-04-15", "Published", "2026-12-08") and not is_old("", "", "2026-12-08")
+    assert not is_old("2019-01-01", "In effect since", "2026-12-08")  # terms still in force
+
+
+def test_a_date_in_the_footer_is_found_before_the_footer_is_removed():
+    page = extract_page(HTML.replace("<footer>", "<footer>Last updated <b>May 2, 2026</b>"), "https://a.com/x")
+    assert (page.date, page.date_kind) == ("2026-05-02", "Updated") and "May 2" not in page.markdown
+    notes = Notes("Example")
+    page.date = "2020-01-01"
+    assert notes.add("Limits", "Only 5 test users", QUOTE, page)[0].public()["page_date"] == "2020-01-01"
+    assert "OLD: from a page dated 2020" in notes.to_markdown(False)
+
+
+def test_notes_say_when_a_fact_is_not_from_the_provider():
+    notes, page = Notes("Acme"), Page("https://blog.com/acme", "A blog", "Acme takes about two weeks to review apps.")
+    notes.add("Wait", "It takes two weeks.", "takes about two weeks to review", page, official=False)
+    assert "It takes two weeks. (from ANOTHER WEBSITE, not the provider)" in notes.to_markdown()
+
+
+def test_names_keep_their_underscores():
+    assert plain(r"**Send** `error=user_denied` or user\_denied to _this_ page") == "send error=user_denied or user_denied to this page"

@@ -5,8 +5,8 @@
   "model": "openai/gpt-6-luna",
   "verdict": "No OAuth found",
   "summary": "A basic API-key integration is straightforward, but an OAuth app flow is not documented. OpenWeather’s standard weather APIs use account API keys. [1]",
-  "your_work": "Estimate: 1–2 hours for a basic API-key integration; this is an estimate, not a provider requirement.",
-  "wait": "Not stated by the provider",
+  "your_work": "Estimate: 1–2 hours for a basic API-key integration.",
+  "wait": "No app review found. New keys can take up to two hours to work. [6]",
   "agent_can_do": "An AI agent can draft setup text, prepare forms, write the API-key integration, and check settings.",
   "you_must_do": "You must sign in or create an account, verify your email, and provide payment details if you subscribe to One Call. [3][14]",
   "gates": {
@@ -53,7 +53,9 @@
       "url": "https://openweathermap.org/guide",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 2,
@@ -63,7 +65,9 @@
       "url": "https://openweathermap.org/guide",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 3,
@@ -73,7 +77,9 @@
       "url": "https://openweathermap.org/guide",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 4,
@@ -83,7 +89,9 @@
       "url": "https://openweathermap.org/guide",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 5,
@@ -93,7 +101,9 @@
       "url": "https://openweathermap.org/appid",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 6,
@@ -103,7 +113,9 @@
       "url": "https://openweathermap.org/faq",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 7,
@@ -113,7 +125,9 @@
       "url": "https://openweathermap.org/faq",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 8,
@@ -123,7 +137,9 @@
       "url": "https://openweathermap.org/agents",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 9,
@@ -133,7 +149,9 @@
       "url": "https://openweathermap.org/agents",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 10,
@@ -143,7 +161,9 @@
       "url": "https://agents.openweathermap.org/guide",
       "page_title": "Working with OpenWeather for agents",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 11,
@@ -153,7 +173,9 @@
       "url": "https://agents.openweathermap.org/guide",
       "page_title": "Working with OpenWeather for agents",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 12,
@@ -163,7 +185,9 @@
       "url": "https://agents.openweathermap.org/guide",
       "page_title": "Working with OpenWeather for agents",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 13,
@@ -173,7 +197,9 @@
       "url": "https://openweathermap.org/guide",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 14,
@@ -183,7 +209,9 @@
       "url": "https://openweathermap.org/guide",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 15,
@@ -193,7 +221,9 @@
       "url": "https://openweathermap.org/faq",
       "page_title": "Weather APIs for what you build next",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     }
   ],
   "corrections": [

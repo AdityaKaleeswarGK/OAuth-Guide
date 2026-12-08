@@ -10,6 +10,7 @@ import unicodedata
 from dataclasses import dataclass
 from datetime import date
 
+from .dates import is_old
 from .page import Page
 
 
@@ -24,6 +25,13 @@ class Fact:
     read_on: str
     official: bool  # from the provider's own site?
     passage: str  # text around the quote, used for checking and never published
+    page_date: str = ""  # when the page was written, if it says
+    page_date_kind: str = ""
+
+    @property
+    def hearsay(self) -> bool:
+        """Told by other developers, not by the provider."""
+        return self.fact.lower().startswith("reported by developers")
 
     def public(self) -> dict:
         return {k: v for k, v in vars(self).items() if k != "passage"}
@@ -36,7 +44,8 @@ def _readable(text: str) -> str:
     text = re.sub(r"[‘’]", "'", text)
     text = re.sub(r"[“”]", '"', text)
     text = re.sub(r"[‐-―]", "-", text)
-    text = re.sub(r"[*_`#>|\\\[\]]", " ", text)
+    text = text.replace("\\_", "_")
+    text = re.sub(r"[*`#>|\\\[\]]|(?<![^\W_])_+|_+(?![^\W_])", " ", text)  # but keep the _ in names such as user_denied
     text = re.sub(r"\s+", " ", text)
     return re.sub(r" ([.,;:!?)])", r"\1", text).strip()
 
@@ -60,6 +69,17 @@ def passage_around(quote: str, markdown: str) -> str:
     text, q = _readable(markdown), _plain_quote(quote)
     at = text.lower().find(q)
     return quote if at < 0 else text[max(0, at - 450) : at + len(q) + 700]
+
+
+def fingerprint(markdown: str) -> set[int]:
+    """Every run of six words on a page. Two pages that share nearly all of them are the same page."""
+    words = re.findall(r"\w+", plain(markdown))
+    return {hash(tuple(words[i : i + 6])) for i in range(max(1, len(words) - 5))}
+
+
+def same_text(a: set[int], b: set[int]) -> bool:
+    # On 93 real pages, copies of one page shared over 80% and different pages under 56%.
+    return len(a & b) >= 0.8 * len(a | b)
 
 
 class Notes:
@@ -91,6 +111,8 @@ class Notes:
             read_on=date.today().isoformat(),
             official=official,
             passage=passage_around(quote, page.markdown),
+            page_date=page.date,
+            page_date_kind=page.date_kind,
         )
         self.facts.append(saved)
         return saved, ""
@@ -104,7 +126,9 @@ class Notes:
             out += ["", f"## {heading}"]
             for f in self.facts:
                 if f.heading == heading:
-                    out.append(f"- [{f.id}] {f.fact}")
+                    old = f" (OLD: from a page dated {f.page_date[:4]})" if is_old(f.page_date, f.page_date_kind) else ""
+                    other = "" if f.official else " (from ANOTHER WEBSITE, not the provider)"
+                    out.append(f"- [{f.id}] {f.fact}{old}{other}")
                     if with_quotes:
                         out += [f'  - Quote: "{f.quote}"', f"  - Source: {f.url}"]
         if not self.facts:

@@ -47,7 +47,7 @@
       ]
     }
   },
-  "body": "## Steps\n\n1. **You**: Go to the Notion Developer portal, open **Developer connections**, and select **New connection** to create an integration. [3]\n2. **You**: Choose the route that matches how customers will install the integration. Start with a public OAuth connection that is not listed if customers need to connect now; choose **Any workspace** for broad access. Marketplace listing is optional and requires security review. [9][10][11][12]\n   - **Selected workspaces** limits installation to those workspaces and cannot be listed on the Marketplace. [2]\n   - Installation scope is fixed at creation, so moving from selected workspaces to Marketplace eligibility requires a new connection. [13]\n3. **You**: Configure OAuth, add redirect URIs, and choose **Any workspace** or one or more workspaces under **Installable in**. The workspace active during creation becomes the development workspace and cannot later be changed. [4][5][9]\n4. **You**: On the Configuration tab, choose the capabilities the app needs and retrieve the OAuth client ID and client secret. For a public app, add any development-workspace members or groups who should manage the connection; only full workspace members can be owners. [6][34][35]\n5. **Agent**: Implement OAuth code exchange on a server you control, using the client secret there. Notion’s token endpoints do not send CORS headers. [32][33]\n6. **Agent**: Build and test the authorization flow using the configured client credentials and redirect URI. Marketplace submission or review is not required to begin OAuth authorization. [20]\n7. **Agent drafts, you submit**: If you want a Marketplace listing, prepare its name and description, category and tags, listing images and logo, and the public connection to associate with it. Check that the description is clear and accurate, and that the work meets Notion’s privacy, security, quality, and other listing standards. [15][24][25][27]\n8. **You**: Submit the listing from the Marketplace listing dashboard: choose **Listings > Connections**, then **Drafts > Publish a connection**. [14]\n9. **You**: While Notion reviews the listing, watch your email for a response and cooperate promptly with any review requests. Notion may ask for information, documentation, interviews, testing, code review, scans, or source code. [17][22][23]\n10. **Agent**: Complete any implementation or documentation updates after you review Notion’s feedback; **You**: resubmit the listing after making requested changes. [19]\n\n## Routes and timing\n\n| Route | What it means | Timing |\n|---|---|---|\n| Public OAuth, not listed | Users in any workspace can authorize the app; listing is optional. [9][10][31] | OAuth can begin once client credentials and the redirect URI are configured; review is not required. [20] |\n| Marketplace listing | A public connection is submitted for listing and must undergo security review. [11][16] | Expect a response within 5–10 business days after submission. [17] |\n\n## What could stop or delay you\n\n- A selected-workspace connection cannot be listed; changing its scope requires creating a new connection. [2][13]\n- The page picker only shows pages or databases the authorizing user can fully access. Selecting a parent page also grants access to its child pages. [21][30]\n- Notion may reject or remove a listing for brand or trademark issues, quality concerns, or failure to meet its standards. [18][24]\n- Marketplace work must respect privacy and data security, explain how personal information is used, and comply with applicable data protection regulations. [25]\n- Marketplace work must not use unauthorized third-party intellectual property or enable risky or illegal use cases. [26]\n- Marketplace creators must not imply that Notion endorses, certifies, or is affiliated with their work. [29]\n- Notion may introduce Marketplace fees and says it will give advance notice. [37]\n\n## What your AI agent can do\n\n- Implement the server-side OAuth code exchange and authorization flow after you configure the credentials and redirect URI. [20][32][33]\n- Draft the Marketplace listing materials for you to review and submit. [14][15]\n\n## What we could not confirm\n\n- Public OAuth connection prerequisites or restrictions beyond installation scope are not known. [9][10]\n- Whether Notion has OAuth-specific review criteria distinct from Marketplace listing review is not known. [11][16]",
+  "body": "## Steps\n\n1. **You**: Go to the Notion Developer portal, open **Developer connections**, and select **New connection** to create an integration. [3]\n2. **You**: Choose the route that matches how customers will install the integration. Start with a public OAuth connection that is not listed if customers need to connect now; choose **Any workspace** for broad access. Marketplace listing is optional and requires security review. [9][10][11][12]\n   - **Selected workspaces** limits installation to those workspaces and cannot be listed on the Marketplace. [2]\n   - Installation scope is fixed at creation, so moving from selected workspaces to Marketplace eligibility requires a new connection. [13]\n3. **You**: Configure OAuth, add redirect URIs, and choose **Any workspace** or one or more workspaces under **Installable in**. The workspace active during creation becomes the development workspace and cannot later be changed. [4][5][9]\n4. **You**: On the Configuration tab, choose the capabilities the app needs and retrieve the OAuth client ID and client secret. For a public app, add any development-workspace members or groups who should manage the connection; only full workspace members can be owners. [6][34][35]\n5. **Agent**: Implement OAuth code exchange on a server you control, using the client secret there. Notion’s token endpoints do not send CORS headers. [32][33]\n6. **Agent**: Build and test the authorization flow using the configured client credentials and redirect URI. Marketplace submission or review is not required to begin OAuth authorization. [20]\n7. **What to submit**: If you want a Marketplace listing, prepare its name and description, category and tags, listing images and logo, and the public connection to associate with it. Check that the description is clear and accurate, and that the work meets Notion’s privacy, security, quality, and other listing standards. [15][24][25][27]\n8. **You**: Submit the listing from the Marketplace listing dashboard: choose **Listings > Connections**, then **Drafts > Publish a connection**. [14]\n9. **You**: While Notion reviews the listing, watch your email for a response and cooperate promptly with any review requests. Notion may ask for information, documentation, interviews, testing, code review, scans, or source code. [17][22][23]\n10. **Agent**: Complete any implementation or documentation updates after you review Notion’s feedback; **You**: resubmit the listing after making requested changes. [19]\n\n## Routes and timing\n\n| Route | What it means | Timing |\n|---|---|---|\n| Public OAuth, not listed | Users in any workspace can authorize the app; listing is optional. [9][10][31] | OAuth can begin once client credentials and the redirect URI are configured; review is not required. [20] |\n| Marketplace listing | A public connection is submitted for listing and must undergo security review. [11][16] | Expect a response within 5–10 business days after submission. [17] |\n\n## What could stop or delay you\n\n- A selected-workspace connection cannot be listed; changing its scope requires creating a new connection. [2][13]\n- The page picker only shows pages or databases the authorizing user can fully access. Selecting a parent page also grants access to its child pages. [21][30]\n- Notion may reject or remove a listing for brand or trademark issues, quality concerns, or failure to meet its standards. [18][24]\n- Marketplace work must respect privacy and data security, explain how personal information is used, and comply with applicable data protection regulations. [25]\n- Marketplace work must not use unauthorized third-party intellectual property or enable risky or illegal use cases. [26]\n- Marketplace creators must not imply that Notion endorses, certifies, or is affiliated with their work. [29]\n- Notion may introduce Marketplace fees and says it will give advance notice. [37]\n\n## What your AI agent can do\n\n- Implement the server-side OAuth code exchange and authorization flow after you configure the credentials and redirect URI. [20][32][33]\n- Draft the Marketplace listing materials for you to review and submit. [14][15]\n\n## Technical details\n\n| Item | Detail |\n|---|---|\n| Sign-in flow | OAuth code exchange, run on a server you control. It needs the client secret, and browsers cannot call Notion’s token endpoints because they send no CORS headers. [32][33] |\n| What users grant | Each user picks pages in Notion’s page picker. Picking a parent page also grants its child pages. [8][30] |\n| Who it works for | Each user authorizes separately, and only that user can use the connection in their workspace. [7] |\n| Fixed at creation | The installation scope cannot be changed later. [13] |\n\n## What we could not confirm\n\n- Public OAuth connection prerequisites or restrictions beyond installation scope are not known. [9][10]\n- Whether Notion has OAuth-specific review criteria distinct from Marketplace listing review is not known. [11][16]",
   "facts": [
     {
       "id": 1,
@@ -57,7 +57,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
       "page_title": "OAuth integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 2,
@@ -67,7 +69,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
       "page_title": "OAuth integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 3,
@@ -77,7 +81,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
       "page_title": "OAuth integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 4,
@@ -87,7 +93,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
       "page_title": "OAuth integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 5,
@@ -97,7 +105,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
       "page_title": "OAuth integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 6,
@@ -107,7 +117,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
       "page_title": "OAuth integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 7,
@@ -117,7 +129,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
       "page_title": "OAuth integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 8,
@@ -127,7 +141,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview.md",
       "page_title": "OAuth integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 9,
@@ -137,7 +153,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
       "page_title": "Public integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 10,
@@ -147,7 +165,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
       "page_title": "Public integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 11,
@@ -157,7 +177,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
       "page_title": "Public integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 12,
@@ -167,7 +189,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
       "page_title": "Public integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 13,
@@ -177,7 +201,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
       "page_title": "Public integrations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 14,
@@ -187,7 +213,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
       "page_title": "List on the Marketplace",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 15,
@@ -197,7 +225,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
       "page_title": "List on the Marketplace",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 16,
@@ -207,7 +237,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
       "page_title": "List on the Marketplace",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 17,
@@ -217,7 +249,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
       "page_title": "List on the Marketplace",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 18,
@@ -227,7 +261,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
       "page_title": "List on the Marketplace",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 19,
@@ -237,7 +273,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
       "page_title": "List on the Marketplace",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 20,
@@ -247,7 +285,9 @@
       "url": "https://developers.notion.com/guides/authorization/overview",
       "page_title": "Authorization",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-30",
+      "page_date_kind": "Updated"
     },
     {
       "id": 21,
@@ -257,7 +297,9 @@
       "url": "https://developers.notion.com/guides/authorization/overview",
       "page_title": "Authorization",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-30",
+      "page_date_kind": "Updated"
     },
     {
       "id": 22,
@@ -267,7 +309,9 @@
       "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
       "page_title": "Marketplace guidelines & terms",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 23,
@@ -277,7 +321,9 @@
       "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
       "page_title": "Marketplace guidelines & terms",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 24,
@@ -287,7 +333,9 @@
       "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
       "page_title": "Marketplace guidelines & terms",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 25,
@@ -297,7 +345,9 @@
       "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
       "page_title": "Marketplace guidelines & terms",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 26,
@@ -307,7 +357,9 @@
       "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
       "page_title": "Marketplace guidelines & terms",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 27,
@@ -317,7 +369,9 @@
       "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
       "page_title": "Marketplace guidelines & terms",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 28,
@@ -327,7 +381,9 @@
       "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
       "page_title": "Marketplace guidelines & terms",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 29,
@@ -337,7 +393,9 @@
       "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
       "page_title": "Marketplace guidelines & terms",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 30,
@@ -347,7 +405,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
       "page_title": "Connections and tokens",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 31,
@@ -357,7 +417,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/overview",
       "page_title": "Connections and tokens",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-20",
+      "page_date_kind": "Updated"
     },
     {
       "id": 32,
@@ -367,7 +429,9 @@
       "url": "https://developers.notion.com/guides/authorization/credential-security",
       "page_title": "Secure API credentials",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-12-01",
+      "page_date_kind": "Updated"
     },
     {
       "id": 33,
@@ -377,7 +441,9 @@
       "url": "https://developers.notion.com/guides/authorization/credential-security",
       "page_title": "Secure API credentials",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-12-01",
+      "page_date_kind": "Updated"
     },
     {
       "id": 34,
@@ -387,7 +453,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/share-a-connection.md",
       "page_title": "Share a connection",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 35,
@@ -397,7 +465,9 @@
       "url": "https://developers.notion.com/guides/connections-and-tokens/share-a-connection.md",
       "page_title": "Share a connection",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 36,
@@ -407,7 +477,9 @@
       "url": "https://developers.notion.com/guides/mcp/build-mcp-client",
       "page_title": "Build an MCP client for Notion",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-24",
+      "page_date_kind": "Updated"
     },
     {
       "id": 37,
@@ -417,7 +489,9 @@
       "url": "https://www.notion.com/help/template-gallery-guidelines-and-terms",
       "page_title": "Marketplace guidelines & terms",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     }
   ],
   "corrections": [

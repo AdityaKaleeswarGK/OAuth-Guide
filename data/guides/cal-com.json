@@ -1,0 +1,283 @@
+{
+  "slug": "cal-com",
+  "app": "Cal.com",
+  "created_at": "2026-12-07T09:27:23+00:00",
+  "model": "openai/gpt-6-luna",
+  "verdict": "Build now, approval later",
+  "summary": "Cal.com requires admin approval before other users can authorize your OAuth app. [8][10]",
+  "your_work": "Estimate: 2–4 hours of your own setup and coordination, excluding Cal.com’s review wait.",
+  "wait": "Not stated by the provider. [7]",
+  "agent_can_do": "An AI agent can prepare the app, draft listing text, write code, and check settings.",
+  "you_must_do": "You must sign in, request the OAuth client, choose its settings, and submit any required forms or listing changes. [2][12]",
+  "gates": {
+    "supports_oauth": {
+      "answer": "yes",
+      "notes": [
+        2,
+        15
+      ]
+    },
+    "self_serve": {
+      "answer": "no",
+      "notes": [
+        7,
+        10
+      ]
+    },
+    "review_before_customers": {
+      "answer": "yes",
+      "notes": [
+        8,
+        10
+      ]
+    },
+    "security_assessment": {
+      "answer": "no",
+      "notes": [
+        7
+      ]
+    },
+    "blocked_for_new_company": {
+      "answer": "no",
+      "notes": [
+        3,
+        10
+      ]
+    }
+  },
+  "body": "## Steps\n\n1. **You**: Go to Cal.com’s OAuth documentation and request an OAuth client for the App Store integration’s “Continue with Cal.com” flow. [2][3]\n2. **Agent**: Create a local app with `yarn app-store create` and provide the requested information. [18]\n3. **Agent**: Set up the browser or mobile app as a public client and use PKCE with S256; it does not need a client secret. [13]\n4. **You**: Register every full callback URL the app uses and select at least one scope when creating the OAuth client. [5][6]\n   - Use exact redirect URIs; wildcards in the host or path are not supported. [11]\n   - Users see every requested scope on the consent screen before authorizing. [14]\n5. **You**: Wait for Cal.com to review the OAuth client and email its decision. [7]\n   - While it is pending, only you can use it for testing; other users cannot authorize it. [8]\n   - Other users cannot authorize it until an admin approves it. [10]\n6. **Agent**: Create the App Store listing in `packages/app-store` with `yarn create-app`, then open a pull request on `calcom/cal.com`. [12]\n   - The listing displays the app’s category, publisher, description, pricing, and contact information. [17]\n7. **You**: After approval, let customers authorize the OAuth client to connect their Cal.com accounts. [10][15]\n\n## What could delay or stop you\n\n| Issue | What to do |\n|---|---|\n| The OAuth client is pending, so only its owner can test it. [8][10] | Wait for the decision by email. [7] |\n| A redirect URI does not match exactly, or uses a wildcard. [11] | Register the full callback URL and use it exactly. [5] |\n| You change the client name, logo, website URL or redirect URI, or add scopes. This returns the client to pending. Adding a READ scope is fine if you already have its WRITE scope. [9] | Settle these before you apply, or expect another review. |\n\n## Routes and timing\n\n| Route or wait | What is known |\n|---|---|\n| App Store integration OAuth | Use the supported “Continue with Cal.com” OAuth client; it is separate from deprecated Platform OAuth clients. [3] |\n| Platform plans | Cal.com says it stopped offering new Platform plan signups as of December 15, 2025. [4] |\n| Review wait | Admins review clients and email an acceptance or rejection, but the review duration is not known. [7] |\n| App Store listing questions | Cal.com directs developers to GitHub Discussions. [16] |\n\nUse OAuth to access other people’s Cal.com accounts with their consent; API keys are for your own account. [15]\n\n## Technical details\n\n| Item | Detail |\n|---|---|\n| Sign-in flow | Browser and mobile apps are public clients. They use PKCE (S256) and no client secret. [13] |\n| Redirect URIs | Up to 10, matched exactly, with no wildcards. [5][11] |\n| Before approval | Only the owner can sign in, for testing. [8] |\n| New review needed after | Changing the name, logo, website or redirect URI, or adding scopes. [9] |\n\n## What we could not confirm\n\n- How long OAuth client review takes. [7]\n- Whether the App Store listing has a separate review or approval process. [12]\n- The exact OAuth documentation URL and the details requested in the client request form. [2]\n- What implementation steps are required beyond registering a public client and using PKCE with S256. [13]",
+  "facts": [
+    {
+      "id": 1,
+      "heading": "OAuth and verification",
+      "fact": "To be listed as an official partner and app in Cal.com’s App Store, create and obtain a verified OAuth client.",
+      "quote": "In order to be listed as an official partner and App in our App Store: cal.com/apps you need to create and get a verified OAuth client.",
+      "url": "https://cal.com/docs/api-reference/v2/introduction",
+      "page_title": "Introduction to API v2",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-30",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 2,
+      "heading": "OAuth and verification",
+      "fact": "Cal.com directs developers to its OAuth documentation to request an OAuth client.",
+      "quote": "You can request it here: https://cal.com/docs/api-reference/v2/oauth",
+      "url": "https://cal.com/docs/api-reference/v2/introduction",
+      "page_title": "Introduction to API v2",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-30",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 3,
+      "heading": "Distinguish OAuth products",
+      "fact": "The App Store integration’s “Continue with Cal.com” OAuth client is separate from the deprecated Platform OAuth clients and remains supported.",
+      "quote": "The Cal.com App Store integration uses a separate [“Continue with Cal.com” OAuth client](#1-create-an-oauth-client-and-%E2%80%9Ccontinue-with-cal-com%E2%80%9D) to connect a user’s Cal.com account and is still supported.",
+      "url": "https://cal.com/docs/api-reference/v2/introduction",
+      "page_title": "Introduction to API v2",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-30",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 4,
+      "heading": "Platform product status",
+      "fact": "Cal.com says that, as of December 15, 2025, it no longer offers new signups for Platform plans.",
+      "quote": "As of 15th December 2025, we’re currently undergoing a restructuring of our “Platform”-offering.",
+      "url": "https://cal.com/docs/api-reference/v2/introduction",
+      "page_title": "Introduction to API v2",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-30",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 5,
+      "heading": "OAuth and verification",
+      "fact": "Register every full callback URL your app uses; Cal.com allows up to 10 redirect URIs per OAuth client.",
+      "quote": "You can register up to 10 redirect URIs per OAuth client.",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "page_title": "OAuth",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-24",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 6,
+      "heading": "OAuth and verification",
+      "fact": "Select at least one scope when creating an OAuth client.",
+      "quote": "You must select at least one scope when creating the OAuth client.",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "page_title": "OAuth",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-24",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 7,
+      "heading": "OAuth and verification",
+      "fact": "Cal.com admins review OAuth clients and email the developer with the acceptance or rejection decision.",
+      "quote": "An admin from Cal.com will then review your OAuth client and you will receive an email if it was accepted or rejected.",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "page_title": "OAuth",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-24",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 8,
+      "heading": "OAuth and verification",
+      "fact": "While an OAuth client is pending, only its owner can use it for testing; other users cannot authorize with it.",
+      "quote": "While pending, the client can only be used by the client owner for testing — other users cannot authorize with it.",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "page_title": "OAuth",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-24",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 9,
+      "heading": "OAuth and verification",
+      "fact": "Changing the client name, logo, website URL, redirect URI, or expanding scopes triggers admin re-review and returns the client to pending.",
+      "quote": "Changing properties below will trigger a re-review by Cal.com admins and set client to a “pending” state:",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "page_title": "OAuth",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-24",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 10,
+      "heading": "OAuth and verification",
+      "fact": "A user cannot authorize an OAuth client until a Cal.com admin has approved it.",
+      "quote": "The OAuth client has not been approved by a Cal.com admin yet.",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "page_title": "OAuth",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-24",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 11,
+      "heading": "OAuth and verification",
+      "fact": "Use exact registered redirect URIs because Cal.com does not support wildcards in their host or path.",
+      "quote": "Wildcards (`*`) are not supported in the host or path",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "page_title": "OAuth",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-24",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 12,
+      "heading": "App Store listing",
+      "fact": "To list an app, create its listing in `packages/app-store` with `yarn create-app` and open a pull request on calcom/cal.com.",
+      "quote": "create your app's listing in `packages/app-store` with `yarn create-app`, then open a pull request on calcom/cal.com.",
+      "url": "https://cal.com/integrate",
+      "page_title": "Add Cal.com to your app",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
+    },
+    {
+      "id": 13,
+      "heading": "OAuth client setup",
+      "fact": "Register a browser or mobile app as a public client and use PKCE with S256; it does not need a client secret.",
+      "quote": "Register it as a public client and use PKCE: send a `code_challenge` (S256) when you authorize",
+      "url": "https://cal.com/integrate",
+      "page_title": "Add Cal.com to your app",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
+    },
+    {
+      "id": 14,
+      "heading": "Permissions",
+      "fact": "Users see every requested scope on the consent screen before they authorize the app.",
+      "quote": "People see every scope on the consent screen before they allow it",
+      "url": "https://cal.com/integrate",
+      "page_title": "Add Cal.com to your app",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
+    },
+    {
+      "id": 15,
+      "heading": "OAuth use case",
+      "fact": "Use OAuth to act on other people's Cal.com accounts with their consent; API keys are for your own account.",
+      "quote": "OAuth is for acting on other people's accounts, with their consent and only the scopes they allow.",
+      "url": "https://cal.com/integrate",
+      "page_title": "Add Cal.com to your app",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
+    },
+    {
+      "id": 16,
+      "heading": "App Store listing",
+      "fact": "Cal.com directs developers with App Store listing questions to GitHub Discussions.",
+      "quote": "Questions go to GitHub Discussions.",
+      "url": "https://cal.com/integrate",
+      "page_title": "Add Cal.com to your app",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
+    },
+    {
+      "id": 17,
+      "heading": "App Store listing",
+      "fact": "Cal.com App Store app details display the app’s category, publisher, description, pricing, and contact information.",
+      "quote": "review an app’s category, publisher, description, pricing, and contact information",
+      "url": "https://cal.com/help/apps-and-integrations/apps",
+      "page_title": "Apps",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-23",
+      "page_date_kind": "Updated"
+    },
+    {
+      "id": 18,
+      "heading": "App development",
+      "fact": "Create a local app using `yarn app-store create` and provide the requested information.",
+      "quote": "Run the following command and provide the information it is looking for.",
+      "url": "https://cal.com/help/apps-and-integrations/build-greeter-app",
+      "page_title": "Build a greeter app",
+      "read_on": "2026-12-07",
+      "official": true,
+      "page_date": "2026-11-22",
+      "page_date_kind": "Updated"
+    }
+  ],
+  "corrections": [
+    "Changed “customers” to “other users” to match the source wording.",
+    "Qualified scope expansion to reflect the stated exception for adding a READ scope when the corresponding WRITE scope is already granted.",
+    "Changed step 5 to say Cal.com reviews the OAuth client; the cited passage does not describe a separate action to submit it."
+  ],
+  "stats": {
+    "searches": 11,
+    "pages_read": 10,
+    "pages_failed": 0,
+    "quotes_rejected": 0,
+    "seconds": 132,
+    "cost_usd": 0.018446865,
+    "ai_calls": 28,
+    "stopped_because": "No useful links left"
+  },
+  "self_registration": "https://mcp.cal.com/oauth/register"
+}

@@ -11,6 +11,7 @@ import httpx
 from bs4 import BeautifulSoup, Tag
 from markdownify import markdownify
 
+from .dates import find_date
 from .url_guard import UnsafeUrl, assert_public_url
 
 MAX_BYTES = 4_000_000
@@ -23,7 +24,7 @@ SKIP_PATH = re.compile(
     r"|/(login|log-in|signin|sign-in|signup|sign-up|logout)\b|/cdn-cgi/",
     re.I,
 )
-TRACKING = re.compile(r"^(utm_.*|ref|source|authuser|hl|ref_topic|visit_id|rd|sjid|language)$")
+TRACKING = re.compile(r"^(utm_.*|_.*|gclid|fbclid|mc_.*|ref|source|authuser|hl|ref_topic|visit_id|rd|sjid|language)$")
 MENU_CLASS = re.compile(r"sidebar|navbar|breadcrumb|menu")
 
 # If a link appears in several places, keep the most meaningful one.
@@ -45,6 +46,8 @@ class Page:
     markdown: str  # links appear as "text [L3]" so the AI sees them in context
     links: list[Link] = field(default_factory=list)
     via: str = "fetch"
+    date: str = ""  # when the page was written, if it says
+    date_kind: str = ""  # "Updated", "Published" or "In effect since"
 
 
 def word_count(text: str) -> int:
@@ -60,6 +63,10 @@ def normalize_url(raw: str) -> str:
 
 def _squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _visible_text(soup: BeautifulSoup) -> str:
+    return _squash(" ".join(s for s in soup.find_all(string=True) if s.parent.name not in ("script", "style", "template", "noscript")))
 
 
 def _kind(tag: Tag) -> str | None:
@@ -124,6 +131,9 @@ def extract_page(html: str, page_url: str) -> Page:
     heading = soup.find("h1") or soup.find("title")
     title = _squash(heading.get_text(" "))[:140] if heading else here
 
+    # Look for the date now, because it is often in a part we are about to remove.
+    page_date, kind = find_date(here, _visible_text(soup), html)
+
     # 2. Show each link's id next to its text.
     for a, link_id in ids:
         a.replace_with(f"{_squash(a.get_text(' '))} [{link_id}]")
@@ -145,7 +155,7 @@ def extract_page(html: str, page_url: str) -> Page:
 
     markdown = markdownify(str(root), heading_style="ATX", bullets="-", escape_asterisks=False, escape_underscores=False)
     markdown = re.sub(r"\n\s*\n\s*\n+", "\n\n", markdown).strip()
-    return Page(here, title, markdown, list(links.values()))
+    return Page(here, title, markdown, list(links.values()), date=page_date, date_kind=kind)
 
 
 def page_from_markdown(raw: str, page_url: str) -> Page:
@@ -167,7 +177,9 @@ def page_from_markdown(raw: str, page_url: str) -> Page:
     markdown = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", raw)
     markdown = re.sub(r"\[([^\]]+)\]\(([^)\s]+)[^)]*\)", mark, markdown)
     heading = re.search(r"^#\s+(.+)$", raw, re.M)
-    return Page(normalize_url(page_url), (heading[1] if heading else page_url)[:140], markdown, list(links.values()))
+    here = normalize_url(page_url)
+    page_date, kind = find_date(here, _squash(markdown))
+    return Page(here, (heading[1] if heading else page_url)[:140], markdown, list(links.values()), date=page_date, date_kind=kind)
 
 
 async def _fetch(start_url: str) -> tuple[str, str, bool]:

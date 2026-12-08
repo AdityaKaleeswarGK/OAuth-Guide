@@ -2,6 +2,7 @@
 
 import re
 import unicodedata
+from collections import Counter
 from typing import Literal
 
 from pydantic import BaseModel
@@ -30,7 +31,6 @@ class Box(Reply):
     wait: str
     agent_can_do: str
     you_must_do: str
-    gates: Gates
 
 
 class Guide(BaseModel):
@@ -38,6 +38,7 @@ class Guide(BaseModel):
     app: str
     created_at: str
     model: str
+    effort: str = "low"
     verdict: str
     summary: str
     your_work: str
@@ -47,6 +48,7 @@ class Guide(BaseModel):
     gates: Gates
     body: str
     facts: list[dict]
+    checklist: list[dict] = []  # the questions every developer has, and what we found
     corrections: list[str]  # what the checker changed before publishing
     stats: dict
     self_registration: str | None = None  # address where software can register itself, if any
@@ -60,6 +62,17 @@ def proven_gates(gates: Gates, note_ids: set[int]) -> Gates:
         notes = [n for n in gate.notes if n in note_ids]
         proven[name] = Gate(answer=gate.answer if notes else "unknown", notes=notes)
     return Gates(**proven)
+
+
+def majority(votes: list[Gates]) -> Gates:
+    """Keep the answer most votes agree on. If none has a majority, we do not know."""
+    agreed = {}
+    for name in Gates.model_fields:
+        gates: list[Gate] = [getattr(v, name) for v in votes]
+        answer, count = Counter(g.answer for g in gates).most_common(1)[0]
+        notes = sorted({n for g in gates if g.answer == answer for n in g.notes})
+        agreed[name] = Gate(answer=answer, notes=notes) if count * 2 > len(votes) else Gate(answer="unknown", notes=[])
+    return Gates(**agreed)
 
 
 def verdict_for(g: Gates) -> str:

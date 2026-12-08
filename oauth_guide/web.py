@@ -33,13 +33,13 @@ def _saved(kind: str, key: str) -> Path | None:
 def _save(file: Path | None, value) -> None:
     if file:
         file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_text(json.dumps(value))
+        file.write_text(json.dumps(value), encoding="utf-8")
 
 
 async def search_web(query: str) -> list[SearchResult]:
     file = _saved("search", query)
     if file and file.exists():
-        return [SearchResult(**r) for r in json.loads(file.read_text())]
+        return [SearchResult(**r) for r in json.loads(file.read_text(encoding="utf-8"))]
 
     async with httpx.AsyncClient(timeout=25) as client:
         res = await client.post(
@@ -61,7 +61,7 @@ async def search_web(query: str) -> list[SearchResult]:
 async def open_page(url: str, copy: str = "") -> Page:
     file = _saved("page", url)
     if file and file.exists():
-        data = json.loads(file.read_text())
+        data = json.loads(file.read_text(encoding="utf-8"))
         return Page(**{**data, "links": [Link(**link) for link in data["links"]]})
     page = await read_page(url, copy)
     _save(file, asdict(page))

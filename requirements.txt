@@ -5,6 +5,9 @@ jinja2
 python-multipart
 markdown-it-py
 
+# PDF reports
+reportlab
+
 # reading web pages
 httpx
 beautifulsoup4
@@ -15,6 +18,9 @@ markdownify
 openai
 pydantic
 python-dotenv
+
+# spending record, on any operating system
+filelock
 
 # tests
 pytest

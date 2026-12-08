@@ -7,7 +7,7 @@
   "summary": "Gmail offers OAuth, but customers need Google verification before they can use sensitive or restricted Gmail scopes [27][64]. Setup is manageable, but production readiness can take weeks if the app needs restricted scopes and a security assessment [65][66].",
   "your_work": "Estimate: 1–2 days for app setup, production materials, and submission; longer if you need to build or change the integration for verification.",
   "wait": "Up to 10 business days (sensitive) [28][65]; 6 weeks (restricted), though timing estimates are not guaranteed and vary with developer responsiveness [65][66]",
-  "agent_can_do": "An AI agent can draft text, prepare forms, write code, and check settings.",
+  "agent_can_do": "Write the sign-in code, and draft the privacy policy, scope reasons and demo video script.",
   "you_must_do": "A person must prove domain ownership [24] and submit the app for verification [29].",
   "gates": {
     "supports_oauth": {
@@ -47,7 +47,7 @@
       ]
     }
   },
-  "body": "## Steps to get customers connected\n\n1. **You**: Go to [Google Auth Platform](https://console.cloud.google.com/auth/clients), create or select a project, and register your application for Google Auth. Create separate projects for testing and production. [49][7]\n   - Choose an External app if customers outside your Google Workspace organization need to connect. [1]\n   - Use Internal only if access is limited to users in your own Workspace domain. [1]\n\n2. **You**: Create an OAuth client on the Clients page: click **CREATE CLIENT**, select the application type, complete its fields, and click **CREATE**. Create a separate client for each platform. [50][56]\n   - For a web client, use HTTPS redirect URIs and JavaScript origins. Use only domains you own, are authorized to use, or have an explicit license to use. [16][62]\n   - Web-server clients can store a client secret; native and JavaScript clients do not use one. Download a web-client secret when created and keep it in a dedicated secret-management service, not code or version control. [51][52][53]\n   - Current setup instructions are in Google’s Manage OAuth Clients article. [48]\n\n3. **Agent**: Build the sign-in and authorization flow using the minimum scopes needed, and configure the project with the same scopes the app requests. Use Google API data only as represented to users. [15][37][59]\n   - Encrypt stored tokens and never transmit them in plaintext. [63]\n   - If AI/ML uses Google user data, limit it to a personalized model for a user-facing feature or user-directed use case; do not use the data to train or improve foundational AI models. [71][72]\n\n4. **Agent drafts, you submit**: Prepare a production homepage, privacy policy, and terms of service; publish them on a domain you own. [12][25][61]\n   - The homepage must describe the app and link to the privacy policy and terms. The privacy policy must be visible, on the same domain as the homepage, linked from the consent screen, and accurately explain how Google data is accessed, used, stored, or shared. [13][25][26][61]\n   - Verify ownership of every domain used and add the required authorized domains. Verify ownership in Google Search Console with an account associated with the project as an Owner or Editor. [11][23][24]\n   - Set a reachable support email and keep project owners and editors up to date, with multiple relevant accounts. [9][54]\n\n5. **Agent drafts, you submit**: Prepare accurate consent-screen branding and publish it before requesting data-access verification for sensitive or restricted scopes. Submit brand verification from the Cloud Console OAuth Branding page: select the project and click **Verify Branding**. [19][21][29][55]\n   - Production branding must be verified before it displays to users. For a published External app, verification is required if the consent screen displays a logo or display name. [10][17]\n   - After approval, publish the branding. A compliant result is valid for 7 days before re-verification is required. [20]\n\n6. **Agent drafts, you submit**: If using sensitive or restricted scopes, declare every requested scope on the Data Access page and prepare the verification submission. [32]\n   - Request only the narrowest scopes needed. For each sensitive scope, justify its use and why a narrower scope is insufficient; submit an unlisted YouTube video showing the English consent flow and the functionality enabled by each scope. [30][31][43]\n   - Restricted scopes also require a description of their use and why narrower scopes are insufficient in the Verification Center. If the app stores or transmits restricted data, complete the required security assessment. [35][42][66]\n   - IMAP or SMTP usage requires submitting for restricted-scope verification because it uses the restricted `https://mail.google.com/` scope. [70]\n\n7. **You**: Submit the app for the applicable verification and respond to any follow-up requests by email. [22][27][38]\n   - Sensitive scopes need Google review before any Google Account can grant access. Restricted scopes need verification before requesting them, unless an exception applies. [27][38]\n   - Every project accessing restricted scopes must be submitted, and all OAuth clients in that project requesting them must be ready for review. [68]\n\n8. **Agent**: Prepare the production OAuth client without development-team test environments, redirect URIs, or JavaScript origins. [8]\n\n9. **You**: Publish the production app after branding and any required scope verification are complete. [10][14][38]\n   - If verification is rejected, users can no longer use the unapproved sensitive or restricted scopes through OAuth. [67]\n   - Workspace administrators can block the app regardless of audience, publishing, or verification status. [6]\n\n## Routes and expected time\n\n| Route or review | What to expect |\n|---|---|\n| Testing | External apps can be used only by listed test users, capped at 100, unless they request only `openid`, `email`, and `profile`. Refresh tokens expire after 7 days. [2][3][73] |\n| Sensitive scopes | Plan for up to 10 business days; Google’s estimate is not guaranteed. [28][65] |\n| Restricted scopes | Google estimates 6 weeks, not guaranteed; an additional security assessment is required. [65][66] |\n| Brand verification | Automated checks usually take a few minutes; manual review usually takes 2–3 business days. [18] |\n\nStart in Testing while building. Move to a separate production project for customers. Testing is not a shortcut to broad access: it retains tester limits, warnings, and short refresh-token lifetimes. [7][45][73]\n\n## What commonly goes wrong\n\n- An unverified published External app requesting sensitive or restricted scopes shows warnings and has a hard cap of 100 total users. [4]\n- Google Workspace users are not exempt from Testing requirements unless the app audience is Internal. [76]\n- A Workspace administrator can block the app; contact the relevant administrator if access is blocked. [6]\n- Missing domain ownership, an inaccessible homepage, or a privacy policy that does not match actual data practices can prevent production readiness. [11][12][26]\n- A misleading app name or logo can lead Google to revoke or suspend API access. [55][58]\n- Security assessment compliance must be renewed at least every 12 months after the assessor approves the Letter of Assessment. You pay the outside assessor, at a price you agree with them. Google itself charges nothing. [40][75]\n\n## What we could not confirm\n\n- The exact current setup steps in the linked Manage OAuth Clients article. [48]\n- Whether your specific Gmail features need sensitive or restricted scopes. [33][34][37]\n- Whether an exception from verification applies to your app. [44][46][47][74]\n- How long your app’s full review will take; published estimates are not guaranteed. [65]",
+  "body": "## Steps to get customers connected\n\n1. **You**: Go to [Google Auth Platform](https://console.cloud.google.com/auth/clients), create or select a project, and register your application for Google Auth. Create separate projects for testing and production. [49][7]\n   - Choose an External app if customers outside your Google Workspace organization need to connect. [1]\n   - Use Internal only if access is limited to users in your own Workspace domain. [1]\n\n2. **You**: Create an OAuth client on the Clients page: click **CREATE CLIENT**, select the application type, complete its fields, and click **CREATE**. Create a separate client for each platform. [50][56]\n   - For a web client, use HTTPS redirect URIs and JavaScript origins. Use only domains you own, are authorized to use, or have an explicit license to use. [16][62]\n   - Web-server clients can store a client secret; native and JavaScript clients do not use one. Download a web-client secret when created and keep it in a dedicated secret-management service, not code or version control. [51][52][53]\n   - Current setup instructions are in Google’s Manage OAuth Clients article. [48]\n\n3. **Agent**: Build the sign-in and authorization flow using the minimum scopes needed, and configure the project with the same scopes the app requests. Use Google API data only as represented to users. [15][37][59]\n   - Encrypt stored tokens and never transmit them in plaintext. [63]\n   - If AI/ML uses Google user data, limit it to a personalized model for a user-facing feature or user-directed use case; do not use the data to train or improve foundational AI models. [71][72]\n\n4. **What to submit**: Prepare a production homepage, privacy policy, and terms of service; publish them on a domain you own. [12][25][61]\n   - The homepage must describe the app and link to the privacy policy and terms. The privacy policy must be visible, on the same domain as the homepage, linked from the consent screen, and accurately explain how Google data is accessed, used, stored, or shared. [13][25][26][61]\n   - Verify ownership of every domain used and add the required authorized domains. Verify ownership in Google Search Console with an account associated with the project as an Owner or Editor. [11][23][24]\n   - Set a reachable support email and keep project owners and editors up to date, with multiple relevant accounts. [9][54]\n\n5. **What to submit**: Prepare accurate consent-screen branding and publish it before requesting data-access verification for sensitive or restricted scopes. Submit brand verification from the Cloud Console OAuth Branding page: select the project and click **Verify Branding**. [19][21][29][55]\n   - Production branding must be verified before it displays to users. For a published External app, verification is required if the consent screen displays a logo or display name. [10][17]\n   - After approval, publish the branding. A compliant result is valid for 7 days before re-verification is required. [20]\n\n6. **What to submit**: If using sensitive or restricted scopes, declare every requested scope on the Data Access page and prepare the verification submission. [32]\n   - Request only the narrowest scopes needed. For each sensitive scope, justify its use and why a narrower scope is insufficient; submit an unlisted YouTube video showing the English consent flow and the functionality enabled by each scope. [30][31][43]\n   - Restricted scopes also require a description of their use and why narrower scopes are insufficient in the Verification Center. If the app stores or transmits restricted data, complete the required security assessment. [35][42][66]\n   - IMAP or SMTP usage requires submitting for restricted-scope verification because it uses the restricted `https://mail.google.com/` scope. [70]\n\n7. **You**: Submit the app for the applicable verification and respond to any follow-up requests by email. [22][27][38]\n   - Sensitive scopes need Google review before any Google Account can grant access. Restricted scopes need verification before requesting them, unless an exception applies. [27][38]\n   - Every project accessing restricted scopes must be submitted, and all OAuth clients in that project requesting them must be ready for review. [68]\n\n8. **Agent**: Prepare the production OAuth client without development-team test environments, redirect URIs, or JavaScript origins. [8]\n\n9. **You**: Publish the production app after branding and any required scope verification are complete. [10][14][38]\n   - If verification is rejected, users can no longer use the unapproved sensitive or restricted scopes through OAuth. [67]\n   - Workspace administrators can block the app regardless of audience, publishing, or verification status. [6]\n\n## Routes and expected time\n\n| Route or review | What to expect |\n|---|---|\n| Testing | External apps can be used only by listed test users, capped at 100, unless they request only `openid`, `email`, and `profile`. Refresh tokens expire after 7 days. [2][3][73] |\n| Sensitive scopes | Plan for up to 10 business days; Google’s estimate is not guaranteed. [28][65] |\n| Restricted scopes | Google estimates 6 weeks, not guaranteed; an additional security assessment is required. [65][66] |\n| Brand verification | Automated checks usually take a few minutes; manual review usually takes 2–3 business days. [18] |\n\nStart in Testing while building. Move to a separate production project for customers. Testing is not a shortcut to broad access: it retains tester limits, warnings, and short refresh-token lifetimes. [7][45][73]\n\n## What commonly goes wrong\n\n- An unverified published External app requesting sensitive or restricted scopes shows warnings and has a hard cap of 100 total users. [4]\n- Google Workspace users are not exempt from Testing requirements unless the app audience is Internal. [76]\n- A Workspace administrator can block the app; contact the relevant administrator if access is blocked. [6]\n- Missing domain ownership, an inaccessible homepage, or a privacy policy that does not match actual data practices can prevent production readiness. [11][12][26]\n- A misleading app name or logo can lead Google to revoke or suspend API access. [55][58]\n- Security assessment compliance must be renewed at least every 12 months after the assessor approves the Letter of Assessment. You pay the outside assessor, at a price you agree with them. Google itself charges nothing. [40][75]\n\n## Technical details\n\n| Item | Detail |\n|---|---|\n| Client type | Web-server apps keep a client secret. Native and JavaScript apps do not use one. Google shows the full secret only once. [51][52] |\n| Redirect addresses | HTTPS only for web clients, on domains you own or may use. [16][62] |\n| Token storage | Encrypt tokens at rest and never send them in plaintext. [63] |\n| Refresh tokens | They expire after 7 days while the app is in Testing. [73] |\n| Idle clients | Google may delete a client with no token exchanges or edits for 6 months. You then have 30 days to restore it. [57] |\n\n## What we could not confirm\n\n- The exact current setup steps in the linked Manage OAuth Clients article. [48]\n- Whether your specific Gmail features need sensitive or restricted scopes. [33][34][37]\n- Whether an exception from verification applies to your app. [44][46][47][74]\n- How long your app’s full review will take; published estimates are not guaranteed. [65]",
   "facts": [
     {
       "id": 1,
@@ -57,7 +57,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
       "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 2,
@@ -67,7 +69,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
       "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 3,
@@ -77,7 +81,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
       "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 4,
@@ -87,7 +93,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
       "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 5,
@@ -97,7 +105,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
       "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 6,
@@ -107,7 +117,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
       "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 7,
@@ -117,7 +129,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 8,
@@ -127,7 +141,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 9,
@@ -137,7 +153,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 10,
@@ -147,7 +165,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 11,
@@ -157,7 +177,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 12,
@@ -167,7 +189,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 13,
@@ -177,7 +201,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 14,
@@ -187,7 +213,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 15,
@@ -197,7 +225,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 16,
@@ -207,7 +237,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 17,
@@ -217,7 +249,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
       "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 18,
@@ -227,7 +261,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
       "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 19,
@@ -237,7 +273,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
       "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 20,
@@ -247,7 +285,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
       "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 21,
@@ -257,7 +297,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
       "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 22,
@@ -267,7 +309,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
       "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 23,
@@ -277,7 +321,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
       "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 24,
@@ -287,7 +333,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
       "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 25,
@@ -297,7 +345,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
       "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 26,
@@ -307,7 +357,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
       "page_title": "Submit for brand verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 27,
@@ -317,7 +369,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
       "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 28,
@@ -327,7 +381,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
       "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 29,
@@ -337,7 +393,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
       "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 30,
@@ -347,7 +405,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
       "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 31,
@@ -357,7 +417,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
       "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 32,
@@ -367,7 +429,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
       "page_title": "Sensitive scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 33,
@@ -377,7 +441,9 @@
       "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
       "page_title": "Choose Gmail API scopes Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-09-10",
+      "page_date_kind": "Updated"
     },
     {
       "id": 34,
@@ -387,7 +453,9 @@
       "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
       "page_title": "Choose Gmail API scopes Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-09-10",
+      "page_date_kind": "Updated"
     },
     {
       "id": 35,
@@ -397,7 +465,9 @@
       "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
       "page_title": "Choose Gmail API scopes Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-09-10",
+      "page_date_kind": "Updated"
     },
     {
       "id": 36,
@@ -407,7 +477,9 @@
       "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
       "page_title": "Choose Gmail API scopes Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-09-10",
+      "page_date_kind": "Updated"
     },
     {
       "id": 37,
@@ -417,7 +489,9 @@
       "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
       "page_title": "Choose Gmail API scopes Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-09-10",
+      "page_date_kind": "Updated"
     },
     {
       "id": 38,
@@ -427,7 +501,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 39,
@@ -437,7 +513,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 40,
@@ -447,7 +525,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 41,
@@ -457,7 +537,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 42,
@@ -467,7 +549,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 43,
@@ -477,7 +561,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 44,
@@ -487,7 +573,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 45,
@@ -497,7 +585,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 46,
@@ -507,7 +597,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 47,
@@ -517,7 +609,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 48,
@@ -527,7 +621,9 @@
       "url": "https://support.google.com/googleapi/answer/6158849",
       "page_title": "Setting up OAuth 2.0",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 49,
@@ -537,7 +633,9 @@
       "url": "https://support.google.com/cloud/answer/15549257",
       "page_title": "Manage OAuth Clients",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 50,
@@ -547,7 +645,9 @@
       "url": "https://support.google.com/cloud/answer/15549257",
       "page_title": "Manage OAuth Clients",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 51,
@@ -557,7 +657,9 @@
       "url": "https://support.google.com/cloud/answer/15549257",
       "page_title": "Manage OAuth Clients",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 52,
@@ -567,7 +669,9 @@
       "url": "https://support.google.com/cloud/answer/15549257",
       "page_title": "Manage OAuth Clients",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 53,
@@ -577,7 +681,9 @@
       "url": "https://support.google.com/cloud/answer/15549257",
       "page_title": "Manage OAuth Clients",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 54,
@@ -587,7 +693,9 @@
       "url": "https://developers.google.com/identity/verification/authentication-policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 55,
@@ -597,7 +705,9 @@
       "url": "https://developers.google.com/identity/verification/authentication-policy-compliance",
       "page_title": "Comply with OAuth 2.0 policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 56,
@@ -607,7 +717,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/policies",
       "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-08-05",
+      "page_date_kind": "Updated"
     },
     {
       "id": 57,
@@ -617,7 +729,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/policies",
       "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-08-05",
+      "page_date_kind": "Updated"
     },
     {
       "id": 58,
@@ -627,7 +741,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/policies",
       "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-08-05",
+      "page_date_kind": "Updated"
     },
     {
       "id": 59,
@@ -637,7 +753,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/policies",
       "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-08-05",
+      "page_date_kind": "Updated"
     },
     {
       "id": 60,
@@ -647,7 +765,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/policies",
       "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-08-05",
+      "page_date_kind": "Updated"
     },
     {
       "id": 61,
@@ -657,7 +777,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/policies",
       "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-08-05",
+      "page_date_kind": "Updated"
     },
     {
       "id": 62,
@@ -667,7 +789,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/policies",
       "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-08-05",
+      "page_date_kind": "Updated"
     },
     {
       "id": 63,
@@ -677,7 +801,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/policies",
       "page_title": "OAuth 2.0 Policies Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-08-05",
+      "page_date_kind": "Updated"
     },
     {
       "id": 64,
@@ -687,7 +813,9 @@
       "url": "https://support.google.com/cloud/answer/13463073",
       "page_title": "OAuth App Verification Help Center",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 65,
@@ -697,7 +825,9 @@
       "url": "https://support.google.com/cloud/answer/13463817",
       "page_title": "Frequently Asked Questions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 66,
@@ -707,7 +837,9 @@
       "url": "https://support.google.com/cloud/answer/13463817",
       "page_title": "Frequently Asked Questions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 67,
@@ -717,7 +849,9 @@
       "url": "https://support.google.com/cloud/answer/13463817",
       "page_title": "Frequently Asked Questions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 68,
@@ -727,7 +861,9 @@
       "url": "https://support.google.com/cloud/answer/13463817",
       "page_title": "Frequently Asked Questions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 69,
@@ -737,7 +873,9 @@
       "url": "https://support.google.com/cloud/answer/13463817",
       "page_title": "Frequently Asked Questions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 70,
@@ -747,7 +885,9 @@
       "url": "https://support.google.com/cloud/answer/13463817",
       "page_title": "Frequently Asked Questions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 71,
@@ -757,7 +897,9 @@
       "url": "https://support.google.com/cloud/answer/13463817",
       "page_title": "Frequently Asked Questions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 72,
@@ -767,7 +909,9 @@
       "url": "https://support.google.com/cloud/answer/13463817",
       "page_title": "Frequently Asked Questions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 73,
@@ -777,7 +921,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
       "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 74,
@@ -787,7 +933,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "page_title": "Restricted scope verification Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     },
     {
       "id": 75,
@@ -797,7 +945,9 @@
       "url": "https://support.google.com/cloud/answer/13463817",
       "page_title": "Frequently Asked Questions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 76,
@@ -807,7 +957,9 @@
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
       "page_title": "OAuth app state overview Stay organized with collections Save and categorize content based on your preferences.",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2026-11-18",
+      "page_date_kind": "Updated"
     }
   ],
   "corrections": [

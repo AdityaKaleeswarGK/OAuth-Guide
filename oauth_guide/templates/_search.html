@@ -1,7 +1,13 @@
 <form class="search" action="/runs" method="post">
-  <label for="app">App name or website</label>
+  <label class="hidden" for="app">App name, website or link</label>
+  <input id="app" name="app" required minlength="2" maxlength="200" placeholder="Discord or https://discord.com" autocomplete="off" autocapitalize="off" spellcheck="false">
   <div class="search-row">
-    <input id="app" name="app" required minlength="2" maxlength="200" placeholder="Pipedrive, or pipedrive.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label class="pick"><span>Model</span>
+      <select name="model">{% for name, id in models.items() %}<option{% if id == default_model() %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+    </label>
+    <label class="pick"><span>Effort</span>
+      <select name="effort">{% for e in efforts %}<option value="{{ e }}">{{ e | capitalize }}</option>{% endfor %}</select>
+    </label>
     <button type="submit">Make a guide</button>
   </div>
 </form>

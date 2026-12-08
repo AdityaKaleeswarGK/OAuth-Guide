@@ -7,8 +7,8 @@
   "summary": "Customers can install an unlisted app without review, but Slack limits how fast it can read messages and expects commercial apps to join the Marketplace. [23][56] Building it is moderate work; Marketplace review takes up to 10 weeks. [18]",
   "your_work": "Estimate: 1–3 days for a basic integration, excluding Marketplace review and approval.",
   "wait": "Unlisted: none. Marketplace: up to 10 weeks. [18]",
-  "agent_can_do": "An AI agent can draft text, prepare forms, write code, and check settings.",
-  "you_must_do": "You must sign in, accept any legal terms, and press submit.",
+  "agent_can_do": "Write the install flow, and draft the privacy policy, scope reasons and test instructions.",
+  "you_must_do": "Sign in, accept the terms, record the demo video and submit the app.",
   "gates": {
     "supports_oauth": {
       "answer": "yes",
@@ -46,7 +46,7 @@
       ]
     }
   },
-  "body": "## Steps\n\n1. **You**: Sign in to Slack, open **Your Apps**, create an app, and choose the workspace where you will develop it. You can distribute it to other workspaces later. [36][37]\n\n2. **Agent**: Build the Slack v2 OAuth 2.0 installation flow. Find the client ID in App Management, configure an HTTPS redirect URL on a domain you control, and use the same `redirect_uri` in the authorization and token-exchange steps. [28][29][30][31][48]\n   - Put bot permissions in `scope` and user permissions in `user_scope`; most permissions should be bot permissions unless the app must act as a specific user. [34][40]\n   - Use the `state` parameter and check the returned value against what you sent; handle the authorization code’s 10-minute expiry. [9][32]\n   - Store tokens securely; do not expose or log them. Delete customer tokens from production systems and backups when they delete their account or integration. [8][49]\n\n3. **Agent**: Implement the app’s core features and handle missing optional permissions. Slack permits users to grant or decline optional scopes that an administrator has pre-approved. [35]\n\n4. **You**: Choose a distribution route. Start with unlisted distribution if you want customers to install before pursuing Marketplace review; Slack recommends Marketplace for commercial distribution. [21][22][54]\n   - For unlisted distribution, open **Manage Distribution** in the app dashboard, complete the checklist under **Share Your App with Other Workspaces**, then click **Activate Public Distribution**. Slack provides an Add to Slack button and installation URL. [23][24]\n   - Know the catch: unless Slack approves it for the Marketplace, a commercial app can read channel history and replies only once per minute, 15 messages at a time. [56]\n\n5. **You**: Before relying on customer installation, check each customer workspace’s rules. Some workspaces allow only administrators to install apps, require admin approval, or permit only Marketplace-listed apps. A user from the customer’s workspace completes OAuth and allows the app. [25][26][38]\n\n6. **Agent drafts, you submit**: If pursuing Marketplace listing, prepare a privacy policy covering data collected, use, retention, data requests, and a contact method; make it accessible from the landing page. [4]\n   - Explain why every requested scope is needed, and request only scopes reviewers can test. Broad message or file access and admin scopes may be difficult to approve. [5][6][7]\n   - Make the app fully functional, publicly available, and installable. Test installation, setup, end-to-end use, and uninstall on a workspace other than your development workspace. Have the app installed on at least 10 active workspaces. [11][12]\n\n7. **Agent drafts, you submit**: Prepare reviewer access, service and connected-service test credentials, and a short demo video for a new submission or an update adding functionality or scopes. [15][16]\n   - Confirm reviewers can test or see every requested scope and feature demonstrated; Slack runs automated tests before submission, so fix detected issues first. [14][19]\n   - Submit through **Submit to the Slack Marketplace** on the app’s configuration page. [13]\n\n8. **You**: If Slack approves the listing, keep future changes in review before making them live. Substantial changes require resubmission, and adding new scopes means existing workspaces must reinstall. [10][20][27]\n\n## Routes and timing\n\n| Route or review stage | What to expect |\n|---|---|\n| Unlisted distribution | Can be enabled after setting up OAuth; review timing is not known. [21][23][24] |\n| Marketplace preliminary review | Up to 10 business days. [17][18] |\n| Marketplace functional review | Up to 10 weeks for a new app, or 6 weeks for an update to a published app. [18] |\n\nSlack may reject Marketplace apps that are still being built, in private beta, or not fully tested. [2] Your app must also be in use on enough active workspaces first. Slack’s own pages disagree on how many: its review guide says 10, and its August 2025 changelog says 5. Active means used in the past 28 days. Sandboxes do not count. [1][53]\n\n## What commonly goes wrong\n\n- **Scope rejected or blocked:** Broad data access, admin scopes, or scopes reviewers cannot test may be difficult to approve. For published apps, scopes still in review or not submitted can cause `unapproved_scope`. [6][7][19][33]\n- **Installation blocked:** A workspace may require an administrator or Marketplace listing. Check the customer’s installation rules; optional permissions may also be declined. [25][26][35]\n- **Review not ready:** Incomplete testing, inaccessible reviewer accounts, or missing demo video can hold up submission or review. [12][15][16][17]\n- **Automation app restriction:** Certain automation-platform apps must restrict installation to paid workspaces and check the plan after authorization. [57]\n\n## What we could not confirm\n\n- Whether the Marketplace active-workspace threshold is currently 10 or 5. [1][53]\n- How long enabling unlisted distribution or completing OAuth takes.\n- Whether a particular app or its scopes qualify for Marketplace approval.",
+  "body": "## Steps\n\n1. **You**: Sign in to Slack, open **Your Apps**, create an app, and choose the workspace where you will develop it. You can distribute it to other workspaces later. [36][37]\n\n2. **Agent**: Build the Slack v2 OAuth 2.0 installation flow. Find the client ID in App Management, configure an HTTPS redirect URL on a domain you control, and use the same `redirect_uri` in the authorization and token-exchange steps. [28][29][30][31][48]\n   - Put bot permissions in `scope` and user permissions in `user_scope`; most permissions should be bot permissions unless the app must act as a specific user. [34][40]\n   - Use the `state` parameter and check the returned value against what you sent; handle the authorization code’s 10-minute expiry. [9][32]\n   - Store tokens securely; do not expose or log them. Delete customer tokens from production systems and backups when they delete their account or integration. [8][49]\n\n3. **Agent**: Implement the app’s core features and handle missing optional permissions. Slack permits users to grant or decline optional scopes that an administrator has pre-approved. [35]\n\n4. **You**: Choose a distribution route. Start with unlisted distribution if you want customers to install before pursuing Marketplace review; Slack recommends Marketplace for commercial distribution. [21][22][54]\n   - For unlisted distribution, open **Manage Distribution** in the app dashboard, complete the checklist under **Share Your App with Other Workspaces**, then click **Activate Public Distribution**. Slack provides an Add to Slack button and installation URL. [23][24]\n   - Know the catch: unless Slack approves it for the Marketplace, a commercial app can read channel history and replies only once per minute, 15 messages at a time. [56]\n\n5. **You**: Before relying on customer installation, check each customer workspace’s rules. Some workspaces allow only administrators to install apps, require admin approval, or permit only Marketplace-listed apps. A user from the customer’s workspace completes OAuth and allows the app. [25][26][38]\n\n6. **What to submit**: If pursuing Marketplace listing, prepare a privacy policy covering data collected, use, retention, data requests, and a contact method; make it accessible from the landing page. [4]\n   - Explain why every requested scope is needed, and request only scopes reviewers can test. Broad message or file access and admin scopes may be difficult to approve. [5][6][7]\n   - Make the app fully functional, publicly available, and installable. Test installation, setup, end-to-end use, and uninstall on a workspace other than your development workspace. Have the app installed on at least 10 active workspaces. [11][12][53]\n\n7. **What to submit**: Prepare reviewer access, service and connected-service test credentials, and a short demo video for a new submission or an update adding functionality or scopes. [15][16]\n   - Confirm reviewers can test or see every requested scope and feature demonstrated; Slack runs automated tests before submission, so fix detected issues first. [14][19]\n   - Submit through **Submit to the Slack Marketplace** on the app’s configuration page. [13]\n\n8. **You**: If Slack approves the listing, keep future changes in review before making them live. Substantial changes require resubmission, and adding new scopes means existing workspaces must reinstall. [10][20][27]\n\n## Routes and timing\n\n| Route or review stage | What to expect |\n|---|---|\n| Unlisted distribution | Can be enabled after setting up OAuth; review timing is not known. [21][23][24] |\n| Marketplace preliminary review | Up to 10 business days. [17][18] |\n| Marketplace functional review | Up to 10 weeks for a new app, or 6 weeks for an update to a published app. [18] |\n\nSlack may reject Marketplace apps that are still being built, in private beta, or not fully tested. [2] Your app must also be installed on at least 10 active workspaces, and stay there for the whole review. Slack asked for fewer until July 2026. [53] Active means used in the past 28 days, and sandboxes do not count. [1] If the app has fewer than 10 active workspaces and fewer than 20 monthly users, Slack will not review it, and you cannot resubmit for 30 days. [58]\n\n## What commonly goes wrong\n\n- **Scope rejected or blocked:** Broad data access, admin scopes, or scopes reviewers cannot test may be difficult to approve. For published apps, scopes still in review or not submitted can cause `unapproved_scope`. [6][7][19][33]\n- **Installation blocked:** A workspace may require an administrator or Marketplace listing. Check the customer’s installation rules; optional permissions may also be declined. [25][26][35]\n- **Review not ready:** Incomplete testing, inaccessible reviewer accounts, or missing demo video can hold up submission or review. [12][15][16][17]\n- **Automation app restriction:** Certain automation-platform apps must restrict installation to paid workspaces and check the plan after authorization. [57]\n\n## Technical details\n\n| Item | Detail |\n|---|---|\n| Sign-in flow | OAuth 2.0 (v2). The `state` parameter is required when asking for customer data. [9][28] |\n| Authorization code | Expires after 10 minutes. [32] |\n| Redirect URLs | HTTPS, on a domain you control. Each must match a configured URL or sit under it. [30][48] |\n| Token types | Bot permissions go in `scope` and user permissions in `user_scope`. Prefer bot permissions. [34][40] |\n| Speed limit if unlisted | New commercial apps get 1 request a minute and 15 messages at a time on the message history methods. [56] |\n\n## What we could not confirm\n\n- How long enabling unlisted distribution or completing OAuth takes.\n- Whether a particular app or its scopes qualify for Marketplace approval.",
   "facts": [
     {
       "id": 1,
@@ -56,7 +56,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 2,
@@ -66,7 +68,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 3,
@@ -76,7 +80,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 4,
@@ -86,7 +92,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 5,
@@ -96,7 +104,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 6,
@@ -106,7 +116,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 7,
@@ -116,7 +128,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 8,
@@ -126,7 +140,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 9,
@@ -136,7 +152,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 10,
@@ -146,7 +164,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 11,
@@ -156,7 +176,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "page_title": "Slack Marketplace review process",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 12,
@@ -166,7 +188,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "page_title": "Slack Marketplace review process",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 13,
@@ -176,7 +200,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "page_title": "Slack Marketplace review process",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 14,
@@ -186,7 +212,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "page_title": "Slack Marketplace review process",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 15,
@@ -196,7 +224,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "page_title": "Slack Marketplace review process",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 16,
@@ -206,7 +236,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "page_title": "Slack Marketplace review process",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 17,
@@ -216,7 +248,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "page_title": "Slack Marketplace review process",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 18,
@@ -226,7 +260,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "page_title": "Slack Marketplace review process",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 19,
@@ -236,7 +272,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "page_title": "Slack Marketplace review process",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 20,
@@ -246,7 +284,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
       "page_title": "Slack Marketplace review process",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 21,
@@ -256,7 +296,9 @@
       "url": "https://docs.slack.dev/app-management/distribution",
       "page_title": "App lifecycle & distribution",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 22,
@@ -266,7 +308,9 @@
       "url": "https://docs.slack.dev/app-management/distribution",
       "page_title": "App lifecycle & distribution",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 23,
@@ -276,7 +320,9 @@
       "url": "https://docs.slack.dev/app-management/distribution",
       "page_title": "App lifecycle & distribution",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 24,
@@ -286,7 +332,9 @@
       "url": "https://docs.slack.dev/app-management/distribution",
       "page_title": "App lifecycle & distribution",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 25,
@@ -296,7 +344,9 @@
       "url": "https://docs.slack.dev/app-management/distribution",
       "page_title": "App lifecycle & distribution",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 26,
@@ -306,7 +356,9 @@
       "url": "https://docs.slack.dev/app-management/distribution",
       "page_title": "App lifecycle & distribution",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 27,
@@ -316,7 +368,9 @@
       "url": "https://docs.slack.dev/app-management/distribution",
       "page_title": "App lifecycle & distribution",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 28,
@@ -326,7 +380,9 @@
       "url": "https://docs.slack.dev/authentication/installing-with-oauth",
       "page_title": "Installing via OAuth authorization code flow",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 29,
@@ -336,7 +392,9 @@
       "url": "https://docs.slack.dev/authentication/installing-with-oauth",
       "page_title": "Installing via OAuth authorization code flow",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 30,
@@ -346,7 +404,9 @@
       "url": "https://docs.slack.dev/authentication/installing-with-oauth",
       "page_title": "Installing via OAuth authorization code flow",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 31,
@@ -356,7 +416,9 @@
       "url": "https://docs.slack.dev/authentication/installing-with-oauth",
       "page_title": "Installing via OAuth authorization code flow",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 32,
@@ -366,7 +428,9 @@
       "url": "https://docs.slack.dev/authentication/installing-with-oauth",
       "page_title": "Installing via OAuth authorization code flow",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 33,
@@ -376,7 +440,9 @@
       "url": "https://docs.slack.dev/authentication/installing-with-oauth",
       "page_title": "Installing via OAuth authorization code flow",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 34,
@@ -386,7 +452,9 @@
       "url": "https://docs.slack.dev/authentication/installing-with-oauth",
       "page_title": "Installing via OAuth authorization code flow",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 35,
@@ -396,7 +464,9 @@
       "url": "https://docs.slack.dev/authentication/installing-with-oauth",
       "page_title": "Installing via OAuth authorization code flow",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 36,
@@ -406,7 +476,9 @@
       "url": "https://api.slack.com/apps",
       "page_title": "Your Apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 37,
@@ -416,7 +488,9 @@
       "url": "https://docs.slack.dev/app-management/quickstart-app-settings",
       "page_title": "Creating an app from app settings",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 38,
@@ -426,7 +500,9 @@
       "url": "https://docs.slack.dev/app-management/quickstart-app-settings",
       "page_title": "Creating an app from app settings",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 39,
@@ -436,7 +512,9 @@
       "url": "https://docs.slack.dev/app-management/quickstart-app-settings",
       "page_title": "Creating an app from app settings",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 40,
@@ -446,7 +524,9 @@
       "url": "https://docs.slack.dev/app-management/quickstart-app-settings",
       "page_title": "Creating an app from app settings",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 41,
@@ -456,7 +536,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review",
       "page_title": "Slack Security Review",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 42,
@@ -466,7 +548,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review",
       "page_title": "Slack Security Review",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 43,
@@ -476,7 +560,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review",
       "page_title": "Slack Security Review",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 44,
@@ -486,7 +572,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review",
       "page_title": "Slack Security Review",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 45,
@@ -496,7 +584,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review",
       "page_title": "Slack Security Review",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 46,
@@ -506,7 +596,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review",
       "page_title": "Slack Security Review",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 47,
@@ -516,7 +608,9 @@
       "url": "https://docs.slack.dev/concepts/security",
       "page_title": "Security best practices for Slack app development and management",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 48,
@@ -526,7 +620,9 @@
       "url": "https://docs.slack.dev/concepts/security",
       "page_title": "Security best practices for Slack app development and management",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 49,
@@ -536,7 +632,9 @@
       "url": "https://docs.slack.dev/concepts/security",
       "page_title": "Security best practices for Slack app development and management",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 50,
@@ -546,7 +644,9 @@
       "url": "https://docs.slack.dev/concepts/security",
       "page_title": "Security best practices for Slack app development and management",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 51,
@@ -556,7 +656,9 @@
       "url": "https://docs.slack.dev/reference/scopes/admin",
       "page_title": "admin scope",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 52,
@@ -566,17 +668,21 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 53,
       "heading": "Marketplace eligibility",
-      "fact": "Slack announced that, starting August 11, it would reduce the Marketplace entry requirement from 10 active workspaces to 5.",
-      "quote": "starting August 11th we will be reducing this requirement from 10 to 5 active workspaces",
-      "url": "https://api.slack.com/changelog/2018-05-identifying-breaking-changes-in-the-slack-api",
-      "page_title": "Developer changelog",
-      "read_on": "2026-12-07",
-      "official": true
+      "fact": "Since July 2026, an app needs at least 10 installations on active workspaces to apply for the Slack Marketplace, and must keep them for the whole review.",
+      "quote": "we require that apps submitting to the Slack Marketplace have at least 10 installations on active workspaces, up from the temporary lower threshold",
+      "url": "https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement",
+      "page_title": "Updated installation requirement for Slack Marketplace apps",
+      "read_on": "2026-12-08",
+      "official": true,
+      "page_date": "2026-09-01",
+      "page_date_kind": "Published"
     },
     {
       "id": 54,
@@ -586,7 +692,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 55,
@@ -596,7 +704,9 @@
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 56,
@@ -606,7 +716,9 @@
       "url": "http://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
       "page_title": "Rate limit changes for non-Marketplace apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "2025-05-29",
+      "page_date_kind": "Published"
     },
     {
       "id": 57,
@@ -616,7 +728,21 @@
       "url": "https://docs.slack.dev/slack-marketplace/distributing-your-app-in-the-slack-marketplace",
       "page_title": "Submission guidelines and requirements",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
+    },
+    {
+      "id": 58,
+      "heading": "Marketplace eligibility",
+      "fact": "Slack does not review submissions with fewer than 10 active workspaces and fewer than 20 monthly active users, and the app cannot be resubmitted for 30 days.",
+      "quote": "Apps that don’t meet these thresholds will be unable to resubmit for 30 days",
+      "url": "https://docs.slack.dev/changelog/2026/11/02/slack-marketplace-submission-criteria",
+      "page_title": "Updated low-usage submission criteria for Slack Marketplace apps",
+      "read_on": "2026-12-08",
+      "official": true,
+      "page_date": "2026-11-02",
+      "page_date_kind": "Published"
     }
   ],
   "corrections": [

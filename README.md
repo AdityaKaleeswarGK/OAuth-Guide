@@ -1,78 +1,93 @@
 # OAuth Guide
 
-Before users can click "Connect Gmail" in your product, you often have to **create an OAuth app and get it approved**. That takes minutes for some providers and months for others.
+## Idea
 
-Type any app's name or website. An AI agent reads its documentation while you watch, then publishes a guide you can share: where to start, what to do next, how long it takes, what could stop you, and which steps an agent can do for you.
+Before users can connect their accounts to your product, you often need to create an OAuth app with each provider and get it approved. The rules are different for every provider, change often, and are spread across many pages.
 
-## Run it
+OAuth Guide does this research for you. Enter an app's name or link, and an AI agent reads the provider's documentation and writes a guide you can share. It tells you:
 
-You need Python 3.12, an [OpenRouter](https://openrouter.ai) key and a free [Tavily](https://tavily.com) key.
+- where to start and what to do next
+- how long it takes
+- what you need and what could block you
+- which steps an AI agent can do, and which need a person
+
+## Architecture
+
+![Architecture diagram: the agent identifies the app, searches the web, reads pages, checks for duplicates and real quotes, saves notes, compares them with a checklist, searches for what is missing, then writes and checks the guide](docs/architecture.svg)
+
+Blue is an outside service, yellow is a check done by plain code, and gray is the agent.
+
+1. **Search.** The agent works out which app you mean, which websites are official, and where the developer documentation is.
+2. **Read.** It follows links through the documentation and developer terms, saving useful facts as notes. It chooses which links to open and when to stop. It sees its notes and the links, but not old pages, which keeps costs low.
+3. **Duplicate check.** One page often has several links. A page is skipped if its final address, or at least 80% of its wording, matches a page already read.
+4. **Quote check.** Every fact needs an exact quote from the page. If our code can't find the quote, the fact is dropped. This is the main protection against made-up answers.
+5. **Checklist.** The agent rereads important pages in small pieces, because AI misses details in long text. It then checks its notes against six questions:
+   - Where do you register the app?
+   - Is review needed?
+   - Is commercial use restricted?
+   - How long does approval take?
+   - What does it cost?
+   - What needs extra approval?
+6. **Search again.** It searches the web only for questions still unanswered, up to twice each. Facts from other developers are labeled and can't decide the verdict.
+7. **Write and fact-check.** It writes the guide using only its notes. A separate AI call compares each section with its sources, and our code adds any checklist answer that was left out.
+8. **Verdict.** The AI answers five yes/no questions three times, and we keep the majority answers. Fixed rules turn them into a verdict such as "Ready today" or "Long approval".
+
+The website uses Python and FastAPI, and shows the agent's progress live. AI models run through OpenRouter, and web search uses Tavily. You can choose the model and effort in the search bar. Models use temperature 0, or a fixed seed if they don't support it, but guides can still differ from run to run.
+
+## Setup
+
+It is built for Windows, macOS and Linux, and has been tested on macOS. You need:
+
+- Python 3.12 or newer
+- an [OpenRouter](https://openrouter.ai) API key for the AI model
+- a [Tavily](https://tavily.com) API key for web search (the free plan is enough)
+
+**1. Clone the project**
+
+```bash
+git clone https://github.com/AdityaKaleeswarGK/OAuth-Dev.git
+cd OAuth-Dev
+```
+
+**2. Install and run**
+
+On macOS or Linux:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env.local        # then add your two keys
-.venv/bin/uvicorn oauth_guide.site:app --port 8000
+cp .env.example .env.local
+# add your two API keys to .env.local, then:
+.venv/bin/python -m uvicorn oauth_guide.site:app --port 8000
 ```
 
-Open http://localhost:8000. A guide takes about two minutes and costs about 2.5 cents.
+On Windows:
 
-```bash
-.venv/bin/python -m oauth_guide "Pipedrive"   # make a guide in the terminal
-.venv/bin/python -m pytest                    # tests (free, no keys needed)
-.venv/bin/python -m eval.known_facts          # does it find 12 known facts? (about 8 cents)
+```bat
+py -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+copy .env.example .env.local
+rem add your two API keys to .env.local, then:
+.venv\Scripts\python -m uvicorn oauth_guide.site:app --port 8000
 ```
 
-## How it works
+**3. Open http://localhost:8000**
 
-```
-name or website
-   │
-1  identify    which app is this, and which websites are its own?
-2  search      five web searches
-3  explore     read a page → save notes → choose the next link → repeat
-4  sweep       look again for deadlines, limits and rule changes it missed
-5  write       write the guide using only the notes
-6  check       a second AI call compares every section with its sources
-7  box         the summary (also checked) and the verdict
-   │
-shareable guide
-```
+## Evaluation
 
-Start reading at [`research.py`](oauth_guide/research.py). Every AI instruction is in [`prompts.py`](oauth_guide/prompts.py).
+| Question | How we tested it | Result |
+|---|---|---|
+| Does the code work? | Automated tests, with a fake AI and a fake web | 114 of 114 pass |
+| Does the agent find what matters? | We wrote down 12 facts from official pages, then looked for them in its guides | 11 to 12 found, against 8 to 9 for the same AI without the web |
+| Does the checklist help? | We made guides for three apps with and without it, then looked for 19 key facts | 17 found, against 13 without it |
+| Are the guides correct? | We compared 24 important claims with their sources | 16 correct, 6 wrong or misleading and now fixed, 2 could not be confirmed |
 
-## Key decisions
+These tests are small and use the default model at low effort. The 12 facts and 24 claims were tested on an earlier version, and some facts were also used to improve the agent, so it may do worse on other apps. Every claim we checked is in [`data/checks.json`](data/checks.json).
 
-| Decision | Why |
-|---|---|
-| **No proof, no fact.** Each fact needs an exact quote, and our code checks that the quote is really on the page. | This is the main defense against made-up facts. |
-| **Code picks the verdict, not the AI.** The AI answers five yes/no questions and must cite its notes. Fixed rules do the rest. | Guides can be compared with each other. |
-| **Explore live; no database of answers.** The agent picks links by meaning, from the text, the menu and "Next" buttons. | Rules change often. In our small test, using all three link types found 10 of 12 target pages; text links alone found 7. |
-| **The AI sees only its notes and the current page.** | Each call stays small, cheap and focused. |
-| **One agent, not a team.** | Simpler and cheaper. Research we read found small gains from teams for several times the cost. |
-| **GPT-6 Luna.** | More accurate than Gemini 2.5 Flash Lite in our test (8 of 8 known facts, against 5 of 8). |
-| **Files, not a database.** A saved guide is never overwritten. | A shared link never changes, and anyone can read the guides in [`data/guides`](data/guides). |
+To run the automated tests, use `.venv/bin/python -m pytest` (on Windows, `.venv\Scripts\python -m pytest`). They are free and need no API keys.
 
-## What we checked
+**References:** exploring a site link by link comes from [WebWalker](https://arxiv.org/abs/2501.07572), keeping only notes between pages comes from [IterResearch](https://arxiv.org/abs/2511.07327), and searching for whatever lacks evidence comes from [ADORE](https://arxiv.org/abs/2601.18267).
 
-We compared 24 important claims with their official sources: **16 were correct, 5 were wrong or misleading (now fixed), and 3 could not be confirmed.** Each one is on the site's "How we checked" page and in [`data/checks.json`](data/checks.json).
+## Budget
 
-- **Corrected:** Slack's guide missed a 2025 rule that badly limits commercial apps outside its Marketplace. The agent now looks for rule changes on every app and finds that one by itself.
-- **Corrected:** Zoom's summary claimed any customer could connect through a private app. The summary is now fact-checked like the rest.
-- **Could not confirm:** Slack's own pages disagree on how many workspaces you need before applying.
-
-**Not tested by hand:** nobody has created these apps or sent them for review yet. The checking was done by Claude reading the sources.
-
-## Limitations
-
-- **A real quote can still be misread.** The final check catches some of this, not all.
-- **Two runs can differ.** The agent reads at most 12 pages and may choose different ones.
-- **Some documentation is hard to read.** Salesforce's help pages need a real browser. We fall back to the search engine's copy, but that guide is weaker, so it is not in the library.
-- **It cannot see past a login**, so it knows what the documentation says, not what the dashboard shows.
-- **It was tuned on a few apps**, so expect it to do worse on others.
-- **One server only.** A run in progress is lost if the server restarts.
-- **Spending stops at $1.25** (`SPEND_CAP_USD`), with limits on runs per visitor and per day.
-
-## Credits
-
-The exploring method follows [WebWalker](https://arxiv.org/abs/2501.07572), and keeping only notes between steps follows [IterResearch](https://arxiv.org/abs/2511.07327). We also learned from [node-DeepResearch](https://github.com/jina-ai/node-DeepResearch), [Crawl4AI](https://github.com/unclecode/crawl4ai) and [deep-research](https://github.com/dzhng/deep-research). No code was copied. Built with Claude Code.
+AI spending is capped at **$1.25**.

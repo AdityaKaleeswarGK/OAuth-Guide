@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 
 from oauth_guide import extras, render, runs, site, store
 from oauth_guide.guide import Gate, Gates, Guide
+from oauth_guide.llm import MODELS, default_model
 from oauth_guide.research import NotFound
 
 
@@ -17,8 +18,8 @@ def a_guide(**changes):
 
 
 class FakeResearcher:
-    def __init__(self, typed, emit):
-        self.typed, self.emit = typed, emit
+    def __init__(self, typed, emit, model, effort):
+        self.typed, self.emit, self.made_with = typed, emit, {"model": model, "effort": effort}
 
     async def run(self):
         self.emit({"type": "status", "text": "Working"})
@@ -28,7 +29,7 @@ class FakeResearcher:
             raise ValueError("secret detail")
         if self.typed == "Slow":
             await asyncio.sleep(60)
-        return a_guide()
+        return a_guide(**self.made_with)
 
 
 @pytest.fixture
@@ -107,3 +108,61 @@ def test_composio_list():
     assert extras.read_composio_list("google sheets", text) == "managed"
     assert extras.read_composio_list("Xero", text) == "bring your own"
     assert extras.read_composio_list("Acme", text) is None
+
+
+def test_pdf_report(client):
+    nasty = "## Start\n1. **You**: Register [1] <b>&</b> → 日本 [bad](javascript:x) [99].\n   - `code` & more\n\n| A | B |\n|---|---|\n| only one cell |\n| x | " + "long " * 2000 + "|\n\n```\na<b\n```"
+    store.save(a_guide(slug="nasty", body=nasty), "abcdef")
+    reply = client.get("/guides/nasty.pdf")
+    assert reply.headers["content-type"] == "application/pdf" and reply.content.startswith(b"%PDF")
+    assert "nasty-oauth-guide.pdf" in reply.headers["content-disposition"]
+    assert client.get("/guides/nope.pdf").status_code == 404
+
+
+def test_says_where_the_information_came_from(client):
+    fact = a_guide().facts[0]
+    other = {**fact, "id": 2, "url": "https://blog.com/8-My-post", "page_title": "https://blog.com/8-My-post", "official": False, "page_date": "2022", "page_date_kind": "Published"}
+    guide = a_guide(facts=[fact, other], body="## Start\nRegister [1][2].")
+    assert "One of them is dated 2022. The other one shows no date, but was online on 7 December 2026. One page is over two years old" in render.where_from(guide)
+    assert "2 pages, namely Docs and My post. One of them is on Acme’s official sites" in render.where_from(guide)
+    store.save(guide, "abcdef")
+    assert "Where this information came from" in client.get("/guides/acme").text
+    assert "Where this information came from" in client.get("/guides/acme.md").text
+
+
+def test_home_lists_each_app_once(client):
+    for slug in ("acme", "acme-2"):
+        store.save(a_guide(slug=slug), "abcdef")
+    assert client.get("/").text.count('class="card"') == 1
+
+
+def test_old_label_is_renamed():
+    guide = a_guide(body="1. **Agent drafts, you submit**: Policy [1].")
+    assert '<span class="who who-submit">What to submit</span>' in render.body_html(guide)
+    assert "drafts" not in render.to_markdown(guide, "x")
+
+
+def test_pdf_text_shows_in_every_viewer(client):
+    """Letters not stored inside the file go missing in some PDF viewers."""
+    store.save(a_guide(body="1. One\n- Two"), "abcdef")
+    fonts = set(re.findall(rb"/BaseFont /(\S+)", client.get("/guides/acme.pdf").content))
+    assert fonts and all(b"Vera" in f or f == b"Helvetica" for f in fonts)  # reportlab always lists Helvetica, unused
+
+
+def test_choosing_a_model_and_effort(client):
+    client.get(start(client, "Acme", model="Qwen4 35B", effort="high") + "/events")
+    made = store.load("acme")
+    assert (made.model, made.effort) == (MODELS["Qwen4 35B"], "high")
+    assert start(client, "Acme", model="Qwen4 35B", effort="high") == "/guides/acme"  # already have this one
+    assert start(client, "Acme", model="GPT-6 Luna", effort="low").startswith("/runs/")  # but not this one
+
+
+def test_nobody_can_pick_a_model_that_is_not_on_the_list(client):
+    client.get(start(client, "Acme", model="openai/very-expensive", effort="extreme") + "/events")
+    made = store.load("acme")
+    assert made.model == default_model() and made.effort == "low"
+
+
+def test_the_search_bar_offers_every_choice(client):
+    home = client.get("/").text
+    assert all(f">{name}</option>" in home for name in [*MODELS, "Low", "Medium", "High"])

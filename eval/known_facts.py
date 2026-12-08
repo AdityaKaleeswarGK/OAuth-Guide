@@ -34,8 +34,8 @@ async def try_app(app: str) -> str:
     except Exception as err:
         return f"### {app}\nERROR {err!r}\n" + "\n".join(trail)
     Path("data/runs").mkdir(parents=True, exist_ok=True)
-    Path(f"data/runs/{g.slug}.json").write_text(g.model_dump_json(indent=2))
-    Path(f"data/runs/{g.slug}.md").write_text(f"{g.summary}\n\n{g.body}\n\n---\n{agent.notes.to_markdown()}")
+    Path(f"data/runs/{g.slug}.json").write_text(g.model_dump_json(indent=2), encoding="utf-8")
+    Path(f"data/runs/{g.slug}.md").write_text(f"{g.summary}\n\n{g.body}\n\n---\n{agent.notes.to_markdown()}", encoding="utf-8")
     text = "\n".join([g.summary, g.wait, g.body])
     found = [f"{name}={'guide' if re.search(p, text, re.I) else 'notes only' if any(re.search(p, f['fact'], re.I) for f in g.facts) else 'MISSED'}" for name, p in MUST_FIND[app].items()]
     gates = {k: v["answer"] for k, v in g.gates.model_dump().items()}

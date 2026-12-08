@@ -1,4 +1,4 @@
-// Copy buttons.
+// The copy button.
 async function copy(button, text) {
   const label = (button.dataset.label ||= button.textContent);
   try {
@@ -10,7 +10,6 @@ async function copy(button, text) {
   setTimeout(() => { button.textContent = label; }, 1800);
 }
 for (const b of document.querySelectorAll("[data-copy]")) b.onclick = () => copy(b, document.getElementById(b.dataset.copy).value);
-for (const b of document.querySelectorAll("[data-copy-link]")) b.onclick = () => copy(b, location.origin + location.pathname);
 
 // Clicking a small number shows its evidence right there.
 const pop = document.getElementById("pop");

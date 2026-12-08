@@ -8,9 +8,8 @@
     <h1>{{ g.app }}</h1>
     <p class="lead">{{ g.summary | cite | safe }}</p>
     <div class="actions">
-      <button type="button" data-copy="agent-text">Copy for my coding agent</button>
+      <a class="button" href="/guides/{{ g.slug }}.pdf" download>Download PDF</a>
       <button type="button" class="second" data-copy="markdown-text">Copy as Markdown</button>
-      <button type="button" class="second" data-copy-link>Copy link</button>
     </div>
   </div>
 
@@ -30,11 +29,24 @@
   <p class="tip"><strong>An agent may be able to register by itself.</strong> {{ g.app }} advertises automatic registration at <code>{{ g.self_registration }}</code>. We haven’t tried it, and it may not give access to the normal API.</p>
   {% endif %}
 
+  {% if sources %}
+  <section class="sources">
+    <h2>Where this information came from</h2>
+    <p>{{ where_from }}</p>
+    <details>
+      <summary>See {% if sources | length == 1 %}the page{% else %}all {{ sources | length }} pages{% endif %}</summary>
+      <ul>
+        {% for p in sources %}<li><a href="{{ p.url }}" rel="noopener nofollow">{{ p.name }}</a> <span class="quiet">{{ p.site }}. {{ p.dated }}</span>{% if p.old %} <span class="old">Over two years old</span>{% endif %}</li>{% endfor %}
+      </ul>
+    </details>
+  </section>
+  {% endif %}
+
   <div class="body">{{ body | safe }}</div>
 
   <section class="evidence">
     <h2>Evidence</h2>
-    <p class="quiet">Read by an AI agent on {{ g.created_at[:10] }}. Each quote was found on its page, or in the search engine’s copy of it. Rules change, so open the source before you rely on it.</p>
+    <p class="quiet">Read by an AI agent on {{ g.created_at | nice_date }}. Each quote was found on its page, or in the search engine’s copy of it. Rules change, so open the source before you rely on it.</p>
     {% if checks %}<p><a href="/verification#{{ g.slug }}">We checked {{ checks | length }} claims from this guide again</a></p>{% endif %}
     <details>
       <summary>{{ used | length }} facts used in this guide</summary>
@@ -59,17 +71,17 @@
         <li>{{ g.stats.searches }} searches, {{ g.stats.pages_read }} pages read, {{ g.stats.pages_failed }} that would not open.</li>
         <li>{{ g.stats.quotes_rejected }} facts thrown out because the quote was not on the page.</li>
         <li>Stopped because: {{ g.stats.stopped_because | lower }}.</li>
-        <li>{{ g.stats.seconds }} seconds and {{ "%.1f" | format(g.stats.cost_usd * 100) }} cents of AI ({{ g.model }}).</li>
+        <li>{{ g.stats.seconds }} seconds and {{ "%.1f" | format(g.stats.cost_usd * 100) }} cents of AI ({{ g.model }}, {{ g.effort }} effort).</li>
       </ul>
     </details>
     <form action="/runs" method="post">
       <input type="hidden" name="app" value="{{ g.app }}"><input type="hidden" name="again" value="true">
+      {% for name, id in models.items() if id == g.model %}<input type="hidden" name="model" value="{{ name }}">{% endfor %}<input type="hidden" name="effort" value="{{ g.effort }}">
       <button type="submit" class="second">Research {{ g.app }} again</button>
     </form>
   </section>
 </article>
 <div id="pop" class="pop" hidden></div>
-<textarea id="agent-text" hidden>{{ for_agent }}</textarea>
 <textarea id="markdown-text" hidden>{{ markdown }}</textarea>
 {% endblock %}
 {% block scripts %}<script src="/static/guide.js" defer></script>{% endblock %}

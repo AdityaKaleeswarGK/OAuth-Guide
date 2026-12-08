@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#131517">
   <title>{% block title %}OAuth Guide{% endblock %}</title>
   <meta name="description" content="{% block description %}Find out what it takes to create an OAuth app and get it approved.{% endblock %}">
   <meta property="og:title" content="{{ self.title() }}">
@@ -12,7 +14,7 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/">OAuth Guide</a>
+    <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="26" height="26">OAuth Guide</a>
     <nav><a href="/#guides">Guides</a><a href="/verification">How we checked</a></nav>
   </header>
   <main>{% block main %}{% endblock %}</main>

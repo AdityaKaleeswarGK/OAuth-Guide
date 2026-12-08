@@ -7,8 +7,8 @@
   "summary": "GitHub lets you register an OAuth app, but organization owners may need to approve access to their organization’s resources [1][11]. Setup is manageable; building and securing the OAuth flow takes more work [26][27].",
   "your_work": "Estimate: 1-2 days to register, build, and test a basic integration.",
   "wait": "No review mentioned by GitHub",
-  "agent_can_do": "An AI agent can draft text, prepare forms, write code, and check settings.",
-  "you_must_do": "A person must sign in, accept any legal terms, and press submit.",
+  "agent_can_do": "Write the sign-in code, choose the narrowest scopes and test the flow.",
+  "you_must_do": "Sign in to GitHub, register the app and accept the terms.",
   "gates": {
     "supports_oauth": {
       "answer": "yes",
@@ -40,7 +40,7 @@
       ]
     }
   },
-  "body": "## Choose the app type\n\n1. **You**: Decide whether an OAuth app fits. OAuth apps act only on behalf of a user; GitHub recommends considering a GitHub App instead, which can act for a user or independently. [7]\n\n| Route | What to know |\n|---|---|\n| OAuth app | Acts only on behalf of a user. [7] |\n| GitHub App | Can act on behalf of a user or independently. [7] |\n\n## Today: register and build\n\n2. **You**: On github.com, go to Settings → Developer settings → OAuth apps → New OAuth App, under your personal account or an organization where you have administrative access. [1][2]\n\n3. **You**: Enter the app name, full website URL, and authorization callback URL. The description is optional. You can register up to 10 callback URLs; a personal account or organization can own up to 100 OAuth apps. [3][4][6]\n\n4. **Agent**: Implement the OAuth flow and callback. Request only scopes needed for the app, and handle users granting fewer scopes or changing them later. GitHub shows requested scopes during authorization. [22][23][24][26]\n   - For a public client, use authorization code with PKCE rather than device flow. Enable Device Flow at registration only for constrained environments such as CLIs, IoT devices, or headless systems. [5][27][28]\n   - For a website or web app, encrypt tokens on the back end and consider storing refresh tokens separately from active access tokens. [29]\n   - Use stable user IDs, check current organization membership, access, and SSO status at sign-in, and track organization or enterprise context for stored data. [30][31][32]\n   - If access is limited to certain organizations or enterprises, check membership at sign-in. Give users a way to delete their data without contacting support. [33][35]\n\n5. **Agent**: Make the app handle reduced access and scope changes. OAuth scopes limit token access; they do not grant permissions beyond what the user already has. GitHub OAuth tokens cannot provide more access than the user already has, and OAuth apps cannot request read-only source-code access. [21][22][23][25][45][46]\n\n## Before customers connect\n\n6. **You**: If using a wildcard callback URL, enable it only when necessary and when you control every matching subdomain and path. GitHub warns wildcard matching can expose authorization codes. [34]\n\n7. **You**: Check whether target organizations restrict OAuth app access. New organizations have restrictions enabled by default; members and outside collaborators must request owner approval before authorizing a non-privileged app for organization resources. Privileged OAuth apps can bypass the restriction. Organization owners review requests in Settings → Third-party Access → OAuth app policy. [10][11][12][14][15]\n   - Approval is for the organization, not individual repositories. If the organization does not approve the app, it can access only that organization's public resources. [20][48]\n   - Users can still authorize the app for their personal account even if organization app access requests are disabled. [17][19]\n\n8. **Agent drafts, you submit**: If you plan a Marketplace listing, prepare its listing information and submit a completed listing from Overview using Request publish. Marketplace requirements apply to listings, not OAuth registration or authorization. [36][41]\n   - A listing needs a valid privacy-policy link and support contact, and must offer functionality beyond authentication. For a paid OAuth app, the app also needs at least 200 users, verified-publisher organization ownership, and monthly and annual billing. [37][38][39][40][51]\n   - After submission, an onboarding expert contacts the publisher with additional information. The review duration is not known. [42]\n\n## While customers connect\n\n9. **You**: Tell customers they need a verified email address to authorize the app. Flagged or restricted accounts cannot authorize a third-party app while the restriction remains. [43][44]\n\n10. **Agent**: Handle organization approval and SAML SSO blockers in the product flow. A user with a linked identity in an organization using SAML SSO needs an active SAML session for that organization each time they authorize the app. [11][15][49]\n\n| Timing or limit | What to expect |\n|---|---|\n| Authorization | No duration is known. [43][44] |\n| New OAuth apps registered on GitHub.com starting January 5, 2027 | They will support only expiring user access tokens. [9] |\n| Expiring tokens | Access tokens last eight hours; refresh tokens last six months. [50] |\n| Marketplace listing review | An onboarding expert contacts the publisher; duration is not known. [42] |\n\n## What we could not confirm\n\n- How long OAuth app registration or organization approval takes.\n- Whether GitHub reviews or approves OAuth apps before customers can authorize them.\n- Exact Marketplace review duration.\n- Whether any additional app requirements apply to your particular use case.",
+  "body": "## Choose the app type\n\n1. **You**: Decide whether an OAuth app fits. OAuth apps act only on behalf of a user; GitHub recommends considering a GitHub App instead, which can act for a user or independently. [7]\n\n| Route | What to know |\n|---|---|\n| OAuth app | Acts only on behalf of a user. [7] |\n| GitHub App | Can act on behalf of a user or independently. [7] |\n\n## Today: register and build\n\n2. **You**: On github.com, go to Settings → Developer settings → OAuth apps → New OAuth App, under your personal account or an organization where you have administrative access. [1][2]\n\n3. **You**: Enter the app name, full website URL, and authorization callback URL. The description is optional. You can register up to 10 callback URLs; a personal account or organization can own up to 100 OAuth apps. [3][4][6]\n\n4. **Agent**: Implement the OAuth flow and callback. Request only scopes needed for the app, and handle users granting fewer scopes or changing them later. GitHub shows requested scopes during authorization. [22][23][24][26]\n   - For a public client, use authorization code with PKCE rather than device flow. Enable Device Flow at registration only for constrained environments such as CLIs, IoT devices, or headless systems. [5][27][28]\n   - For a website or web app, encrypt tokens on the back end and consider storing refresh tokens separately from active access tokens. [29]\n   - Use stable user IDs, check current organization membership, access, and SSO status at sign-in, and track organization or enterprise context for stored data. [30][31][32]\n   - If access is limited to certain organizations or enterprises, check membership at sign-in. Give users a way to delete their data without contacting support. [33][35]\n\n5. **Agent**: Make the app handle reduced access and scope changes. OAuth scopes limit token access; they do not grant permissions beyond what the user already has. GitHub OAuth tokens cannot provide more access than the user already has, and OAuth apps cannot request read-only source-code access. [21][22][23][25][45][46]\n\n## Before customers connect\n\n6. **You**: If using a wildcard callback URL, enable it only when necessary and when you control every matching subdomain and path. GitHub warns wildcard matching can expose authorization codes. [34]\n\n7. **You**: Check whether target organizations restrict OAuth app access. New organizations have restrictions enabled by default; members and outside collaborators must request owner approval before authorizing a non-privileged app for organization resources. Privileged OAuth apps can bypass the restriction. Organization owners review requests in Settings → Third-party Access → OAuth app policy. [10][11][12][14][15]\n   - Approval is for the organization, not individual repositories. If the organization does not approve the app, it can access only that organization's public resources. [20][48]\n   - Users can still authorize the app for their personal account even if organization app access requests are disabled. [17][19]\n\n8. **What to submit**: If you plan a Marketplace listing, prepare its listing information and submit a completed listing from Overview using Request publish. Marketplace requirements apply to listings, not OAuth registration or authorization. [36][41]\n   - A listing needs a valid privacy-policy link and support contact, and must offer functionality beyond authentication. For a paid OAuth app, the app also needs at least 200 users, verified-publisher organization ownership, and monthly and annual billing. [37][38][39][40][51]\n   - After submission, an onboarding expert contacts the publisher with additional information. The review duration is not known. [42]\n\n## While customers connect\n\n9. **You**: Tell customers they need a verified email address to authorize the app. Flagged or restricted accounts cannot authorize a third-party app while the restriction remains. [43][44]\n\n10. **Agent**: Handle organization approval and SAML SSO blockers in the product flow. A user with a linked identity in an organization using SAML SSO needs an active SAML session for that organization each time they authorize the app. [11][15][49]\n\n| Timing or limit | What to expect |\n|---|---|\n| New OAuth apps registered on GitHub.com starting January 5, 2027 | They will support only expiring user access tokens. [9] |\n| Expiring tokens | Access tokens last eight hours; refresh tokens last six months. [50] |\n| Marketplace listing review | An onboarding expert contacts the publisher; duration is not known. [42] |\n\n## Technical details\n\n| Item | Detail |\n|---|---|\n| Sign-in flow | Native apps, command-line tools and single-page apps should use the authorization code flow with PKCE, because they cannot keep a client secret safe. [27][28] |\n| Callback URLs | Up to 10 for each app. Avoid wildcards, which can expose authorization codes. [4][34] |\n| Token lifetime | Expiring access tokens last 8 hours and their refresh tokens last 6 months. Apps registered on GitHub.com from January 5, 2027 can only use expiring tokens. [9][50] |\n| Permissions | Users can grant fewer scopes than you ask for. A token never gives more access than the user already has. [23][45] |\n\n## What we could not confirm\n\n- How long OAuth app registration or organization approval takes.\n- Whether GitHub reviews or approves OAuth apps before customers can authorize them.\n- Exact Marketplace review duration.\n- Whether any additional app requirements apply to your particular use case.",
   "facts": [
     {
       "id": 1,
@@ -50,7 +50,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "page_title": "Creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 2,
@@ -60,7 +62,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "page_title": "Creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 3,
@@ -70,7 +74,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "page_title": "Creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 4,
@@ -80,7 +86,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "page_title": "Creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 5,
@@ -90,7 +98,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "page_title": "Creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 6,
@@ -100,7 +110,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "page_title": "Creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 7,
@@ -110,7 +122,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "page_title": "Creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 8,
@@ -120,7 +134,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "page_title": "Creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 9,
@@ -130,7 +146,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
       "page_title": "Creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 10,
@@ -140,7 +158,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/privileged-oauth-apps",
       "page_title": "Privileged OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 11,
@@ -150,7 +170,9 @@
       "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
       "page_title": "Approving OAuth apps for your organization",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 12,
@@ -160,7 +182,9 @@
       "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
       "page_title": "Approving OAuth apps for your organization",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 13,
@@ -170,7 +194,9 @@
       "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
       "page_title": "Approving OAuth apps for your organization",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 14,
@@ -180,7 +206,9 @@
       "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
       "page_title": "About OAuth app access restrictions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 15,
@@ -190,7 +218,9 @@
       "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
       "page_title": "About OAuth app access restrictions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 16,
@@ -200,7 +230,9 @@
       "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
       "page_title": "About OAuth app access restrictions",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 17,
@@ -210,7 +242,9 @@
       "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations",
       "page_title": "Limiting OAuth app and GitHub App access requests and installations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 18,
@@ -220,7 +254,9 @@
       "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations",
       "page_title": "Limiting OAuth app and GitHub App access requests and installations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 19,
@@ -230,7 +266,9 @@
       "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations",
       "page_title": "Limiting OAuth app and GitHub App access requests and installations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 20,
@@ -240,7 +278,9 @@
       "url": "https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/limiting-oauth-app-and-github-app-access-requests-and-installations",
       "page_title": "Limiting OAuth app and GitHub App access requests and installations",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 21,
@@ -250,7 +290,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps",
       "page_title": "Building OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 22,
@@ -260,7 +302,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
       "page_title": "Scopes for OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 23,
@@ -270,7 +314,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
       "page_title": "Scopes for OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 24,
@@ -280,7 +326,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
       "page_title": "Scopes for OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 25,
@@ -290,7 +338,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
       "page_title": "Scopes for OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 26,
@@ -300,7 +350,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 27,
@@ -310,7 +362,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 28,
@@ -320,7 +374,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 29,
@@ -330,7 +386,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 30,
@@ -340,7 +398,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 31,
@@ -350,7 +410,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 32,
@@ -360,7 +422,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 33,
@@ -370,7 +434,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 34,
@@ -380,7 +446,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 35,
@@ -390,7 +458,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 36,
@@ -400,7 +470,9 @@
       "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
       "page_title": "Requirements for listing an app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 37,
@@ -410,7 +482,9 @@
       "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
       "page_title": "Requirements for listing an app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 38,
@@ -420,7 +494,9 @@
       "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
       "page_title": "Requirements for listing an app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 39,
@@ -430,7 +506,9 @@
       "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
       "page_title": "Requirements for listing an app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 40,
@@ -440,7 +518,9 @@
       "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
       "page_title": "Requirements for listing an app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 41,
@@ -450,7 +530,9 @@
       "url": "https://docs.github.com/en/apps/github-marketplace/listing-an-app-on-github-marketplace/submitting-your-listing-for-publication",
       "page_title": "Submitting your listing for publication",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 42,
@@ -460,7 +542,9 @@
       "url": "https://docs.github.com/en/apps/github-marketplace/listing-an-app-on-github-marketplace/submitting-your-listing-for-publication",
       "page_title": "Submitting your listing for publication",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 43,
@@ -470,7 +554,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
       "page_title": "Authorizing OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 44,
@@ -480,7 +566,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
       "page_title": "Authorizing OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 45,
@@ -490,7 +578,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
       "page_title": "Authorizing OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 46,
@@ -500,7 +590,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
       "page_title": "Authorizing OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 47,
@@ -510,7 +602,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
       "page_title": "Authorizing OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 48,
@@ -520,7 +614,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
       "page_title": "Authorizing OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 49,
@@ -530,7 +626,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/authorizing-oauth-apps",
       "page_title": "Authorizing OAuth apps",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 50,
@@ -540,7 +638,9 @@
       "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
       "page_title": "Best practices for creating an OAuth app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     },
     {
       "id": 51,
@@ -550,7 +650,9 @@
       "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
       "page_title": "Requirements for listing an app",
       "read_on": "2026-12-07",
-      "official": true
+      "official": true,
+      "page_date": "",
+      "page_date_kind": ""
     }
   ],
   "corrections": [

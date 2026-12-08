@@ -12,6 +12,7 @@ from .research import NotFound, Researcher
 from .spend import SpendLimit
 
 load_dotenv(".env.local")
+sys.stdout.reconfigure(encoding="utf-8")
 if len(sys.argv) < 2:
     sys.exit('Usage: python -m oauth_guide "App name or website"')
 start = time.monotonic()
@@ -28,8 +29,8 @@ try:
     guide = asyncio.run(researcher.run())
     folder = Path("data/runs")
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{guide.slug}.json").write_text(guide.model_dump_json(indent=2))
-    (folder / f"{guide.slug}.notes.md").write_text(researcher.notes.to_markdown())
+    (folder / f"{guide.slug}.json").write_text(guide.model_dump_json(indent=2), encoding="utf-8")
+    (folder / f"{guide.slug}.notes.md").write_text(researcher.notes.to_markdown(), encoding="utf-8")
     print(f"\n{guide.app}: {guide.verdict}\n{guide.summary}\nWait: {guide.wait}\nWork: {guide.your_work}\n\n{guide.body}\n\n{guide.stats}")
 except NotFound as err:
     print(f"NOT FOUND: {err}")

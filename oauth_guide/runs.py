@@ -9,13 +9,14 @@ from collections.abc import AsyncIterator
 
 from . import store
 from .guide import slugify
+from .llm import default_model, patience
 from .research import NotFound, Researcher
 from .spend import SpendLimit, SpendLimitReached
 
 MAX_AT_ONCE = 3
 PER_VISITOR_PER_HOUR = 6
 PER_DAY = 25
-MAX_SECONDS = 300
+MAX_SECONDS = 540  # at low effort
 FINAL = {"done", "not_found", "error"}
 
 log = logging.getLogger("oauth_guide")
@@ -26,9 +27,11 @@ class TooBusy(Exception):
 
 
 class Run:
-    def __init__(self, typed: str, run_id: str | None = None):
+    def __init__(self, typed: str, model: str = "", effort: str = "low", run_id: str | None = None):
         self.id = run_id or secrets.token_hex(6)
         self.typed = typed
+        self.model = model or default_model()
+        self.effort = effort
         self.events: list[dict] = []
         self._wake = asyncio.Event()
 
@@ -43,7 +46,7 @@ class Run:
     def emit(self, event: dict) -> None:
         self.events.append({**event, "at": round(time.time(), 1)})
         self.file.parent.mkdir(parents=True, exist_ok=True)
-        with self.file.open("a") as f:
+        with self.file.open("a", encoding="utf-8") as f:
             f.write(json.dumps(self.events[-1]) + "\n")
         self._wake.set()  # tell everyone watching
         self._wake = asyncio.Event()
@@ -65,8 +68,8 @@ class Run:
 
     async def work(self) -> None:
         try:
-            async with asyncio.timeout(MAX_SECONDS):
-                guide = await Researcher(self.typed, self.emit).run()
+            async with asyncio.timeout(MAX_SECONDS * patience(self.effort)):
+                guide = await Researcher(self.typed, self.emit, self.model, self.effort).run()
             self.emit({"type": "done", "slug": store.save(guide, self.id).slug})
         except NotFound as err:
             self.emit({"type": "not_found", "text": str(err)})
@@ -89,10 +92,11 @@ class Runs:
         self._tasks: set[asyncio.Task] = set()
         self._starts: list[tuple[float, str]] = []  # (when, visitor)
 
-    def start(self, typed: str, visitor: str) -> Run:
+    def start(self, typed: str, visitor: str, model: str = "", effort: str = "low") -> Run:
+        new = Run(typed, model, effort)
         running = [r for r in self._runs.values() if not r.finished]
         for run in running:
-            if slugify(run.typed) == slugify(typed):
+            if (slugify(run.typed), run.model, run.effort) == (slugify(typed), new.model, new.effort):
                 return run  # someone is already researching this, so watch theirs
 
         now = time.time()
@@ -109,21 +113,20 @@ class Runs:
             raise TooBusy("This demo has used up its AI budget. The finished guides still work.") from None
 
         self._starts.append((now, visitor))
-        run = Run(typed)
-        self._runs[run.id] = run
-        task = asyncio.create_task(run.work())
+        self._runs[new.id] = new
+        task = asyncio.create_task(new.work())
         self._tasks.add(task)
         task.add_done_callback(self._tasks.discard)
-        return run
+        return new
 
     def get(self, run_id: str) -> Run | None:
         if run_id in self._runs or not store.SAFE_NAME.match(run_id):
             return self._runs.get(run_id)
-        run = Run("", run_id)
+        run = Run("", run_id=run_id)
         if not run.file.is_file():
             return None
         # From before the server restarted.
-        run.events = [json.loads(line) for line in run.file.read_text().splitlines() if line]
+        run.events = [json.loads(line) for line in run.file.read_text(encoding="utf-8").splitlines() if line]
         if not run.finished:
             run.events.append({"type": "error", "text": "The server restarted during this run. Please try again.", "at": time.time()})
         return run

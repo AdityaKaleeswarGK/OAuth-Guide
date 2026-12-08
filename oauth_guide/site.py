@@ -1,21 +1,28 @@
 """The website. Run it with: uvicorn oauth_guide.site:app"""
 
+import asyncio
 import json
+import mimetypes
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as HttpError
 
-from . import extras, render, store
-from .guide import slugify
+from . import extras, pdf, render, store
+from .llm import EFFORTS, MODELS, default_model
 from .runs import Runs, TooBusy
 
 load_dotenv(".env.local")
+
+# Some Windows computers have these wrong, and then the browser refuses the files.
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("text/css", ".css")
+mimetypes.add_type("image/svg+xml", ".svg")
 
 HERE = Path(__file__).parent
 CHECKS = HERE.parent / "data" / "checks.json"
@@ -41,9 +48,11 @@ async def lifespan(_: FastAPI):
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 pages = Jinja2Templates(directory=HERE / "templates")
-pages.env.globals["verdicts"] = VERDICTS
+pages.env.globals.update(verdicts=VERDICTS, models=MODELS, efforts=list(EFFORTS), default_model=default_model)
 pages.env.filters["plain"] = render.without_citations
 pages.env.filters["cite"] = render.line_html
+pages.env.filters["nice_date"] = render.nice_date
+pages.env.filters["page_dated"] = render.page_dated
 
 
 @app.middleware("http")
@@ -67,18 +76,27 @@ async def problem(request: Request, err: HttpError):
 
 @app.api_route("/", methods=["GET", "HEAD"])
 async def home(request: Request):
-    return show(request, "home.html", library=store.library(), recent=store.recent())
+    return show(request, "home.html", guides=store.everything())
 
 
 @app.post("/runs")
-async def start_run(request: Request, typed: str = Form("", alias="app", max_length=200), again: bool = Form(False)):
+async def start_run(
+    request: Request,
+    typed: str = Form("", alias="app", max_length=200),
+    again: bool = Form(False),
+    model: str = Form("", max_length=40),
+    effort: str = Form("", max_length=10),
+):
     typed = " ".join(typed.split())
     if len(typed) < 2:
         return RedirectResponse("/", 303)
-    if not again and store.load(slugify(typed)):
-        return RedirectResponse(f"/guides/{slugify(typed)}", 303)
+    # Only models on our list, so nobody can spend our budget on an expensive one.
+    model_id, effort = MODELS.get(model), effort if effort in EFFORTS else None
+    saved = None if again else store.find(typed, model_id, effort)
+    if saved:
+        return RedirectResponse(f"/guides/{saved.slug}", 303)
     try:
-        run = runs.start(typed, request.client.host if request.client else "")
+        run = runs.start(typed, request.client.host if request.client else "", model_id or default_model(), effort or "low")
     except TooBusy as err:
         return show(request, "message.html", 429, title=str(err))
     return RedirectResponse(f"/runs/{run.id}", 303)
@@ -119,6 +137,16 @@ async def guide_as_markdown(request: Request, slug: str):
     return PlainTextResponse(render.to_markdown(guide, link), media_type="text/markdown; charset=utf-8")
 
 
+@app.get("/guides/{slug}.pdf")
+async def guide_as_pdf(request: Request, slug: str):
+    guide = store.load(slug)
+    if not guide:
+        raise HTTPException(404)
+    link = str(request.url_for("show_guide", slug=slug))
+    file = await asyncio.to_thread(pdf.to_pdf, guide, link)
+    return Response(file, media_type="application/pdf", headers={"content-disposition": f'attachment; filename="{slug}-oauth-guide.pdf"'})
+
+
 @app.api_route("/guides/{slug}", methods=["GET", "HEAD"])
 async def show_guide(request: Request, slug: str):
     guide = store.load(slug)
@@ -137,13 +165,14 @@ async def show_guide(request: Request, slug: str):
         checks=checks,
         composio=await extras.composio_tip(guide.app),
         markdown=render.to_markdown(guide, link),
-        for_agent=render.for_coding_agent(guide, link),
+        where_from=render.where_from(guide),
+        sources=render.source_pages(guide),
     )
 
 
 def _checks() -> list[dict]:
     """Facts a person compared with the real source."""
-    return json.loads(CHECKS.read_text()) if CHECKS.exists() else []
+    return json.loads(CHECKS.read_text(encoding="utf-8")) if CHECKS.exists() else []
 
 
 @app.get("/verification")
