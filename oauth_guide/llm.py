@@ -7,6 +7,7 @@ from typing import TypeVar
 from openai import APITimeoutError, AsyncOpenAI
 from pydantic import BaseModel, ConfigDict, ValidationError
 
+from . import keys
 from .spend import SpendLimit
 
 # What people can choose in the search bar. To offer another model, add a line.
@@ -61,10 +62,10 @@ class Llm:
         self.effort = effort
         self.cost_usd = 0.0
         self.calls = 0
-        self._spend = SpendLimit()
+        self._spend = None if keys.visitor_pays() else SpendLimit()  # our limit is only for our own money
         self._client = AsyncOpenAI(
             base_url="https://openrouter.ai/api/v1",
-            api_key=os.getenv("OPENROUTER_API_KEY") or "missing",
+            api_key=keys.openrouter() or "missing",
             timeout=CALL_SECONDS * patience(effort),
             max_retries=1,
         )
@@ -75,7 +76,8 @@ class Llm:
         `variant` is for asking the same thing several times: each number gives its own answer.
         """
         for attempt in range(2):
-            self._spend.assert_can_spend()
+            if self._spend:
+                self._spend.assert_can_spend()
             try:
                 # A stuck call can keep sending blanks, which fools the usual timeout, so we also time the whole call.
                 async with asyncio.timeout(CALL_SECONDS * patience(self.effort)):
@@ -115,4 +117,5 @@ class Llm:
     def _add_cost(self, cost: float) -> None:
         self.calls += 1
         self.cost_usd += cost
-        self._spend.record(cost)
+        if self._spend:
+            self._spend.record(cost)

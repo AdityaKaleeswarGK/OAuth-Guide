@@ -2,7 +2,6 @@
 
 import asyncio
 import math
-import os
 import re
 from dataclasses import dataclass, field
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
@@ -11,6 +10,7 @@ import httpx
 from bs4 import BeautifulSoup, Tag
 from markdownify import markdownify
 
+from . import keys
 from .dates import find_date
 from .url_guard import UnsafeUrl, assert_public_url
 
@@ -214,7 +214,7 @@ async def _fetch(start_url: str) -> tuple[str, str, bool]:
 
 async def _read_with_tavily(url: str) -> Page | None:
     """Backup for pages that need a real browser. Costs 2 Tavily credits per 5 pages."""
-    key = os.getenv("TAVILY_API_KEY")
+    key = keys.tavily()
     if not key:
         return None
     await assert_public_url(url)

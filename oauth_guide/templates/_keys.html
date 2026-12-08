@@ -1,0 +1,24 @@
+<div id="toast" class="toast" role="alert"{% if not problem %} hidden{% endif %}>
+  <p id="toast-text">{{ problem or "" }}</p>
+  <button type="button" id="toast-keys">Add keys</button>
+  <button type="button" id="toast-close" class="plain" aria-label="Close">✕</button>
+</div>
+<dialog id="keys" class="keys" aria-labelledby="keys-title">
+  <form id="keys-form">
+    <div class="keys-top"><h2 id="keys-title">API keys</h2><button type="button" id="keys-close" class="plain" aria-label="Close">✕</button></div>
+    <p>{% if keys_needed() %}You need these to make a new guide. Saved guides are free to read.{% else %}Optional. This site already has keys, but you can use your own.{% endif %}</p>
+    {% for name, id, where in [("OpenRouter", "openrouter_key", "https://openrouter.ai/settings/keys"), ("Tavily", "tavily_key", "https://app.tavily.com")] %}
+    <div class="key">
+      <label for="{{ id }}">{{ name }}</label> <span id="{{ id }}-status" class="key-status">Not added</span>
+      <a href="{{ where }}" target="_blank" rel="noopener">Get a key</a>
+      <div class="key-box">
+        <input id="{{ id }}" type="password" maxlength="400" placeholder="Paste your {{ name }} key" autocomplete="off" autocapitalize="off" spellcheck="false"{% if keys_needed() %} required{% endif %}>
+        <button type="button" class="plain" data-show="{{ id }}" aria-label="Show {{ name }} key" aria-pressed="false">Show</button>
+      </div>
+    </div>
+    {% endfor %}
+    <p id="keys-problem" class="problem" role="alert" hidden></p>
+    <p class="quiet">Your keys stay in this browser tab until you close it. We use them only to make your guide and never save them. A guide costs about 10 cents on OpenRouter, and Tavily’s free plan is enough.</p>
+    <div class="keys-buttons"><button type="submit" id="keys-save">Save keys</button><button type="button" id="keys-remove" class="second" hidden>Remove keys</button></div>
+  </form>
+</dialog>

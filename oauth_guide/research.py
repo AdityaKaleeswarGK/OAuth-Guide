@@ -24,7 +24,7 @@ from datetime import date, datetime, timezone
 from typing import Literal
 from urllib.parse import urlsplit
 
-from . import extras, prompts, web
+from . import extras, keys, prompts, web
 from .dates import nice_date
 from .guide import Box, Gates, Guide, clean_citations, cited_notes, majority, proven_gates, slugify, verdict_for
 from .llm import Llm, Reply, patience
@@ -35,6 +35,7 @@ from .spend import SpendLimitReached
 # The agent decides for itself when to stop. These are only a safety net.
 MAX_PAGES = 30
 MAX_SEARCHES = 16
+RESEARCH_DOLLARS = 0.20  # once this much is spent, it stops exploring and writes what it has
 MAX_WASTED = 3  # moves in a row that led nowhere
 EXPLORE_SECONDS = 180  # for following links, at low effort
 GAP_SECONDS = 90  # for searching for what is still unknown
@@ -224,7 +225,7 @@ class Researcher:
         if self.pages:
             await self.look_again()
         await self.fill_checklist()
-        if self.gaps():
+        if self.gaps() and self.llm.cost_usd < RESEARCH_DOLLARS:
             stopped = f"{stopped.rstrip('.')}, then it searched for {len(self.gaps())} unanswered question{'s' * (len(self.gaps()) != 1)}"
             try:
                 await self.fill_gaps()
@@ -312,6 +313,10 @@ class Researcher:
         self.searched.append(query)
         try:
             results = await web.search_web(query)
+        except keys.KeyProblem:
+            if not self.app:  # the very first search: nothing will work
+                raise
+            results = []
         except Exception:
             results = []
         self.emit({"type": "search", "query": query, "found": len(results)})
@@ -348,6 +353,8 @@ class Researcher:
                 return f"The agent decided it had enough. {move.reason}".strip()
             if wasted >= MAX_WASTED:
                 return "No useful links left"
+            if self.llm.cost_usd >= RESEARCH_DOLLARS:
+                return f"Research had cost {RESEARCH_DOLLARS * 100:.0f} cents, so it moved on to writing"
             if self.stats["pages_read"] >= most_pages:
                 return f"Reached the safety limit of {most_pages} pages"
             if time.monotonic() > deadline:

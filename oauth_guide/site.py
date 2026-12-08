@@ -8,12 +8,12 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.exceptions import HTTPException as HttpError
 
-from . import extras, pdf, render, store
+from . import extras, keys, pdf, render, store
 from .llm import EFFORTS, MODELS, default_model
 from .runs import Runs, TooBusy
 
@@ -48,7 +48,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 pages = Jinja2Templates(directory=HERE / "templates")
-pages.env.globals.update(verdicts=VERDICTS, models=MODELS, efforts=list(EFFORTS), default_model=default_model)
+pages.env.globals.update(verdicts=VERDICTS, models=MODELS, efforts=list(EFFORTS), default_model=default_model, keys_needed=keys.needed)
 pages.env.filters["plain"] = render.without_citations
 pages.env.filters["cite"] = render.line_html
 pages.env.filters["nice_date"] = render.nice_date
@@ -79,6 +79,16 @@ async def home(request: Request):
     return show(request, "home.html", guides=store.everything())
 
 
+@app.post("/keys")
+async def check_keys(openrouter_key: str = Form("", max_length=400), tavily_key: str = Form("", max_length=400)):
+    """Do these keys work? We don't keep them."""
+    try:
+        await keys.check(keys.Keys(openrouter_key.strip(), tavily_key.strip()))
+    except keys.KeyProblem as err:
+        return JSONResponse({"problem": str(err)}, 400)
+    return {"ok": True}
+
+
 @app.post("/runs")
 async def start_run(
     request: Request,
@@ -86,20 +96,35 @@ async def start_run(
     again: bool = Form(False),
     model: str = Form("", max_length=40),
     effort: str = Form("", max_length=10),
+    openrouter_key: str = Form("", max_length=400),
+    tavily_key: str = Form("", max_length=400),
 ):
+    in_page = "application/json" in request.headers.get("accept", "")  # our own script asks, and stays on the page
+
+    def go(url: str):
+        return JSONResponse({"go": url}) if in_page else RedirectResponse(url, 303)
+
     typed = " ".join(typed.split())
     if len(typed) < 2:
-        return RedirectResponse("/", 303)
+        return go("/")
     # Only models on our list, so nobody can spend our budget on an expensive one.
     model_id, effort = MODELS.get(model), effort if effort in EFFORTS else None
     saved = None if again else store.find(typed, model_id, effort)
     if saved:
-        return RedirectResponse(f"/guides/{saved.slug}", 303)
+        return go(f"/guides/{saved.slug}")
+    own_keys = keys.Keys(openrouter_key.strip(), tavily_key.strip())
     try:
-        run = runs.start(typed, request.client.host if request.client else "", model_id or default_model(), effort or "low")
+        await keys.check(own_keys)
+        run = runs.start(typed, request.client.host if request.client else "", model_id or default_model(), effort or "low", own_keys)
+    except keys.KeyProblem as err:
+        if in_page:
+            return JSONResponse({"problem": str(err), "keys": True}, 400)
+        return show(request, "home.html", 400, guides=store.everything(), problem=str(err), typed=typed, again=again, chosen_model=model_id, chosen_effort=effort)
     except TooBusy as err:
+        if in_page:
+            return JSONResponse({"problem": str(err)}, 429)
         return show(request, "message.html", 429, title=str(err))
-    return RedirectResponse(f"/runs/{run.id}", 303)
+    return go(f"/runs/{run.id}")
 
 
 @app.get("/runs/{run_id}")

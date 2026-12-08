@@ -9,6 +9,7 @@ from pathlib import Path
 
 import httpx
 
+from . import keys
 from .page import Link, Page, normalize_url, read_page
 
 
@@ -44,9 +45,13 @@ async def search_web(query: str) -> list[SearchResult]:
     async with httpx.AsyncClient(timeout=25) as client:
         res = await client.post(
             "https://api.tavily.com/search",
-            headers={"authorization": f"Bearer {os.getenv('TAVILY_API_KEY', '')}"},
+            headers={"authorization": f"Bearer {keys.tavily()}"},
             json={"query": query, "search_depth": "basic", "max_results": 8, "include_raw_content": "markdown"},
         )
+    if res.status_code in (401, 403):
+        raise keys.KeyProblem("Tavily didn't accept the API key.")
+    if res.status_code in (432, 433):
+        raise keys.KeyProblem("The Tavily account has used up its searches.")
     if res.status_code != 200:
         raise ValueError(f"Search failed ({res.status_code})")
     results = [

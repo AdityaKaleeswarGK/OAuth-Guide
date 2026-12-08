@@ -65,7 +65,7 @@ On macOS or Linux:
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env.local
-# add your two API keys to .env.local, then:
+# optional: add your two API keys to .env.local
 .venv/bin/python -m uvicorn oauth_guide.site:app --port 8000
 ```
 
@@ -75,17 +75,19 @@ On Windows:
 py -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 copy .env.example .env.local
-rem add your two API keys to .env.local, then:
+rem optional: add your two API keys to .env.local
 .venv\Scripts\python -m uvicorn oauth_guide.site:app --port 8000
 ```
 
 **3. Open http://localhost:8000**
 
+If you did not add your keys to `.env.local`, click **API keys** at the top of the site and paste them there. They stay in your browser tab, and the site never saves them. Saved guides need no keys.
+
 ## Evaluation
 
 | Question | How we tested it | Result |
 |---|---|---|
-| Does the code work? | Automated tests, with a fake AI and a fake web | 114 of 114 pass |
+| Does the code work? | Automated tests, with a fake AI and a fake web | 122 of 122 pass |
 | Does the agent find what matters? | We wrote down 12 facts from official pages, then looked for them in its guides | 11 to 12 found, against 8 to 9 for the same AI without the web |
 | Does the checklist help? | We made guides for three apps with and without it, then looked for 19 key facts | 17 found, against 13 without it |
 | Are the guides correct? | We compared 24 important claims with their sources | 16 correct, 6 wrong or misleading and now fixed, 2 could not be confirmed |
@@ -106,4 +108,5 @@ To run the automated tests, use `.venv/bin/python -m pytest` (on Windows, `.venv
 
 ## Budget
 
-AI spending is capped at **$1.25**.
+- Once a guide's research costs **20 cents**, the agent stops exploring and writes the guide.
+- If the site has its own keys, its total AI spending is capped at **$1.25**. This does not apply to keys typed in by visitors.

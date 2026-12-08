@@ -14,10 +14,12 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="26" height="26">OAuth Guide</a>
-    <nav><a href="/#guides">Guides</a><a href="/verification">How we checked</a></nav>
+    <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="26" height="26"><span>OAuth Guide</span></a>
+    <nav><a href="/#guides">Guides</a><a href="/verification">How we checked</a><button type="button" id="keys-button" class="keys-button">API keys <span id="keys-button-status" class="hidden">not added</span></button></nav>
   </header>
   <main>{% block main %}{% endblock %}</main>
+  {% include "_keys.html" %}
+  <script src="/static/keys.js" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

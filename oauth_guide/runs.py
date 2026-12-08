@@ -7,7 +7,9 @@ import secrets
 import time
 from collections.abc import AsyncIterator
 
-from . import store
+from openai import APIStatusError
+
+from . import keys, store
 from .guide import slugify
 from .llm import default_model, patience
 from .research import NotFound, Researcher
@@ -27,11 +29,12 @@ class TooBusy(Exception):
 
 
 class Run:
-    def __init__(self, typed: str, model: str = "", effort: str = "low", run_id: str | None = None):
+    def __init__(self, typed: str, model: str = "", effort: str = "low", run_id: str | None = None, own_keys: keys.Keys = keys.Keys()):
         self.id = run_id or secrets.token_hex(6)
         self.typed = typed
         self.model = model or default_model()
         self.effort = effort
+        self.keys = own_keys  # the visitor's, if they gave us any. Only ever kept in memory.
         self.events: list[dict] = []
         self._wake = asyncio.Event()
 
@@ -67,6 +70,8 @@ class Run:
                 yield None
 
     async def work(self) -> None:
+        keys.use(self.keys)
+        private, self.keys = self.keys != keys.Keys(), keys.Keys()
         try:
             async with asyncio.timeout(MAX_SECONDS * patience(self.effort)):
                 guide = await Researcher(self.typed, self.emit, self.model, self.effort).run()
@@ -74,14 +79,21 @@ class Run:
         except NotFound as err:
             self.emit({"type": "not_found", "text": str(err)})
         except SpendLimitReached:
-            self.emit({"type": "error", "text": "This demo has used up its AI budget. The finished guides still work."})
+            self.emit({"type": "error", "text": "This demo has used up its AI budget. The finished guides still work, and you can add your own keys to make more."})
         except asyncio.CancelledError:
             self.emit({"type": "error", "text": "The server stopped during this run. Please try again."})
             raise
         except TimeoutError:
             self.emit({"type": "error", "text": "This took too long, so we stopped it. Please try again."})
+        except keys.KeyProblem as err:
+            self.emit({"type": "error", "text": str(err)})
+        except APIStatusError as err:
+            log.error("Run %s failed: OpenRouter returned %s", self.id, err.status_code)
+            text = {401: "OpenRouter didn't accept the API key.", 402: "The OpenRouter account doesn't have enough credit."}
+            self.emit({"type": "error", "text": text.get(err.status_code, "The AI model had a problem. Please try again, or choose another model.")})
         except Exception as err:
-            log.exception("Run %s failed", self.id)
+            # An error's details could contain a visitor's key, so those stay out of the log.
+            log.error("Run %s failed: %s", self.id, type(err).__name__, exc_info=not private)
             known = isinstance(err, RuntimeError) and str(err).startswith("We could not find")
             self.emit({"type": "error", "text": str(err) if known else "Something went wrong on our side. Please try again."})
 
@@ -92,8 +104,8 @@ class Runs:
         self._tasks: set[asyncio.Task] = set()
         self._starts: list[tuple[float, str]] = []  # (when, visitor)
 
-    def start(self, typed: str, visitor: str, model: str = "", effort: str = "low") -> Run:
-        new = Run(typed, model, effort)
+    def start(self, typed: str, visitor: str, model: str = "", effort: str = "low", own_keys: keys.Keys = keys.Keys()) -> Run:
+        new = Run(typed, model, effort, own_keys=own_keys)
         running = [r for r in self._runs.values() if not r.finished]
         for run in running:
             if (slugify(run.typed), run.model, run.effort) == (slugify(typed), new.model, new.effort):
@@ -105,12 +117,13 @@ class Runs:
             raise TooBusy("Three guides are being made right now. Please try again in a minute.")
         if sum(who == visitor and when > now - 3600 for when, who in self._starts) >= PER_VISITOR_PER_HOUR:
             raise TooBusy("You've made several guides this hour. Please try again later.")
-        if len(self._starts) >= PER_DAY:
-            raise TooBusy("This demo has reached its limit for today. The finished guides still work.")
-        try:
-            SpendLimit().assert_can_spend(0.05)
-        except SpendLimitReached:
-            raise TooBusy("This demo has used up its AI budget. The finished guides still work.") from None
+        if not own_keys.openrouter:  # these protect our own money
+            if len(self._starts) >= PER_DAY:
+                raise keys.KeyProblem("This site has reached its limit for today. To make a guide, add your own keys.")
+            try:
+                SpendLimit().assert_can_spend(0.05)
+            except SpendLimitReached:
+                raise keys.KeyProblem("This site has used up its AI budget. To make a guide, add your own keys.") from None
 
         self._starts.append((now, visitor))
         self._runs[new.id] = new

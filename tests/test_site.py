@@ -4,7 +4,7 @@ import re
 import pytest
 from fastapi.testclient import TestClient
 
-from oauth_guide import extras, render, runs, site, store
+from oauth_guide import extras, keys, llm, render, runs, site, store
 from oauth_guide.guide import Gate, Gates, Guide
 from oauth_guide.llm import MODELS, default_model
 from oauth_guide.research import NotFound
@@ -17,6 +17,10 @@ def a_guide(**changes):
     return Guide(**{**values, **changes})
 
 
+KEY = "a-visitors-secret-key"
+BOTH = {"openrouter_key": f" {KEY} ", "tavily_key": KEY}
+
+
 class FakeResearcher:
     def __init__(self, typed, emit, model, effort):
         self.typed, self.emit, self.made_with = typed, emit, {"model": model, "effort": effort}
@@ -27,6 +31,10 @@ class FakeResearcher:
             raise NotFound("No such app")
         if self.typed == "Broken":
             raise ValueError("secret detail")
+        if self.typed == "Keys":
+            assert (keys.openrouter(), keys.tavily()) == (KEY, KEY), "the run did not get the visitor's keys"
+        if self.typed == "Leak":
+            raise ValueError(f"failed with {KEY}")
         if self.typed == "Slow":
             await asyncio.sleep(60)
         return a_guide(**self.made_with)
@@ -38,6 +46,8 @@ def client(monkeypatch, tmp_path):
         return None
 
     monkeypatch.setenv("STATE_DIR", str(tmp_path))
+    monkeypatch.setenv("OPENROUTER_API_KEY", "our-own-key")
+    monkeypatch.setenv("TAVILY_API_KEY", "our-own-key")
     monkeypatch.setattr(store, "LIBRARY", tmp_path / "library")
     monkeypatch.setattr(extras, "composio_tip", no_tip)
     monkeypatch.setattr(runs, "Researcher", FakeResearcher)
@@ -90,6 +100,7 @@ def test_limits(client):
     for i in range(runs.PER_VISITOR_PER_HOUR - 1):
         client.get(start(client, f"App {i}", again="true") + "/events")
     assert client.post("/runs", data={"app": "One more"}).status_code == 429
+    assert client.post("/runs", data={"app": "One more"}, headers=IN_PAGE).json()["problem"]
 
 
 def test_guides_cannot_carry_harmful_content():
@@ -166,3 +177,95 @@ def test_nobody_can_pick_a_model_that_is_not_on_the_list(client):
 def test_the_search_bar_offers_every_choice(client):
     home = client.get("/").text
     assert all(f">{name}</option>" in home for name in [*MODELS, "Low", "Medium", "High"])
+
+
+@pytest.fixture
+def no_keys(client, monkeypatch):
+    """The site as it runs online, with no keys of its own. Every key the services are asked about is fine."""
+
+    async def fine(name, key, url):
+        assert key == KEY
+
+    monkeypatch.delenv("OPENROUTER_API_KEY")
+    monkeypatch.delenv("TAVILY_API_KEY")
+    monkeypatch.setattr(keys, "_check_one", fine)
+    return client
+
+
+IN_PAGE = {"accept": "application/json"}  # what keys.js sends
+
+
+def test_without_keys_visitors_are_asked_for_theirs(no_keys):
+    for some in ({}, {"openrouter_key": KEY}, {"tavily_key": KEY}):
+        form = {"app": "New <App>", "effort": "high", **some}
+        reply = no_keys.post("/runs", data=form, headers=IN_PAGE)
+        assert reply.status_code == 400 and reply.json()["keys"] and "add your OpenRouter and Tavily keys" in reply.json()["problem"]
+        assert no_keys.post("/keys", data=some).status_code == 400
+        page = no_keys.post("/runs", data=form)  # with JavaScript off
+        assert page.status_code == 400 and 'role="alert">' in page.text and "add your OpenRouter and Tavily keys" in page.text
+        assert 'value="New &lt;App&gt;"' in page.text and '<option value="high" selected>' in page.text
+        assert KEY not in page.text + reply.text
+
+
+def test_the_key_box_is_on_every_page_but_not_in_the_search_box(no_keys):
+    for path in ("/", "/verification", "/nowhere"):
+        page = no_keys.get(path).text
+        assert 'id="keys-button"' in page and 'id="toast" class="toast" role="alert" hidden' in page
+        assert page.count('id="openrouter_key"') == 1 and "Optional." not in page
+    search = re.search(r'<form class="search".*?</form>', no_keys.get("/").text, re.S)[0]
+    assert "key" not in search
+
+
+def test_our_own_script_is_told_where_to_go(no_keys):
+    assert no_keys.post("/keys", data=BOTH).json() == {"ok": True}
+    reply = no_keys.post("/runs", data={"app": "Acme", **BOTH}, headers=IN_PAGE).json()
+    no_keys.get(f"{reply['go']}/events")
+    assert no_keys.post("/runs", data={"app": "acme"}, headers=IN_PAGE).json() == {"go": "/guides/acme"}
+
+
+def test_finished_guides_need_no_keys(no_keys):
+    no_keys.get(f"{start(no_keys, 'Acme', **BOTH)}/events")
+    assert start(no_keys, "acme") == "/guides/acme" and no_keys.get("/guides/acme").status_code == 200
+
+
+def test_a_visitors_keys_are_used_and_then_forgotten(no_keys, tmp_path, caplog):
+    for name, ending in (("Keys", '"type": "done"'), ("Leak", "Something went wrong on our side")):
+        where = start(no_keys, name, **BOTH)
+        events = no_keys.get(f"{where}/events").text
+        assert ending in events and KEY not in events and KEY not in where and KEY not in no_keys.get(where).text
+        assert site.runs.get(where.split("/")[-1]).keys == keys.Keys()
+    assert not [f for f in tmp_path.rglob("*") if f.is_file() and KEY in f.read_text()]
+    assert KEY not in caplog.text and KEY not in repr(keys.Keys(KEY, KEY))
+    assert keys.openrouter() == ""  # and the next visitor does not get them
+
+
+def test_a_key_that_does_not_work(monkeypatch):
+    class Refuses:
+        def __init__(self, **_): ...
+        async def __aenter__(self): return self
+        async def __aexit__(self, *_): ...
+        async def get(self, url, headers): return type("Reply", (), {"status_code": 401})
+
+    monkeypatch.setattr(keys.httpx, "AsyncClient", Refuses)
+    with pytest.raises(keys.KeyProblem, match="didn't accept"):
+        asyncio.run(keys.check(keys.Keys(KEY, KEY)))
+    for odd in ("short", "two words in it", "new\nline-in-the-key"):
+        with pytest.raises(keys.KeyProblem, match="doesn't look like"):
+            asyncio.run(keys.check(keys.Keys(odd, KEY)))
+
+
+def test_a_visitors_guide_does_not_use_our_budget(client, monkeypatch):
+    async def fine(*_): ...
+
+    monkeypatch.setattr(keys, "_check_one", fine)
+    monkeypatch.setenv("SPEND_CAP_USD", "0")
+    assert "used up its AI budget" in client.post("/runs", data={"app": "Keys"}).text
+    assert '"type": "done"' in client.get(f"{start(client, 'Keys', **BOTH)}/events").text
+
+    async def look():
+        ours = llm.Llm()
+        keys.use(keys.Keys(KEY, KEY))
+        return ours, llm.Llm()
+
+    ours, theirs = asyncio.run(look())
+    assert ours._spend and not theirs._spend and theirs._client.api_key == KEY
