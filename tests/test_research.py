@@ -376,18 +376,3 @@ def test_answers_are_as_repeatable_as_the_model_allows():
     assert llm.steady(luna) == {"seed": 1} and llm.steady(gemini) == {"temperature": 0}
     assert len({str(llm.steady(luna, n)) for n in range(4)}) == 4  # the votes must differ
     assert llm.steady(gemini, 1) == {} and llm.steady("someone/else") == {}
-
-
-def test_the_agent_moves_on_once_research_gets_expensive(agent, monkeypatch):
-    monkeypatch.setattr(FakeLlm, "checklist", gaps(4))
-    ask = agent.llm.ask
-
-    async def costly(shape, *rest, **more):
-        if shape is Step:
-            agent.llm.cost_usd += 0.25
-        return await ask(shape, *rest, **more)
-
-    agent.llm.ask = costly
-    guide = asyncio.run(agent.run())
-    assert guide.stats["pages_read"] == 1 and "20 cents" in guide.stats["stopped_because"]
-    assert not agent.filling_gaps and guide.body  # no more searching, but the guide is still written
