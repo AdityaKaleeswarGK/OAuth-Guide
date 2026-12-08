@@ -1,39 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-label="Architecture of OAuth Guide">
-<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:18px;font-weight:600;text-anchor:middle;fill:#f0f6fc}.n{font-size:15px;font-weight:400;fill:#c9d1d9}.a{fill:none;stroke:#9da7b3;stroke-width:1.8}</style>
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;text-anchor:middle;fill:#f0f6fc}.n{font-size:15px;font-weight:400;fill:#c9d1d9}.a{fill:none;stroke:#9da7b3;stroke-width:1.8}</style>
 <defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9da7b3"/></marker></defs>
 <rect width="1100" height="560" rx="16" fill="#0d1117"/>
 <rect x="16" y="128" width="1068" height="274" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="40" y="24" width="180" height="60" rx="10" fill="#15402a" stroke="#56d38a" stroke-width="1.5"/><text x="130.0" y="60.0">App name or link</text>
-<rect x="250" y="24" width="180" height="60" rx="10" fill="#163356" stroke="#58a6ff" stroke-width="1.5"/><text x="340.0" y="60.0">Tavily search</text>
-<rect x="460" y="24" width="180" height="60" rx="10" fill="#163356" stroke="#58a6ff" stroke-width="1.5"/><text x="550.0" y="60.0">Provider docs</text>
-<rect x="40" y="160" width="180" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="130.0" y="196.0">Identify app</text>
-<rect x="250" y="160" width="180" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="340.0" y="196.0">Search web</text>
-<rect x="460" y="160" width="180" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="550.0" y="196.0">Read page</text>
-<rect x="670" y="160" width="180" height="60" rx="10" fill="#453410" stroke="#e3b341" stroke-width="1.5"/><text x="760.0" y="196.0">Duplicate check</text>
-<rect x="880" y="160" width="180" height="60" rx="10" fill="#453410" stroke="#e3b341" stroke-width="1.5"/><text x="970.0" y="196.0">Quote check</text>
-<rect x="40" y="310" width="180" height="60" rx="10" fill="#453410" stroke="#e3b341" stroke-width="1.5"/><text x="130.0" y="346.0">Verdict</text>
-<rect x="250" y="310" width="180" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="340.0" y="346.0">Fact-check</text>
-<rect x="460" y="310" width="180" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="550.0" y="346.0">Write guide</text>
-<rect x="670" y="310" width="180" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="760.0" y="346.0">Checklist</text>
-<rect x="880" y="310" width="180" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="970.0" y="346.0">Notes</text>
-<rect x="40" y="470" width="180" height="60" rx="10" fill="#15402a" stroke="#56d38a" stroke-width="1.5"/><text x="130.0" y="506.0">Shareable guide</text>
-<rect x="250" y="470" width="810" height="60" rx="10" fill="#163356" stroke="#58a6ff" stroke-width="1.5"/><text x="655.0" y="506.0">AI model (OpenRouter)</text>
-<path d="M130.0 84V157" class="a" marker-end="url(#m)"/>
-<path d="M340.0 87V157" class="a" marker-start="url(#m)" stroke-dasharray="5 4" marker-end="url(#m)"/>
-<path d="M550.0 87V157" class="a" marker-start="url(#m)" stroke-dasharray="5 4" marker-end="url(#m)"/>
-<path d="M220 190.0H247" class="a" marker-end="url(#m)"/>
-<path d="M430 190.0H457" class="a" marker-end="url(#m)"/>
-<path d="M640 190.0H667" class="a" marker-end="url(#m)"/>
-<path d="M850 190.0H877" class="a" marker-end="url(#m)"/>
-<path d="M880 340.0H853" class="a" marker-end="url(#m)"/>
-<path d="M670 340.0H643" class="a" marker-end="url(#m)"/>
-<path d="M460 340.0H433" class="a" marker-end="url(#m)"/>
-<path d="M250 340.0H223" class="a" marker-end="url(#m)"/>
-<path d="M1015.0 220V307" class="a" marker-end="url(#m)"/>
-<path d="M925.0 220V252H550.0V223" class="a" marker-end="url(#m)"/>
-<rect x="669.5" y="240" width="136" height="24" fill="#161b22"/><text x="737.5" y="257" class="n">next page</text>
-<path d="M760.0 310V284H340.0V223" class="a" marker-end="url(#m)"/>
-<rect x="415.0" y="272" width="270" height="24" fill="#161b22"/><text x="550.0" y="289" class="n">search for unanswered questions</text>
-<path d="M130.0 370V467" class="a" marker-end="url(#m)"/>
-<path d="M655.0 405V467" class="a" marker-start="url(#m)" stroke-dasharray="5 4" marker-end="url(#m)"/>
+<rect x="39" y="24" width="152" height="60" rx="10" fill="#15402a" stroke="#56d38a" stroke-width="1.5"/><text x="115.0" y="60">App name or link</text>
+<rect x="213" y="24" width="152" height="60" rx="10" fill="#163356" stroke="#58a6ff" stroke-width="1.5"/><text x="289.0" y="60">Tavily search</text>
+<rect x="387" y="24" width="152" height="60" rx="10" fill="#163356" stroke="#58a6ff" stroke-width="1.5"/><text x="463.0" y="60">Provider docs</text>
+<rect x="39" y="160" width="152" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="115.0" y="196">Identify app</text>
+<rect x="213" y="160" width="152" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="289.0" y="196">Search web</text>
+<rect x="387" y="160" width="152" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="463.0" y="196">Open page</text>
+<rect x="561" y="160" width="152" height="60" rx="10" fill="#453410" stroke="#e3b341" stroke-width="1.5"/><text x="637.0" y="196">Duplicate check</text>
+<rect x="735" y="160" width="152" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="811.0" y="196">Read page</text>
+<rect x="909" y="160" width="152" height="60" rx="10" fill="#453410" stroke="#e3b341" stroke-width="1.5"/><text x="985.0" y="196">Quote check</text>
+<rect x="39" y="310" width="152" height="60" rx="10" fill="#453410" stroke="#e3b341" stroke-width="1.5"/><text x="115.0" y="346">Verdict</text>
+<rect x="213" y="310" width="152" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="289.0" y="346">Fact-check</text>
+<rect x="387" y="310" width="152" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="463.0" y="346">Write guide</text>
+<rect x="561" y="310" width="152" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="637.0" y="346">Checklist</text>
+<rect x="735" y="310" width="152" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="811.0" y="346">Reread</text>
+<rect x="909" y="310" width="152" height="60" rx="10" fill="#21262d" stroke="#6e7681" stroke-width="1.5"/><text x="985.0" y="346">Notes</text>
+<rect x="39" y="470" width="152" height="60" rx="10" fill="#15402a" stroke="#56d38a" stroke-width="1.5"/><text x="115.0" y="506">Shareable guide</text>
+<rect x="213" y="470" width="848" height="60" rx="10" fill="#163356" stroke="#58a6ff" stroke-width="1.5"/><text x="637.0" y="506">AI model (OpenRouter)</text>
+<path d="M115.0 84V157" class="a" marker-end="url(#m)"/>
+<path d="M289.0 87V157" class="a" marker-start="url(#m)" stroke-dasharray="5 4" marker-end="url(#m)"/>
+<path d="M463.0 87V157" class="a" marker-start="url(#m)" stroke-dasharray="5 4" marker-end="url(#m)"/>
+<path d="M191 190H210" class="a" marker-end="url(#m)"/>
+<path d="M213 340H194" class="a" marker-end="url(#m)"/>
+<path d="M365 190H384" class="a" marker-end="url(#m)"/>
+<path d="M387 340H368" class="a" marker-end="url(#m)"/>
+<path d="M539 190H558" class="a" marker-end="url(#m)"/>
+<path d="M561 340H542" class="a" marker-end="url(#m)"/>
+<path d="M713 190H732" class="a" marker-end="url(#m)"/>
+<path d="M735 340H716" class="a" marker-end="url(#m)"/>
+<path d="M887 190H906" class="a" marker-end="url(#m)"/>
+<path d="M909 340H890" class="a" marker-end="url(#m)"/>
+<path d="M1021.0 220V307" class="a" marker-end="url(#m)"/>
+<path d="M949.0 220V252H463.0V223" class="a" marker-end="url(#m)"/>
+<rect x="651.0" y="240" width="110" height="24" fill="#161b22"/><text x="706.0" y="257" class="n">next page</text>
+<path d="M637.0 310V284H289.0V223" class="a" marker-end="url(#m)"/>
+<rect x="338.0" y="272" width="250" height="24" fill="#161b22"/><text x="463.0" y="289" class="n">search for unanswered questions</text>
+<path d="M115.0 370V467" class="a" marker-end="url(#m)"/>
+<path d="M637.0 405V467" class="a" marker-start="url(#m)" stroke-dasharray="5 4" marker-end="url(#m)"/>
 </svg>
