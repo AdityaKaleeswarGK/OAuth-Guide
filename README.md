@@ -36,7 +36,6 @@ The website uses Python and FastAPI, and shows the agent's progress live. AI mod
 
 ## Key decisions
 
-- **A few guides plus live research, instead of 100 guides.** Provider rules change often, so a guide made today is more useful than one saved months ago.
 - **No proof, no fact.** A wrong rule can cost a developer weeks, so a fact without an exact quote is dropped, and the guide lists what we could not confirm.
 - **One agent instead of several.** One agent keeps all its notes together, costs less, and is easier to follow. A separate AI call checks its work.
 - **Read official pages first, then search for gaps.** The provider's own pages come first. Other websites only fill in what they leave out.
@@ -99,14 +98,10 @@ To run the automated tests, use `.venv/bin/python -m pytest` (on Windows, `.venv
 **References:** exploring a site link by link comes from [WebWalker](https://arxiv.org/abs/2501.07572), keeping only notes between pages comes from [IterResearch](https://arxiv.org/abs/2511.07327), and searching for whatever lacks evidence comes from [ADORE](https://arxiv.org/abs/2601.18267).
 
 ## Limitations
-
-- **It researches, but does not register.** The agent does not create apps or send them for review, so no guide has been tested that way.
-- **It can still make mistakes.** It can miss or misread a rule, so check the linked sources before relying on a guide.
+- **It can still make mistakes.** It can miss or misread a rule, so check the linked sources before relying on a guide.It performance depends on the model.
 - **It only reads public pages.** It cannot see anything behind a login, and some websites block it.
 - **Guides get old.** Each one shows the date it was made, but does not update itself.
 - **Most saved guides are from an earlier version.** They were made before the checklist was added, and some were corrected by hand.
 
 ## Budget
-
 - Once a guide's research costs **20 cents**, the agent stops exploring and writes the guide.
-- If the site has its own keys, its total AI spending is capped at **$1.25**. This does not apply to keys typed in by visitors.
